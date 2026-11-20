@@ -59,3 +59,39 @@ Errors/Fixes:
 - User audible microphone test still pending. Do not claim full PRD exit gate or real routing/planning/persistence success.
 
 Completion verification at 2026-11-20T12:08:38-07:00: project records and all three recap/index files mirrored to the documented Obsidian folder with helper SHA-256 verification. Actual key value absent from all scanned project/test artifacts. Temporary PostgreSQL cluster and synthetic browser closed; loopback review app remains running. Final response captured before emission; human audible acceptance remains pending.
+
+## 2026-11-20 12:35
+
+### User Request
+Get this app into a private repository and set up VPS CI/CD for testing away from home.
+
+### Codex Response
+Published private `mrmcgrain/ava-first-72`, configured isolated automatic deployment and made the fictional voice slice available at https://receptionist.nullcorp.dev/ava-first-72/. Testing login is in an ignored local file, never copied into records. Verified two successful hosted pipelines, all 37 tests with the isolated PostgreSQL catalog, production build/Prisma/audit, exact deployed commit, private HTTPS gate and a real OpenAI/Luna browser round trip. Human audible acceptance and provider-cleanup confirmation for the VPS sample remain open.
+
+### Actions
+Commands:
+- Inspected actual Ava source/state, existing VPS services, SSH and GitHub authorization. Used `ssh -F /home/null/.ssh/config` and the already authenticated VPS GitHub CLI. Created the repository with private visibility, committed and pushed source and deployment changes.
+- `npm test`, `npm run check`, root and subpath Vite builds, YAML parsing and `bash -n` locally. Hosted CI seeded separate PostgreSQL 17 and passed all 37 tests, Prisma validate/generate, build and zero reported audit vulnerabilities. Final run: https://github.com/mrmcgrain/ava-first-72/actions/runs/44802901381.
+- Installed a dedicated systemd service, restricted deployment upload/activation commands, dedicated SSH key and repository deployment secrets. Key values were never printed. Verified the existing authorized OpenAI key matches the VPS key and configured only that credential in the isolated root-readable runtime env.
+- Added and tested the Nginx private HTTPS path with a configuration backup. Verified the receptionist remains HTTP 200. No receptionist source or source env mutation.
+- External checks verified unauthenticated/wrong-password 401, authenticated page/health 200 and foreign-Origin 403. Real Chromium verified WebRTC, actual Luna invocation, both synthetic records and completed short explanation; mobile width 390 had no horizontal overflow.
+- Dedicated key rejected shell execution; upload rejected a traversal archive. Deliberately failing release restored the previous version; hardened and retested health verification. Installed activation hash matched source and the probe was removed.
+- Restored the local root-path browser build and restarted the local review app with current source; loopback health voice configured. Closed synthetic browser session.
+Files changed:
+- `.github/workflows/deploy.yml`, `deploy/`: checked-build deployment, restricted upload, service and health-verified rollback.
+- `src/config.mjs`, `src/app.mjs`, browser/Vite files, `.env.example`, and three test files: trusted HTTPS origin, release ID, subpath support and guest-capability header compatible with the testing login.
+- README, architecture/runtime/deployment/validation docs, sanitized deployment evidence and changelog.
+- Project state, exact transcript, conversation history and root recaps/index.
+Decisions:
+- Use existing HTTPS hostname under an isolated `/ava-first-72/` location; no DNS change. Separate Ava service/account and fixture catalog, independent of the home computer and receptionist database.
+- OpenAI key stays on VPS; CI only receives restricted deployment access. Testing credential and key files remain ignored and excluded from mirrors.
+- Keep actual routing, combined plans, persistence and production integrations deferred. Remote hosting does not claim full PRD acceptance.
+Errors/Fixes:
+- Existing local system SSH include permission failure bypassed with explicit approved user config; no system SSH edits.
+- Bootstrap initially rejected an ambiguous repeated `server_name`; tightened its anchor to the intended HTTPS server block before the Nginx mutation. `nginx -t` and existing routes verified.
+- First rollback restored the old release but the immediate verification request raced startup. Added failure-counter reset and readiness wait for the restored release, reran deliberately failed startup and verified healthy recovery.
+- One long live answer was incomplete, reason uncaptured; requested short restatement completed. Provider end returned false confirmation, while local tracks/peer/UI cleared and the app warned correctly. No confirmed remote termination claim.
+
+### Next Steps
+- User tests a fictional spoken conversation on the intended remote device and saves the private testing login for that device.
+- Investigate provider cleanup/incomplete answers if reproduced. Review first slice before further milestones.

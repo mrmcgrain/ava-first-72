@@ -1,62 +1,72 @@
 # Project state
 
 ## Objective
-Independent Ava First 72 v0.1 fictional resource navigator. First guest browser voice -> Luna -> reviewed resource -> spoken explanation increment implemented. Private VPS testing and GitHub CI/CD are now authorized; full v0.1 acceptance is incomplete.
+Independent Ava First 72 v0.1 fictional resource navigator. First guest browser voice -> Luna -> reviewed resource -> spoken explanation slice is implemented and available for private VPS testing. Full v0.1 acceptance is incomplete.
 
 ## Architecture
-React/Vite microphone client -> local Express SDP exchange -> OpenAI Realtime / Ava. Ava's `luna_search_resources` function -> capability-scoped backend -> separate deterministic Luna service -> schema-validated fictional JSON or optional PostgreSQL/Prisma catalog. Tool result returns over the actual Realtime data channel. Routing adapter explicitly unavailable.
+React/Vite browser -> HTTPS Nginx testing login -> loopback Express SDP exchange -> OpenAI Realtime / Ava. Ava's `luna_search_resources` -> capability-scoped backend -> deterministic Luna service -> schema-validated fictional JSON or optional separate PostgreSQL/Prisma catalog. Tool result returns over the actual Realtime data channel. Routing explicitly unavailable. Localhost remains supported.
 
 ## Important files
-- `README.md`: local and remote run commands and fictional caller review script.
-- `.github/workflows/deploy.yml`, `deploy/`, `docs/deployment.md`: CI/CD workflow, isolated VPS setup and recovery runbook.
-- `docs/architecture.md`, `docs/source-reuse-audit.md`: written before app scaffolding, updated to final facts.
-- `docs/features/browser-voice-luna.md`: runtime APIs, configuration, limits and failures.
-- `docs/validation.md`, `docs/live-smoke-evidence.json`: verified evidence and incomplete PRD gates.
-- `docs/input-manifest.json`: original input hashes, all rechecked unchanged.
-- `src/voice/`, `src/luna/`, `src/resources/`, `src/routing/`: separate voice, research, catalog and route boundaries.
+- `.github/workflows/deploy.yml`, `deploy/`, `docs/deployment.md`: checked-build CI/CD, one-time administrator setup, separate service and recovery runbook.
+- `docs/deployment-evidence.json`, `docs/validation.md`, `docs/live-smoke-evidence.json`: sanitized local/remote evidence and incomplete acceptance gates.
+- `README.md`: remote/local access and fictional caller review script.
+- `docs/architecture.md`, `docs/source-reuse-audit.md`, `docs/features/browser-voice-luna.md`: service contracts, source provenance and current runtime behavior.
+- `docs/input-manifest.json`: original supplied input hashes; inputs were not changed.
+- `src/voice/`, `src/luna/`, `src/resources/`, `src/routing/`: separate voice, lookup, catalog and route boundaries.
 - `fixtures/resources.json`: two reviewed synthetic meal records, one meals category, fixed 2026-11-20 intake date.
-- `prisma/schema.prisma`: catalog only, Category/Resource/ResourceCategory. No caller or history tables.
-- `logs/prompt-log.md`: canonical exact prompt and visible response log, begins with this build request.
-- Root `dailyprompt.md`, `weeklyprompt.md`, `allPrompts.md`: dated recaps and transcript index.
+- `prisma/schema.prisma`: catalog only, Category/Resource/ResourceCategory. No caller/history tables.
+- `logs/prompt-log.md`: canonical exact available user-prompt and visible assistant-response transcript. Prior delivery uncertainty is labeled.
+- `dailyprompt.md`, `weeklyprompt.md`, `allPrompts.md`: dated recaps and transcript index.
 
 ## Services
-- Local review app running at `http://localhost:3072`, bound to 127.0.0.1. Started manually in this session; not an installed reboot-persistent service.
+- Private VPS app: https://receptionist.nullcorp.dev/ava-first-72/. HTTPS page and APIs require the testing login. Username `michael`; password only in ignored `.local/testing-access.txt` and root-only VPS recovery file. Never copy it into records or Git.
+- VPS `ava-first-72.service`: separate `ava-first-72` user, loopback 3072, enabled at boot and restart on failure. Runtime catalog is JSON, independent of the home computer or receptionist database.
+- Private GitHub source: https://github.com/mrmcgrain/ava-first-72, `main`. Code pushes and manual dispatch run CI/CD; record-only changes skip automatic runs.
+- VPS releases: `/srv/ava-first-72/releases/<commit>` and root-managed `current` symlink. Restricted `ava72-deploy` SSH upload key; activation validates a full SHA, restarts only Ava, verifies health and restores the previous healthy release on failure.
 - OpenAI requested model `gpt-realtime-2.1-mini`, voice `marin`, transcription `gpt-4o-mini-transcribe`.
-- Authorized existing OpenAI key read at runtime from an external env file or process env. No credential file copied into Ava. Existing receptionist project remains unchanged by this work.
-- Optional isolated `ava_first_72_test` PostgreSQL cluster under `.local/pgdata`, Unix socket on port 55472, stopped after tests. Review app uses JSON, no DB service needed.
-- No phone, SMS, real transfer, identity, saved-plan, booking or dashboard integrations.
+- Previously approved reused key was confirmed identical on the VPS. Only that value was configured in root-readable `/etc/ava-first-72/runtime.env`. It is absent from the browser, Git and GitHub Actions. Existing receptionist source/env files are unchanged.
+- Existing receptionist HTTPS virtual host has an additive Nginx Ava include, with its original configuration backed up. Receptionist `/app/` still returns 200.
+- Local review app: http://localhost:3072, manually running with the current source and root-path build; not installed for local reboot persistence. It reads the existing authorized external env file.
+- Optional isolated local PostgreSQL cluster under `.local/pgdata`, socket port 55472, stopped after initial tests. CI uses a separate disposable PostgreSQL 17 catalog.
+- No phone, SMS, transfer, identity, saved-plan, booking or dashboard integrations.
 
 ## Environment
-Linux. Node 26.13.1, npm 11.20.0, Python 3.14.8 observed. Express 5.3.0, React 19.3.1, Vite 8.3.8, Zod 4.6.7, Prisma/client/pg-adapter 7.10.1 pinned. Scoped Effect override 3.22.1. Chromium via Playwright CLI; bundled Python/openpyxl used read-only for workbook inspection.
+Local Linux, Node 26.13.1, npm 11.20.0, Python 3.14.8 observed. VPS Linux, Node 22.22.3, npm 10.9.8, Nginx and systemd. CI Ubuntu 24.04, Node 22.22.3 and PostgreSQL 17. Pinned Express 5.3.0, React 19.3.1, Vite 8.3.8, Zod 4.6.7, Prisma/client/pg-adapter 7.10.1; scoped Effect override 3.22.1. Real Chromium via Playwright CLI.
 
 ## Decisions
-- Real project root `/mnt/dev/23/ava-first-72`. The original `/mnt/dev/23/Ava Resources` conversation workspace remains empty.
-- Source ZIP read directly without extraction or execution; reuse protocol/test patterns, no verbatim application-source copy.
-- All categories are data, not a hardcoded six-category enum. Only one category loaded now; no full 211 coverage claim. Workbook real provider rows not ingested; rights/review/freshness unresolved.
-- Fixed test clock `2026-11-20T11:00:00-07:00`. Reviewed means synthetic fixture consistency review, not real provider validation.
-- Guest help requires no account or persistence consent. No personal-history writes, server transcript logs, raw audio recording, browser storage or save endpoints.
-- Five-minute sessions, two concurrent, four attempts per fifteen minutes, eight unique tools, twenty browser-observed responses, 1,000 output tokens per response. Cost bounds are not a guaranteed currency cap.
-- Generic routing/planning/consent interfaces documented for later increments, disabled now. Missing route returns no legs or feasibility assurance.
-- Private repository created: https://github.com/mrmcgrain/ava-first-72. Origin configured. GitHub CLI authorization comes from the existing VPS connection; no GitHub token was saved locally.
-- Local repository credential helper invokes the authenticated VPS GitHub CLI over administrator SSH. No system SSH configuration was modified.
-- Remote testing path: https://receptionist.nullcorp.dev/ava-first-72/. Dedicated systemd service/account and restricted deploy user/key configured. First pipeline run pending.
-- Testing login is in ignored `.local/testing-access.txt`; no password belongs in Git or Obsidian. Reused OpenAI credential was confirmed identical on the VPS and configured only in root-readable `/etc/ava-first-72/runtime.env`.
-- Obsidian mirror `/mnt/data/Obsidian/SecondBrain/01-Projects/ava-first-72`; records and recaps synchronized with verified SHA-256 hashes at 2026-11-20T12:08:38-07:00.
+- Real project root `/mnt/dev/23/ava-first-72`; original `/mnt/dev/23/Ava Resources` remains an empty conversation workspace.
+- User explicitly authorized a private repository, commits/pushes needed to publish it and VPS CI/CD for testing away from home. Later milestones remain unrequested.
+- Reuse architectural/protocol/test patterns from the read-only source ZIP; no verbatim app-source copy or receptionist application changes.
+- Categories are data. Only one loaded category now; workbook provider rows are not ingested and no complete 211 coverage is claimed.
+- Fixed scenario clock `2026-11-20T11:00:00-07:00`. Reviewed means synthetic fixture consistency, not provider validation.
+- Guest help has no account or persistence consent. Only temporary in-memory state. No history writes, server transcript logs, raw-audio recording, browser storage or save endpoints.
+- Five-minute sessions, two concurrent, four creation attempts per fifteen minutes, eight unique tools, twenty browser-observed responses, 1,000 output tokens per response. These are not a guaranteed currency cap.
+- Bind to loopback; allow local origins and exact configured HTTPS origin. Browser uses `X-Ava-Session-Token` so private HTTP Basic Authorization remains available. Vite base path handles local root and `/ava-first-72/` builds.
+- CI has read-only repository permissions, SHA-pinned official actions and no OpenAI credential. Production dependency install skips lifecycle scripts because the remote runtime uses the fixture catalog.
+- Privileged deployment scripts, service and Nginx files are installed by the administrator, never replaced by ordinary application deployment.
+- Local Git credential helper invokes the already authenticated VPS GitHub CLI over SSH. No GitHub token saved locally. Explicit `-F /home/null/.ssh/config` bypasses a pre-existing system SSH include permission error without editing SSH settings.
 
 ## Known issues
-- Physical microphone speech recognition, human speaker audibility, understandability and natural interruptions have not been accepted by the user. Automated live test used a silent synthetic microphone and a fictional text turn.
-- Prompt's 70-word target is guidance; final observed answer was longer, but complete and grounded.
-- Actual walking/Valley Metro routing, combined planning, consent save/resume/versioning, dispute review and reported-outcome collection are not implemented. AT-01..AT-10 full exit gate not passed.
-- Data licensing/freshness, reviewer authority, retention/deletion, production identity/recovery, transit engine/feed/version/access cost and concurrency benchmarks remain open.
-- Remote hangup is best effort when the provider/network fails. Local microphone cleanup is independent. Final live end did confirm provider shutdown.
+- Physical microphone recognition, human audibility, understanding and natural interruptions remain unaccepted. Live checks used a muted synthetic microphone and fictional text turns.
+- One remote longer answer was `incomplete`; its reason was not captured. A requested short restatement completed. The prompt's word target is guidance.
+- The VPS smoke end returned 200 but `provider_ended: false`; the app correctly warned that remote shutdown was unconfirmed. Local peer/tracks closed and guest UI data cleared. Do not claim confirmed provider termination for that sample. Provider cleanup remains best effort on network/service failure.
+- Routing, combined planning, consent save/resume/versioning, dispute review and reported outcomes are unimplemented. AT-01 through AT-10 full exit gate has not passed.
+- Data licensing/freshness, review authority, retention/deletion, production identity/recovery, transit provider/feed/cost and concurrency benchmarks remain open.
 
 ## Current work
-Deploying the first voice slice for private testing away from home. Repository and VPS infrastructure exist; push, hosted CI/CD run and external browser verification are in progress.
+Private repository and automatic VPS deployment complete. Ready for the user's remote fictional microphone test. Updated 2026-11-20T12:35:11-07:00.
 
 ## TODO
-- User performs an audible fictional conversation with their own microphone using the README script; record actual result on return.
-- Review architecture/reuse audit and first slice before starting M3.
-- Later reviewed increments: actual computed routing, combined itineraries, consent/continuity, then all ten PRD acceptance scenarios.
+- Perform an audible fictional conversation on the intended remote phone/computer; verify recognition, natural interruptions and microphone-off behavior.
+- Investigate repeated incomplete answers or unconfirmed provider cleanup if reproduced; the observed VPS sample is documented.
+- Review architecture and first slice before M3. Later reviewed increments: real routing, combined itineraries, consent continuity, then all ten PRD acceptance scenarios.
 
 ## Last known working state
-34 automated tests passed, no failures/skips with isolated PostgreSQL enabled; syntax check, production build, Prisma validate/generate and npm audit passed, audit reported zero vulnerabilities. Real OpenAI WebRTC connected; Ava called Luna and returned the two source-backed fictional records; final model explanation completed with correct cutoff, ID rule and unknown travel/supply disclosure. Final live DELETE returned 200/provider_ended true; peer and playback stream closed, findings/transcript cleared and local/session storage empty. Mobile width390 had no horizontal overflow. User audible acceptance remains pending.
+- Deployed runtime `19a765bb5febcf693597a2a5e31e18bceeb7e055`; final successful CI/CD: https://github.com/mrmcgrain/ava-first-72/actions/runs/44802901381. All 37 tests passed with isolated PostgreSQL, zero failures/skips, syntax/build/Prisma and audit checks passed. Public authenticated health returned this exact SHA and voice configured.
+- Private visibility confirmed. External no-login/wrong-login returned 401, valid page/health returned 200, foreign Origin returned 403. Existing receptionist returned 200.
+- Live HTTPS Chromium connected to OpenAI, the real model called Luna, two fictional source-backed records returned and a short generated explanation completed. Browser local cleanup passed; remote hangup confirmation did not. Mobile width 390 had no horizontal overflow.
+- Deployment key rejected a shell command, upload rejected a traversal archive, and a deliberately failed release restored and verified the prior healthy release. Probe removed. Installed activation script hash matched the checked source.
+- Localhost root build and current server were restored and health returned voice configured. Earlier local database-enabled run passed 34 tests; added deployment tests raise hosted total to 37.
+
+## Records and mirror
+Project files are authoritative. Obsidian destination: `/mnt/data/Obsidian/SecondBrain/01-Projects/ava-first-72`. Standard records plus the three recaps/index files are mirrored using hash-verifying helpers. No credentials, application source or runtime files are mirrored. The final response is captured before emission, with delivery to be reconciled next turn.

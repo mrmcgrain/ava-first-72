@@ -77,5 +77,10 @@
     "initial_rollback_restored_previous_release": true,
     "rollback_health_retest": "passed: previous release and voice readiness verified after deliberately failed starts"
   },
-  "contains_credentials_sdp_or_session_capabilities": false
+  "contains_credentials_sdp_or_session_capabilities": false,
+  "final_ci_run": "https://github.com/mrmcgrain/ava-first-72/actions/runs/44802901381",
+  "final_deployed_sha": "19a765bb5febcf693597a2a5e31e18bceeb7e055",
+  "final_ci_status": "success",
+  "installed_activation_matches_source": true,
+  "rollback_probe_removed": true
 }

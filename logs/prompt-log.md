@@ -146,3 +146,65 @@ The exact final text follows. Delivery is pending emission and must be reconcile
 ```json
 "I found the app in `/mnt/dev/23/ava-first-72`; the “Ava Resources” folder is just the empty conversation workspace. I’ll deploy Ava First 72 with HTTPS for microphone access and a login gate for private testing. I’m checking VPS access and GitHub authentication now."
 ```
+
+<!-- Commentary captured 2026-11-20T12:32:53-07:00; per-message times unavailable; visible order preserved. -->
+
+### assistant / commentary
+
+```json
+"The VPS is reachable, and its GitHub CLI is signed in to `mrmcgrain`. The GitHub connector isn’t connected, so I’ll use that existing access.\n\nI’ll use `https://receptionist.nullcorp.dev/ava-first-72/`, which already has HTTPS. Ava will run as a separate service, with a testing login and automatic deployment after checks pass on `main`. I’m also applying the API credential skill using your earlier approval to reuse the existing OpenAI key."
+```
+
+### assistant / commentary
+
+```json
+"The deployment changes now handle the `/ava-first-72/` URL and keep the testing login separate from voice-session authentication. I’m adding checks for the trusted HTTPS origin, then setting up a dedicated service account and deployment key scoped to Ava."
+```
+
+### assistant / commentary
+
+```json
+"The private repository is created at [mrmcgrain/ava-first-72](https://github.com/mrmcgrain/ava-first-72). The local checks pass, including the new HTTPS-origin and login/session compatibility tests. I’m finishing the VPS setup, then I’ll push the code and verify the GitHub deployment run and public HTTPS endpoint."
+```
+
+### assistant / commentary
+
+```json
+"The code is pushed, and GitHub is running the full checks with an isolated test database. The private HTTPS path is protected, and the existing receptionist page still returns successfully. After deployment finishes, I’ll use Playwright to check the remote app and a live Ava-to-Luna conversation."
+```
+
+### assistant / commentary
+
+```json
+"The first GitHub deployment passed: all 37 tests, the build, dependency audit, and VPS activation succeeded. The external checks confirm that the login gate works and cross-origin API requests are rejected. I’m finishing the live browser check and testing rollback before handing over the link and login details."
+```
+
+### assistant / commentary
+
+```json
+"The remote browser connected to OpenAI, Ava called Luna, and Luna returned both fictional records. Ava completed a short spoken summary. One longer reply was marked incomplete, so I’ll record that limitation. I’m now checking session cleanup and recovery after a deliberately failed deployment."
+```
+
+### assistant / commentary
+
+```json
+"The rollback test restored the previous working release. I found a timing gap in the verification and tightened it so deployment waits for the restored service to become healthy.\n\nEnding the browser session also stopped the microphone and cleared its temporary data. OpenAI did not confirm the remote hangup on that test, and the app displayed its cleanup warning. I’ll keep that result in the validation notes."
+```
+
+### assistant / commentary
+
+```json
+"The final pipeline is green, and the public endpoint is serving the expected release. The rollback retest also passed with health verification. I’m saving and syncing the project records, then I’ll give you the URL and the local file containing your testing login."
+```
+
+### assistant / final prepared for emission
+
+- Prepared: 2026-11-20T12:35:11-07:00
+- Turn ID: 01cedd0d-a667-4e64-be64-73052b1c6b06
+- Status: response fully captured; delivery pending actual emission. Reconcile on the next turn.
+
+```json
+"Done. **[Open Ava First 72](https://receptionist.nullcorp.dev/ava-first-72/)** is live on the VPS and runs independently of your home computer.\n\n- [Private GitHub repository](https://github.com/mrmcgrain/ava-first-72).\n- [Successful CI/CD run](https://github.com/mrmcgrain/ava-first-72/actions/runs/44802901381): all **37 tests passed**, followed by a successful build and deployment.\n- Testing username: `michael`. The password is in [your testing login file](/mnt/dev/23/ava-first-72/.local/testing-access.txt). Save those details for use on your other devices.\n\nCode pushes to `main` now run checks and deploy automatically. The service starts at boot, and failed releases roll back to the previous healthy version. I verified rollback with a deliberately failing release.\n\nOpen the live URL, sign in, allow microphone access, and click **Start microphone**. This is still the fictional first slice; your physical microphone and audible conversation test are pending.\n\nThe remote browser test verified the OpenAI connection and Luna lookup. One long reply was incomplete, and one end request lacked provider confirmation. The browser microphone stopped and temporary data cleared. Both findings are recorded in the [validation notes](/mnt/dev/23/ava-first-72/docs/validation.md).\n\nProject records and recaps are saved and mirrored to Obsidian."
+```
+
+<!-- Current turn capture complete; this supersedes its INCOMPLETE capture marker without claiming delivery before emission. -->
