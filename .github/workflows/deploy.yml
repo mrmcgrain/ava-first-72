@@ -47,6 +47,7 @@ jobs:
           node-version: '22.22.3'
           cache: npm
       - run: npm ci
+      - run: bash -n deploy/bootstrap.sh deploy/upload.sh deploy/activate.sh
       - run: npm run check
       - run: npm run db:validate && npm run db:generate
       - run: npm run db:push && npm run db:seed

@@ -7,6 +7,7 @@ Executed on 2026-11-20 in America/Phoenix. This is the first guest resource-look
 | Check | Result | Evidence and limits |
 | --- | --- | --- |
 | Node tests with isolated PostgreSQL enabled | 34 passed, 0 failed, 0 skipped | `output/automated-tests.txt`; fixtures, generic categories, intake/eligibility/disputes, setup, allowlist, malformed input, capability isolation, dedup, limits, expiry, guest cleanup, browser lifecycle and optional database parity |
+| Private GitHub CI/CD | 37 passed, 0 failed, 0 skipped; checks and deploy succeeded | [First hosted run](https://github.com/mrmcgrain/ava-first-72/actions/runs/44801685807), separate PostgreSQL 17 catalog, pinned Node 22.22.3, build, Prisma and zero reported audit vulnerabilities |
 | JavaScript syntax | Passed, 20 modules at execution | `npm run check`; JSX parsed by production build |
 | Production React/Vite build | Passed | `npm run build`; built assets served by local Express |
 | Prisma schema | Valid | `npm run db:validate` |
@@ -44,7 +45,7 @@ Artifacts:
 3. The Host-header test originally used native fetch, which normalized the header. Changed the test to raw Node HTTP so it actually exercises the rebinding guard; the guard correctly returns 403.
 4. The Prisma CLI needed the temporary PostgreSQL socket port in the URL authority, not only a `port` query parameter. Corrected the test connection string, applied only the Ava schema, seeded two fictional resources and passed the database integration.
 5. The installed Playwright skill wrapper has CRLF line endings and could not execute on Linux. Used its documented underlying `npx --package @playwright/cli playwright-cli` invocation. No installed skill file was modified.
-6. Initial npm install reported the Effect `Schema.TemplateLiteral` advisory through Prisma configuration. The [upstream advisory](https://github.com/Effect-TS/effect/security/advisories/GHSA-7589-6fvf-x4pw) lists the patch in 3.22.1. For this new, uncommitted checkout, `package-lock.json` SHA-256 is `d82f99e70cacbae23ae5ffd1af4b6ecf14ebb15bee140bc01beb5a7b97954a93`. Prisma 7.10.1 selected Effect 3.20.0; this new project's manifest pins a scoped override to 3.22.1. Prisma validate/generate, all tests and a fresh npm audit pass with that resolution. No deployment or upstream dismissal is asserted.
+6. Initial npm install reported the Effect `Schema.TemplateLiteral` advisory through Prisma configuration. The [upstream advisory](https://github.com/Effect-TS/effect/security/advisories/GHSA-7589-6fvf-x4pw) lists the patch in 3.22.1. At initial dependency selection, `package-lock.json` SHA-256 is `d82f99e70cacbae23ae5ffd1af4b6ecf14ebb15bee140bc01beb5a7b97954a93`. Prisma 7.10.1 selected Effect 3.20.0; this new project's manifest pins a scoped override to 3.22.1. Prisma validate/generate, all tests and a fresh npm audit pass with that resolution. No upstream advisory dismissal is asserted.
 
 ## Reproduce automated checks
 
@@ -72,7 +73,19 @@ This synthetic local fixture used a trust-authenticated Unix socket, no password
 
 ## User audible review
 
-Open `http://localhost:3072`, click Start microphone and allow the microphone. Use the fictional caller from the README. Verify that you hear the exact opening, Ava understands your speech, requests useful clarifications, delegates to Luna, completes a concise sourced explanation, allows a natural interruption/repetition and states the fictional/routing limits. Click End conversation and verify the microphone indicator turns off and the transcript/findings clear. Do not count this as passed until a user actually performs it.
+Open [the private VPS app](https://receptionist.nullcorp.dev/ava-first-72/) with the testing login, or `http://localhost:3072`, click Start microphone and allow the microphone. Use the fictional caller from the README. Verify that you hear the exact opening, Ava understands your speech, requests useful clarifications, delegates to Luna, completes a concise sourced explanation, allows a natural interruption/repetition and states the fictional/routing limits. Click End conversation and verify the microphone indicator turns off and the transcript/findings clear. Do not count this as passed until a user actually performs it.
+
+## Private VPS browser verification
+
+The first deployed release was `67598c6b01d2f760eb5e1696b8a093c20a2af284`. The private repository was independently verified as `PRIVATE`. The service runs as `ava-first-72`, listens only on loopback and is enabled at boot. External checks returned 401 without a login or with a wrong password, 200 for the authenticated page and health endpoint, and 403 for an untrusted Origin. Existing receptionist `/app/` remained HTTP 200.
+
+Real Chromium loaded the HTTPS path and its prefixed assets, connected WebRTC to OpenAI and received a greeting. A fictional text turn made the real model call Luna. The VPS returned both authored records and source IDs. A longer generated answer was marked `incomplete`; its reason was not captured. A requested short restatement completed and included the primary cutoff, backup and fictional/unavailable-routing disclosure. Prompt word limits remain guidance.
+
+End returned HTTP 200 with `provider_ended: false`. Browser peer and microphone tracks closed, playback cleared, transcript/findings cleared and browser storage remained empty. The app correctly showed its remote-shutdown warning. This test does not establish confirmed provider-side termination. Physical speech and human audibility remain pending. A 390-pixel viewport had document width 390 and no horizontal overflow.
+
+The dedicated deployment SSH key rejected a shell command. The upload handler rejected a path-traversal archive before activation. A deliberately failing release restored the previous release; the first immediate test request exposed a startup-timing race in the verification. Activation now resets systemd failure counters and waits for health after restoring a release. The final rollback retest is recorded in the deployment evidence.
+
+See [deployment evidence](deployment-evidence.json), the [VPS runbook](deployment.md), `output/playwright/vps-live.png` and `output/playwright/vps-mobile.png`. Screenshots and browser authentication configuration remain ignored. No credential or SDP is in the durable evidence.
 
 ## PRD acceptance status
 

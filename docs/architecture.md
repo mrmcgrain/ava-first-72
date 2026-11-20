@@ -82,9 +82,9 @@ ava-first-72/
 
 | Endpoint | Purpose | Authority and failure behavior |
 | --- | --- | --- |
-| `GET /api/health` | Local readiness, catalog source, scenario clock, enabled capabilities | No secrets, transcripts or credentials |
-| `POST /api/voice/sessions` | Accept `application/sdp`, exchange with OpenAI | Same-origin loopback only; bounded offer length, setup timeout and creation limit; server owns model/config |
-| `POST /api/voice/sessions/:id/tools` | Execute one completed model function call | Ephemeral capability in Authorization; exact allowlist, strict argument schema, bounded calls; same ID deduplicated, changed payload rejected |
+| `GET /api/health` | Readiness, release commit, catalog source, scenario clock, enabled capabilities | No secrets or transcripts; private VPS login applies remotely |
+| `POST /api/voice/sessions` | Accept `application/sdp`, exchange with OpenAI | Configured same-origin request; bounded offer length, setup timeout and creation limit; server owns model/config |
+| `POST /api/voice/sessions/:id/tools` | Execute one completed model function call | Ephemeral capability in `X-Ava-Session-Token`, legacy Bearer accepted; exact allowlist, strict argument schema, bounded calls; same ID deduplicated, changed payload rejected |
 | `DELETE /api/voice/sessions/:id` | Hang up and discard guest state | Capability required; best-effort provider hangup, bounded HTTP timeout |
 
 No transcript, save, resume, identity, transfer, phone, SMS, appointment or dashboard endpoints exist in this increment. Capabilities stay in browser memory, never localStorage, sessionStorage or URL parameters. They are access tokens for one temporary fictional voice session, not production authentication.
@@ -147,7 +147,7 @@ Future `buildPlan({prioritizedNeeds, candidates, appointments, constraints, rout
 ## Privacy, limits and operations
 
 - The user authorized reuse of the existing OpenAI key. Read only `OPENAI_API_KEY` from the authorized external environment file at process startup, or from the process environment. Do not copy an environment file or load its unrelated variables. Never send the key to Vite/browser code, docs or logs.
-- Bind only to loopback and accept only local same-origin requests. No external hosting or real callers. These controls are a local demonstration boundary, not production identity security.
+- Bind only to loopback. Accept local origins and one explicitly configured HTTPS origin through Nginx. Private remote testing uses HTTP Basic access on `/ava-first-72/`, a separate service account and checked-build CI/CD. See [deployment](deployment.md). Fictional callers only; the testing login is separate from future production identity.
 - Guest state is limited to a random session capability, call ID, expiry and bounded tool-dedup results in process memory. Discard on end/expiry/shutdown. Browser transcript is temporary React state, cleared when the call ends. No audio recording, server transcript logs, account or personal-history writes.
 - OpenAI processes audio and tool context in the cloud. Local guest behavior does not assert zero provider retention. Usage is billable.
 - Default five-minute session, two concurrent sessions, four creation attempts per fifteen minutes, eight unique tool calls per session, 1,000 model output tokens per response and a browser response ceiling. Ava is instructed to use at most 70 words per spoken response. Output limits include audio tokens. An early live answer stopped mid-sentence; the budget was conservatively raised from 400. A later event trace established `turn_detected` cancellations caused by the synthetic microphone signal, so a silent test device is needed for a clean protocol check. No token-limit root cause is asserted for the early untraced interruption. Provider hangup on expiry/end bounds ordinary use. These are operational bounds, not a guaranteed currency spend cap against a modified browser.

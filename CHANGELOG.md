@@ -9,6 +9,9 @@
 ### Changed
 - 2026-11-20: Configurable trusted HTTPS origin, subpath-aware browser assets/API calls and separate guest-capability header compatible with HTTP Basic testing access.
 
+### Fixed
+- 2026-11-20: Reset service failure counters during deployment and wait for the restored release's health check during rollback.
+
 ### Added
 
 - 2026-11-20: Independent Ava First 72 first guest voice slice. Added architecture and read-only receptionist source audit, a loopback Express API, React/Vite microphone client, server-key OpenAI Realtime exchange, capability-scoped temporary sessions, strict Luna tool dispatch and reviewed fictional resource lookup. Added arbitrary loaded-category matching, deterministic intake/eligibility screening, source provenance, primary/backup results and explicit unavailable routing. Added an optional isolated PostgreSQL/Prisma catalog and tests. No phone, SMS, account, saved-plan, production identity or dashboard implementation.

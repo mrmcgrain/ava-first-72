@@ -26,7 +26,7 @@ Only `response.done` triggers completed function execution. Waiting for the pare
 ## Configuration and entry points
 
 - `src/server.mjs` binds to `127.0.0.1:3072`, loads the selected catalog, creates Luna and voice services, and closes active remote calls on shutdown.
-- `src/config.mjs` reads `OPENAI_API_KEY` or the authorized `OPENAI_API_KEY_FILE`, `PORT`, `OPENAI_REALTIME_MODEL`, `CATALOG_BACKEND`, optional `DATABASE_URL` and optional `AVA_DEV_ORIGIN`.
+- `src/config.mjs` reads `OPENAI_API_KEY` or the authorized `OPENAI_API_KEY_FILE`, `PORT`, `OPENAI_REALTIME_MODEL`, `CATALOG_BACKEND`, optional `DATABASE_URL`, optional `AVA_DEV_ORIGIN`, trusted HTTPS `AVA_PUBLIC_ORIGIN` and full-commit `AVA_RELEASE_SHA`.
 - Default voice model: `gpt-realtime-2.1-mini`; output voice: `marin`; transcription model: `gpt-4o-mini-transcribe`; server VAD with interruption support.
 - Model output limit: 1,000 tokens including audio. Prompt requests at most 70 spoken words per turn. Default session duration: 300 seconds; maximum two concurrent sessions; four creation attempts per fifteen minutes; eight unique tools and twenty browser-observed model responses per session.
 - `fixtures/resources.json` contains one meals category and two authored fictional providers, reviewed for this synthetic scenario only.
@@ -34,11 +34,11 @@ Only `response.done` triggers completed function execution. Waiting for the pare
 
 ## API and schemas
 
-`GET /api/health` returns readiness, enabled capabilities, scenario time and safe limits. `voice_configured` indicates a credential is present, not a successful billable connection.
+`GET /api/health` returns readiness, release commit, enabled capabilities, scenario time and safe limits. `voice_configured` indicates a credential is present, not a successful billable connection.
 
 `POST /api/voice/sessions` accepts `Content-Type: application/sdp` and a bounded audio SDP offer. Returns `201` with SDP answer, random guest ID/capability, greeting, expiry and response limit. It does not return the OpenAI key, remote call ID or instructions. Model/configuration choices stay server-side. The provider call ID comes from the documented `Location` header so the backend can hang up.
 
-`POST /api/voice/sessions/:id/tools` requires `Authorization: Bearer <ephemeral capability>`, `name`, `call_id` and `arguments`. The only tool is `luna_search_resources`. Its strict schema in `src/luna/contracts.mjs` accepts arbitrary bounded category words, caller-reported origin and optional age/ID/mobility constraints. Server scenario time cannot be overridden by tool input. Unknown fields and malformed JSON are rejected.
+`POST /api/voice/sessions/:id/tools` requires `X-Ava-Session-Token: <ephemeral capability>`, `name`, `call_id` and `arguments`. Legacy `Authorization: Bearer <ephemeral capability>` also works, but the browser uses the separate header so Nginx's private HTTP Basic login retains Authorization. The only tool is `luna_search_resources`. Its strict schema in `src/luna/contracts.mjs` accepts arbitrary bounded category words, caller-reported origin and optional age/ID/mobility constraints. Server scenario time cannot be overridden by tool input. Unknown fields and malformed JSON are rejected.
 
 The tool returns `output` with `partial`, `no_match` or `error`, fictional flag, scenario clock, sources, candidates, excluded IDs/reasons, primary/backup IDs, verification fields and unknowns. `partial` is deliberate: routing and supply are unverified. Browser speech uses the complete session instructions plus tool output; it does not replace them with a narrower per-response instruction. `responseInstructions` is also returned for other trusted clients and unit-tested guidance.
 
@@ -58,7 +58,7 @@ Server memory holds the capability hash, remote call ID, expiry and bounded in-f
 
 Cancel during a pending microphone prompt stops a late stream. Cancel during SDP setup closes local media immediately and ends a late-created provider session when its response arrives. Unexpected peer failure, page hide, expiry and component cleanup stop tracks and close the data channel/peer. Browser audio blocking offers a Play Ava audio action.
 
-Loopback host/origin guards, no-store responses, capability ownership, request bounds and conservative limits protect the local test. They do not make this a production service. A modified browser can bypass client response limits; no currency spend cap is claimed. OpenAI cloud processing and provider retention are separate from local guest storage.
+Loopback binding, configured host/origin guards, private VPS HTTP login, no-store responses, capability ownership, request bounds and conservative limits protect the test. Browser API requests use the Vite base path, so the same code works at localhost and `/ava-first-72/`. See [deployment](../deployment.md). A modified browser can bypass client response limits; no currency spend cap is claimed. OpenAI cloud processing and provider retention are separate from local guest storage.
 
 Provider/network failures expose sanitized error messages. Raw SDP, upstream errors, caller text and secrets are not written to application logs. A failed lookup returns an empty error result to Ava; it never creates a resource or route. Routing's adapter explicitly returns `unavailable` with no legs. No live transfer, callback, booking or plan save is claimed.
 

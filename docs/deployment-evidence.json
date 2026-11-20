@@ -1,0 +1,81 @@
+{
+  "date_phoenix": "2026-11-20",
+  "repository": "https://github.com/mrmcgrain/ava-first-72",
+  "visibility": "PRIVATE",
+  "url": "https://receptionist.nullcorp.dev/ava-first-72/",
+  "first_ci_run": "https://github.com/mrmcgrain/ava-first-72/actions/runs/44801685807",
+  "first_deployed_sha": "67598c6b01d2f760eb5e1696b8a093c20a2af284",
+  "ci": {
+    "tests": 37,
+    "passed": 37,
+    "failed": 0,
+    "skipped": 0,
+    "postgresql": true,
+    "build": "passed",
+    "prisma": "passed",
+    "reported_audit_vulnerabilities": 0,
+    "deploy": "success"
+  },
+  "external_http": {
+    "unauthenticated": 401,
+    "wrong_password": 401,
+    "authenticated_page": 200,
+    "authenticated_health": 200,
+    "untrusted_origin": 403,
+    "receptionist_app": 200
+  },
+  "service": {
+    "user": "ava-first-72",
+    "enabled": true,
+    "listener": "127.0.0.1:3072",
+    "catalog": "fictional_fixture",
+    "openai_key_present": true
+  },
+  "browser": {
+    "secure_context": true,
+    "microphone": "synthetic device muted for silent protocol verification",
+    "caller_input": "fictional text over the actual Realtime data channel",
+    "physical_speech_tested": false,
+    "human_audible_acceptance": "pending",
+    "peer_connected": true,
+    "tool": "luna_search_resources",
+    "primary": "demo-meal-a",
+    "backup": "demo-meal-b",
+    "sources": [
+      "fixture-meal-a-v1",
+      "fixture-meal-b-v1"
+    ],
+    "response_statuses": [
+      "completed",
+      "completed",
+      "incomplete",
+      "completed"
+    ],
+    "incomplete_reason": "not captured",
+    "final_short_restatement_completed": true,
+    "received_audio_bytes_at_sample": 145241,
+    "playback_stream_present": true,
+    "end": {
+      "http_status": 200,
+      "provider_ended": false,
+      "peer_closed": true,
+      "tracks_stopped": true,
+      "playback_cleared": true,
+      "transcript_cleared": true,
+      "findings_cleared": true,
+      "local_storage_items": 0,
+      "session_storage_items": 0
+    },
+    "mobile": {
+      "viewport_width": 390,
+      "document_width": 390
+    }
+  },
+  "deployment_controls": {
+    "shell_command_rejected": true,
+    "path_traversal_archive_rejected": true,
+    "initial_rollback_restored_previous_release": true,
+    "rollback_health_retest": "passed: previous release and voice readiness verified after deliberately failed starts"
+  },
+  "contains_credentials_sdp_or_session_capabilities": false
+}
