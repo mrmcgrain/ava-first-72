@@ -1,0 +1,71 @@
+{
+  "date_phoenix": "2026-11-20",
+  "issue": "origin_not_allowed when opening Ava from an external phone/chat link",
+  "before": {
+    "authenticated_direct_open": 200,
+    "authenticated_cross_site_landing_navigation": 403,
+    "error_code": "origin_not_allowed",
+    "real_chromium_external_link": 403
+  },
+  "fix": {
+    "landing_page_only": true,
+    "method": "GET",
+    "fetch_mode": "navigate",
+    "fetch_destination": "document",
+    "host_validation_retained": true,
+    "login_retained": true,
+    "api_origin_checks_retained": true
+  },
+  "deployed_sha": "3b40fc53cc07020887be649619db52ed6a211878",
+  "ci_run": "https://github.com/mrmcgrain/ava-first-72/actions/runs/44806320804",
+  "ci": {
+    "status": "success",
+    "passed": 38,
+    "failed": 0,
+    "skipped": 0,
+    "reported_audit_vulnerabilities": 0
+  },
+  "after_http": [
+    {
+      "check": "external_link",
+      "status": 200
+    },
+    {
+      "check": "opaque_page_navigation",
+      "status": 200
+    },
+    {
+      "check": "foreign_api",
+      "status": 403
+    },
+    {
+      "check": "embedded_page",
+      "status": 403
+    },
+    {
+      "check": "no_login",
+      "status": 401
+    },
+    {
+      "check": "same_origin_api",
+      "status": 200,
+      "release": "3b40fc53cc07020887be649619db52ed6a211878",
+      "voice_configured": true
+    }
+  ],
+  "mobile_chromium": {
+    "source": "HTTPS test page fulfilled locally by browser automation with a real link to the live app",
+    "viewport": 390,
+    "document_width": 390,
+    "landing_loaded": true,
+    "health_status": 200,
+    "voice_configured": true,
+    "origin_error": false,
+    "start_microphone_enabled": true,
+    "secure_context": true,
+    "physical_phone_acceptance": "pending user retry",
+    "no_billable_voice_session_started": true
+  },
+  "screenshot": "output/playwright/phone-external-link-fixed.png",
+  "contains_credentials": false
+}

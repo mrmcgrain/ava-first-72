@@ -103,3 +103,11 @@ See [deployment evidence](deployment-evidence.json), the [VPS runbook](deploymen
 | AT-10 reported outcomes | Deferred. No recommendation is stored as service receipt. |
 
 Stop for review here. Do not proceed to transit, combined planning, continuity or production integrations without the next approved increment. Open product decisions about data rights, review authority, model/concurrency benchmarks, real routing data/costs, retention/deletion and identity/recovery remain in the architecture.
+
+## Phone origin access repair
+
+The user reported `origin not allowed` on a phone. An authenticated external-link request reproduced HTTP 403 while direct navigation returned 200. Real Chromium with a 390-pixel mobile viewport reproduced the same error by clicking a link from an HTTPS page on another origin.
+
+The guard rejected every cross-site request, including ordinary top-level page navigation. It now permits GET navigation only to the landing document with Fetch Metadata mode `navigate` and destination `document`. Host validation, the private login, iframe blocking and API origin checks remain active.
+
+Fix deployed as `3b40fc53cc07020887be649619db52ed6a211878` through [CI run 44806320804](https://github.com/mrmcgrain/ava-first-72/actions/runs/44806320804). All 38 tests passed with PostgreSQL, no skips/failures; build, syntax, Prisma and audit checks passed. External-link navigation now returns 200, the emulated mobile browser loads Ava and enables Start microphone, and health reports the expected release. No-login access still returns 401; foreign-origin API requests and embedded pages return 403. Existing receptionist remains 200. No billable voice request was made for this navigation fix. Actual phone retry is pending. See [phone access evidence](phone-access-evidence.json).

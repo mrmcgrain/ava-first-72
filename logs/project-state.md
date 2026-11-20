@@ -41,7 +41,7 @@ Local Linux, Node 26.13.1, npm 11.20.0, Python 3.14.8 observed. VPS Linux, Node 
 - Fixed scenario clock `2026-11-20T11:00:00-07:00`. Reviewed means synthetic fixture consistency, not provider validation.
 - Guest help has no account or persistence consent. Only temporary in-memory state. No history writes, server transcript logs, raw-audio recording, browser storage or save endpoints.
 - Five-minute sessions, two concurrent, four creation attempts per fifteen minutes, eight unique tools, twenty browser-observed responses, 1,000 output tokens per response. These are not a guaranteed currency cap.
-- Bind to loopback; allow local origins and exact configured HTTPS origin. Browser uses `X-Ava-Session-Token` so private HTTP Basic Authorization remains available. Vite base path handles local root and `/ava-first-72/` builds.
+- Bind to loopback; allow local origins and exact configured HTTPS origin for APIs. Allow normal top-level GET navigation to the static landing document from external chat/email links; retain host validation and block cross-site API calls/iframes. Browser uses `X-Ava-Session-Token` so private HTTP Basic Authorization remains available. Vite base path handles local root and `/ava-first-72/` builds.
 - CI has read-only repository permissions, SHA-pinned official actions and no OpenAI credential. Production dependency install skips lifecycle scripts because the remote runtime uses the fixture catalog.
 - Privileged deployment scripts, service and Nginx files are installed by the administrator, never replaced by ordinary application deployment.
 - Local Git credential helper invokes the already authenticated VPS GitHub CLI over SSH. No GitHub token saved locally. Explicit `-F /home/null/.ssh/config` bypasses a pre-existing system SSH include permission error without editing SSH settings.
@@ -54,7 +54,7 @@ Local Linux, Node 26.13.1, npm 11.20.0, Python 3.14.8 observed. VPS Linux, Node 
 - Data licensing/freshness, review authority, retention/deletion, production identity/recovery, transit provider/feed/cost and concurrency benchmarks remain open.
 
 ## Current work
-Private repository and automatic VPS deployment complete. Ready for the user's remote fictional microphone test. Updated 2026-11-20T12:35:11-07:00.
+Private repository and automatic VPS deployment complete. Ready for the user's remote fictional microphone test. Testing login uses the user-selected password, kept outside records. Phone external-link origin rejection repaired and deployed at 2026-11-20T12:56:16-07:00; emulated mobile browser passes, actual phone retry pending.
 
 ## TODO
 - Perform an audible fictional conversation on the intended remote phone/computer; verify recognition, natural interruptions and microphone-off behavior.
@@ -62,11 +62,13 @@ Private repository and automatic VPS deployment complete. Ready for the user's r
 - Review architecture and first slice before M3. Later reviewed increments: real routing, combined itineraries, consent continuity, then all ten PRD acceptance scenarios.
 
 ## Last known working state
-- Deployed runtime `19a765bb5febcf693597a2a5e31e18bceeb7e055`; final successful CI/CD: https://github.com/mrmcgrain/ava-first-72/actions/runs/44802901381. All 37 tests passed with isolated PostgreSQL, zero failures/skips, syntax/build/Prisma and audit checks passed. Public authenticated health returned this exact SHA and voice configured.
+- 2026-11-20T12:56:16-07:00: Reproduced and fixed external-link `origin_not_allowed`. Live mobile Chromium link now loads Ava, health 200/expected release and microphone button enabled at width 390. Unauthenticated access 401, foreign API and iframe 403. Local review server restarted on the same fixed source. Evidence: `docs/phone-access-evidence.json`.
+- 2026-11-20T12:37:47-07:00: Updated the existing `michael` testing password, root recovery file and ignored local login/browser configuration. New login accepted for page and health (200), former password rejected (401), unauthenticated access rejected (401). Deployed runtime unchanged.
+- Deployed runtime `3b40fc53cc07020887be649619db52ed6a211878`; successful phone-fix CI/CD: https://github.com/mrmcgrain/ava-first-72/actions/runs/44806320804. All 38 tests passed with isolated PostgreSQL, zero failures/skips, syntax/build/Prisma and audit checks passed. Public authenticated health returned this exact SHA and voice configured.
 - Private visibility confirmed. External no-login/wrong-login returned 401, valid page/health returned 200, foreign Origin returned 403. Existing receptionist returned 200.
 - Live HTTPS Chromium connected to OpenAI, the real model called Luna, two fictional source-backed records returned and a short generated explanation completed. Browser local cleanup passed; remote hangup confirmation did not. Mobile width 390 had no horizontal overflow.
 - Deployment key rejected a shell command, upload rejected a traversal archive, and a deliberately failed release restored and verified the prior healthy release. Probe removed. Installed activation script hash matched the checked source.
-- Localhost root build and current server were restored and health returned voice configured. Earlier local database-enabled run passed 34 tests; added deployment tests raise hosted total to 37.
+- Localhost root build and current server were restored and health returned voice configured. Earlier local database-enabled run passed 34 tests; deployment and phone-link regression tests raise the hosted total to 38.
 
 ## Records and mirror
 Project files are authoritative. Obsidian destination: `/mnt/data/Obsidian/SecondBrain/01-Projects/ava-first-72`. Standard records plus the three recaps/index files are mirrored using hash-verifying helpers. No credentials, application source or runtime files are mirrored. The final response is captured before emission, with delivery to be reconciled next turn.

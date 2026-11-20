@@ -95,3 +95,55 @@ Errors/Fixes:
 ### Next Steps
 - User tests a fictional spoken conversation on the intended remote device and saves the private testing login for that device.
 - Investigate provider cleanup/incomplete answers if reproduced. Review first slice before further milestones.
+
+## 2026-11-20 12:37
+
+### User Request
+Set the live app's testing password to the user-specified value so the user can sign in from a phone. Password redacted from project records.
+
+### Codex Response
+Updated the existing `michael` testing login and verified it over the public HTTPS URL. Supplied the live link and requested credentials in the visible response; password is redacted in this transcript and other records.
+
+### Actions
+Commands:
+- Administrator SSH with explicit user config; `openssl passwd -6 -stdin`, atomic replacement of the existing user's Nginx password hash and root-only recovery file.
+- External authenticated/unauthenticated HTTPS page and health checks. New password returned 200, former password 401, no login 401. Health showed the same deployed commit and voice configured.
+Files changed:
+- VPS `/etc/ava-first-72/testing.htpasswd` and root-only `testing-access.txt`.
+- Ignored local `.local/testing-access.txt` and browser authentication config; secret values excluded from Git and mirrors.
+- Project records, changelog and dated recaps.
+Decisions:
+- Honor the requested testing password and retain username `michael`. No application rebuild or service restart required.
+Errors/Fixes:
+- None.
+
+### Next Steps
+- User opens the live app on the phone, signs in and permits microphone access for the fictional conversation test.
+
+## 2026-11-20 12:56
+
+### User Request
+Open origin access because the phone cannot reach the app. User clarified the displayed error is `origin not allowed`.
+
+### Codex Response
+Reproduced the error for ordinary external-link navigation, fixed the landing-page exception, committed/pushed it and completed automatic deployment. Verified the real mobile Chromium external-link flow now loads the page and enables the microphone control. Credentials remain unchanged and private login remains enforced. Actual physical-phone retry remains for the user.
+
+### Actions
+Commands:
+- Inspected source, deployment guard, runtime health and Nginx errors. External authenticated direct open returned 200; external-link navigation returned 403 `origin_not_allowed`. Mobile Chromium reproduced the 403 by clicking from a different HTTPS origin.
+- Patched `src/app.mjs` and added an HTTP regression scenario. Local tests: 37 pass, one optional DB skip; syntax/build passed.
+- Committed and pushed the fix; https://github.com/mrmcgrain/ava-first-72/actions/runs/44806320804 passed all 38 database-enabled tests, no skips/failures, plus syntax/build/Prisma/audit and deployment. Public health returned `3b40fc53cc07020887be649619db52ed6a211878` with voice configured.
+- Real 390-pixel mobile Chromium repeated the external-link click and loaded Ava, health 200, no origin error, Start microphone enabled and no horizontal overflow. HTTPS probes confirmed external navigation 200, no login 401, cross-origin API 403 and iframe 403. Existing receptionist 200.
+- Restarted local review server with fixed source; verified local external-link navigation 200. Closed the test browser; no billable voice call was started.
+Files changed:
+- `src/app.mjs`: allow only top-level GET navigation to the landing document while retaining host/API checks.
+- `test/voice-server.test.mjs`: navigation success and forbidden API/write/embed/host regression checks.
+- Changelog, runtime guide, validation, sanitized phone-access evidence and project records/recaps.
+Decisions:
+- Fix normal link navigation rather than broadening API origin access. The private testing login stays active. No password values in records or Git.
+Errors/Fixes:
+- Root cause: cross-site fetch metadata was rejected even for normal landing-page navigation from chat/email. Fixed and verified before/after with native browser clicks and HTTP probes.
+
+### Next Steps
+- User reopens the live link on the phone and signs in with the existing credentials, using lowercase `michael` without spaces.
+- Physical speech/audibility and other prior milestone limits remain unchanged.

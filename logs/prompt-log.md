@@ -208,3 +208,96 @@ The exact final text follows. Delivery is pending emission and must be reconcile
 ```
 
 <!-- Current turn capture complete; this supersedes its INCOMPLETE capture marker without claiming delivery before emission. -->
+
+<!-- Previous deployment turn final response reconciled against the visible chat: recorded text matches emitted final. -->
+
+## Testing login password update | 2026-11-20T12:36:58-07:00
+
+- Turn ID: 90c9c7af-e1ec-4dd0-b5ee-29d74f350a39
+- Chat ID: unavailable
+- Project root: /mnt/dev/23/ava-first-72
+- Status: INCOMPLETE until final response captured
+- Requested password redacted from transcript by the project-records secret policy.
+
+### user / message
+
+```json
+"whats the password for the live app so i can log in from my phone - set it to [REDACTED]"
+```
+
+### assistant / commentary
+
+```json
+"I’ll set the live testing password to `[REDACTED]` for username `michael`, verify it over HTTPS, and update the saved login file and project records."
+```
+
+### assistant / final prepared for emission
+
+- Prepared: 2026-11-20T12:37:47-07:00
+- Turn ID: 90c9c7af-e1ec-4dd0-b5ee-29d74f350a39
+- Complete visible response below, except password redacted as required. Capture complete; delivery pending emission.
+
+```json
+"Set and verified. Open [Ava First 72 on your phone](https://receptionist.nullcorp.dev/ava-first-72/).\n\n- Username: `michael`\n- Password: `[REDACTED]`\n\nAllow microphone access, then tap **Start microphone**."
+```
+
+<!-- Previous password-change final reconciled against visible chat: wording matches, with password redacted in this record. -->
+
+## Phone origin access repair | 2026-11-20T12:51:38-07:00
+
+- Turn ID: 22963dfe-42a9-4d0e-b7e2-4a30d9cfa403
+- Chat ID: unavailable
+- Project root: /mnt/dev/23/ava-first-72
+- Status: INCOMPLETE until final response captured
+
+### user / message
+
+```json
+"open the orgin access... phone cant hit it"
+```
+
+### assistant / commentary
+
+```json
+"I’ll check which access restriction is blocking your phone and verify the live route. I’ll keep the testing login in place while I investigate."
+```
+
+### assistant / clarification tool
+
+```json
+{"question": "What appears on your phone when opening https://receptionist.nullcorp.dev/ava-first-72/?", "options": ["403 or an origin-access error", "Login repeats or says unauthorized", "The site won't load or connect"]}
+```
+
+### user / clarification reply
+
+```json
+"<send_user_message_question_reply>\n[{\"questionItemId\":\"[\\\"request_user_input_async\\\",\\\"call_cc20a7a4e8334469ac4b429cd9bc1ee3\\\",0]\",\"question\":\"What appears on your phone when opening https://receptionist.nullcorp.dev/ava-first-72/?\",\"answer\":\"origin not allowed\"}]\n</send_user_message_question_reply>"
+```
+
+### assistant / commentary
+
+```json
+"I reproduced it: opening Ava through a link from another app returns “origin not allowed,” while opening it directly works. The check is rejecting normal page navigation. I’ll fix that path and deploy it, then verify it with a mobile browser."
+```
+
+### assistant / commentary
+
+```json
+"The fix is pushed, and CI is checking it before deployment. The new regression test covers links opened from another app; local checks pass. Once it’s live, I’ll repeat the mobile link test and confirm the login still works."
+```
+
+### assistant / commentary
+
+```json
+"The fix is live. The mobile browser test now opens the link from another site, loads Ava, and enables **Start microphone**. All 38 CI tests passed, and the public login check succeeded. I’m saving the verification notes now."
+```
+
+### assistant / final prepared for emission
+
+- Prepared: 2026-11-20T12:56:16-07:00
+- Turn ID: 22963dfe-42a9-4d0e-b7e2-4a30d9cfa403
+- Complete final response captured with password redacted; delivery pending emission.
+
+```json
+"Fixed and deployed. Ava was blocking normal links opened from chat; that now passes the mobile browser test.\n\n[Reopen Ava on your phone](https://receptionist.nullcorp.dev/ava-first-72/).\n\n- Username: `michael`, all lowercase with no spaces\n- Password: `[REDACTED]`\n\nRefresh or reopen the error page, sign in, then allow microphone access."
+```
