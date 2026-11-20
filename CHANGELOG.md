@@ -12,10 +12,12 @@
 
 ### Changed
 
+- 2026-11-20: Updated the existing private testing login to the user-selected password for phone access; verified the new login and rejection of the former password. Secret values remain outside Git and project records.
 - 2026-11-20: Configurable trusted HTTPS origin, subpath-aware browser assets/API calls and separate guest-capability header compatible with HTTP Basic testing access.
 
 ### Fixed
 
+- 2026-11-20: Fixed `origin_not_allowed` when opening the private app from a phone chat or email link. Allow top-level GET navigation to the landing document while preserving host checks, private login and API origin checks.
 - 2026-11-20: Reset service failure counters during deployment and wait for the restored release's health check during rollback.
 
 - 2026-11-20: Bound the browser fetch receiver after a real-browser failure, protected canceled microphone/SDP setup cleanup and tool-response sequencing, and added regression coverage. Selected patched Effect 3.22.1 for Prisma configuration's transitive dependency and verified Prisma compatibility. Kept the final live smoke microphone silent to prevent artificial VAD interruptions; the application's speech VAD remains enabled.

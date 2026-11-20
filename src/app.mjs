@@ -22,7 +22,11 @@ export function createApp({ sessions, config, catalogKind }) {
       allowedOrigins.push(config.publicOrigin);
     }
     if (config.devOrigin) allowedOrigins.push(config.devOrigin);
-    if (!allowedHosts.includes(req.get('host')) || (origin && !allowedOrigins.includes(origin)) || req.get('sec-fetch-site') === 'cross-site') {
+    // Opening an ordinary link from chat/email is a cross-site navigation.
+    // Permit only the static landing document; API calls retain origin checks.
+    const pageNavigation = req.method === 'GET' && req.path === '/'
+      && req.get('sec-fetch-mode') === 'navigate' && req.get('sec-fetch-dest') === 'document';
+    if (!allowedHosts.includes(req.get('host')) || (!pageNavigation && ((origin && !allowedOrigins.includes(origin)) || req.get('sec-fetch-site') === 'cross-site'))) {
       return next(new PublicError(403, 'origin_not_allowed', 'This demonstration accepts requests from its configured origin only.'));
     }
     next();

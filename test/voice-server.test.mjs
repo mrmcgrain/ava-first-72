@@ -190,3 +190,32 @@ test('trusted HTTPS proxy origin works with Basic login and a separate session c
   assert.equal(result.body.output.primary.record_id, 'demo-meal-a');
   assert.equal((await request(`/api/voice/sessions/${start.body.id}`, { method: 'DELETE', headers: { 'X-Ava-Session-Token': start.body.token } })).status, 200);
 });
+
+test('external phone links can open the landing page while APIs, embeds and writes remain guarded', async (t) => {
+  const s = await setup();
+  const app = createApp({ sessions: s.sessions, config: { ...config, publicOrigin: 'https://receptionist.nullcorp.dev' }, catalogKind: 'fictional_fixture' });
+  const server = createServer(app).listen(0, '127.0.0.1');
+  await new Promise((resolve) => server.once('listening', resolve));
+  t.after(async () => { await s.sessions.close(); await new Promise((resolve) => server.close(resolve)); });
+  const navigation = { 'Sec-Fetch-Site': 'cross-site', 'Sec-Fetch-Mode': 'navigate', 'Sec-Fetch-Dest': 'document' };
+  const request = (path, { method = 'GET', headers = {} } = {}) => new Promise((resolve, reject) => {
+    const req = httpRequest(`http://127.0.0.1:${server.address().port}${path}`, { method, headers: { Host: 'receptionist.nullcorp.dev', ...navigation, ...headers } }, (res) => {
+      let body = ''; res.on('data', (chunk) => { body += chunk; }); res.on('end', () => resolve({ status: res.statusCode, body }));
+    });
+    req.on('error', reject); req.end();
+  });
+  for (const headers of [{}, { Origin: 'https://chat.example' }, { Origin: 'null' }]) {
+    const page = await request('/', { headers });
+    // CI builds the client after tests; an unbuilt client returns the static
+    // fallback 404. Neither case should be rejected by the origin middleware.
+    assert([200, 404].includes(page.status));
+    assert(!page.body.includes('origin_not_allowed'));
+  }
+  assert.equal((await request('/api/health')).status, 403);
+  assert.equal((await request('/api/voice/sessions', { method: 'POST' })).status, 403);
+  assert.equal((await request('/', { method: 'POST' })).status, 403);
+  assert.equal((await request('/', { headers: { 'Sec-Fetch-Dest': 'iframe' } })).status, 403);
+  assert.equal((await request('/', { headers: { 'Sec-Fetch-Mode': 'cors' } })).status, 403);
+  assert.equal((await request('/', { headers: { Host: 'rebound.example' } })).status, 403);
+  assert.equal(s.requests.length, 0);
+});

@@ -60,6 +60,8 @@ Cancel during a pending microphone prompt stops a late stream. Cancel during SDP
 
 Loopback binding, configured host/origin guards, private VPS HTTP login, no-store responses, capability ownership, request bounds and conservative limits protect the test. Browser API requests use the Vite base path, so the same code works at localhost and `/ava-first-72/`. See [deployment](../deployment.md). A modified browser can bypass client response limits; no currency spend cap is claimed. OpenAI cloud processing and provider retention are separate from local guest storage.
 
+Opening the app from chat or email can carry cross-site Fetch Metadata. The landing page accepts GET requests whose mode is `navigate` and destination is `document`, including this normal external-link flow. Host validation still applies. API routes, embedded frames, cross-site fetches and writes retain the origin checks. This distinction follows the browser request contexts described in the [W3C Fetch Metadata draft](https://www.w3.org/TR/fetch-metadata/). No wildcard CORS access is enabled.
+
 Provider/network failures expose sanitized error messages. Raw SDP, upstream errors, caller text and secrets are not written to application logs. A failed lookup returns an empty error result to Ava; it never creates a resource or route. Routing's adapter explicitly returns `unavailable` with no legs. No live transfer, callback, booking or plan save is claimed.
 
 ## Verification
