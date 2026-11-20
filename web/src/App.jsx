@@ -1,0 +1,86 @@
+import React, { useEffect, useRef, useState } from 'react';
+import { VoiceClient } from './voice-client.mjs';
+
+function MicIcon() {
+  return <svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="9" y="2" width="6" height="12" rx="3" stroke="currentColor" strokeWidth="1.7"/><path d="M5 10v2a7 7 0 0 0 14 0v-2M12 19v3m-4 0h8" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round"/></svg>;
+}
+
+function ResourceResult({ result }) {
+  if (!result) return <div className="empty"><span aria-hidden="true">↗</span><p>When you share a need, Luna will check the reviewed practice records.</p></div>;
+  if (['no_match', 'error'].includes(result.status)) return <div role="status"><h3>{result.status === 'error' ? 'Lookup unavailable' : 'No reviewed match'}</h3><p>{result.uncertainties?.at(-1)}</p><p>Ava can explain the limits and the human-help option.</p></div>;
+  return <>
+    <p className="small">Fictional records. Intake checks use November 20, 2026 at 11:00 AM MST.</p>
+    {result.candidates.map((record) => <article className="resource" key={record.id}>
+      <div className="resource-label">{result.primary?.record_id === record.id ? 'Primary record' : result.backup?.record_id === record.id ? 'Backup record' : 'Needs clarification'}</div>
+      <h3>{record.name}</h3>
+      <p>{record.address}</p>
+      <dl>
+        <div><dt>Intake</dt><dd>{record.intake.opens} to {record.intake.cutoff} MST, scenario date only</dd></div>
+        <div><dt>Requirements</dt><dd>Age {record.eligibility.min_age}+; {record.eligibility.photo_id_required ? 'photo ID required' : 'no photo ID required'}; {record.appointment_required ? 'appointment required' : 'no appointment required'}</dd></div>
+        <div><dt>Bring</dt><dd>{record.required_documents.length ? record.required_documents.join(', ') : 'No documents listed in this fixture'}</dd></div>
+        <div><dt>Practice contact</dt><dd>{record.contact.phone}, fictional, do not call</dd></div>
+        <div><dt>Source</dt><dd><code>{record.source.id}</code> / <code>{record.id}</code></dd></div>
+        <div><dt>Reviewed</dt><dd>{record.review.reviewed_at}, synthetic scenario only</dd></div>
+      </dl>
+      {record.screening.questions.map((question) => <p className="notice" key={question}>{question}</p>)}
+    </article>)}
+    {!result.backup && <p>No eligible reviewed backup is available.</p>}
+    <div className="notice"><strong>Travel has not been calculated.</strong><p>No destination is confirmed reachable. Meal supply and physical access are unconfirmed. Do not call or travel to these fictional sites.</p></div>
+  </>;
+}
+
+export default function App() {
+  const [status, setStatus] = useState('idle');
+  const [error, setError] = useState('');
+  const [turns, setTurns] = useState([]);
+  const [research, setResearch] = useState('');
+  const [result, setResult] = useState(null);
+  const [health, setHealth] = useState(null);
+  const [audioBlocked, setAudioBlocked] = useState(false);
+  const audioRef = useRef(null);
+  const clientRef = useRef(null);
+  useEffect(() => {
+    const abort = new AbortController();
+    fetch(`${import.meta.env.BASE_URL}api/health`, { signal: abort.signal, credentials: 'same-origin' }).then((response) => response.ok ? response.json() : Promise.reject()).then(setHealth).catch(() => { if (!abort.signal.aborted) setError('The Ava server is unavailable.'); });
+    const client = new VoiceClient({
+      audioElement: audioRef.current,
+      onState: (next) => { setStatus(next); if (['connecting', 'ended', 'error'].includes(next)) setTurns([]); if (next !== 'live') setAudioBlocked(false); },
+      onError: setError,
+      onTranscript: (turn) => setTurns((previous) => [...previous, turn].slice(-60)),
+      onResult: setResult,
+      onResearch: setResearch,
+      onAudioBlocked: setAudioBlocked,
+    });
+    clientRef.current = client;
+    const unload = () => { client.stop(); };
+    window.addEventListener('pagehide', unload);
+    return () => { abort.abort(); window.removeEventListener('pagehide', unload); client.stop(); };
+  }, []);
+  const active = ['connecting', 'live'].includes(status);
+  const labels = { idle: 'Ready when you are', connecting: 'Connecting your microphone', live: 'Microphone is live', ended: 'Session ended. History cleared.', error: 'Connection ended' };
+  return <div className="page">
+    <header><a className="brand" href={import.meta.env.BASE_URL} aria-label="Ava First 72 home"><span className="brand-mark">a</span><span>Ava <span className="brand-light">First 72</span></span></a><span className="pilot">v0.1 · Private practice</span></header>
+    <main>
+      <div className="intro"><p className="eyebrow">A place to start</p><h1>One conversation.<br/>One next step.</h1><p className="lead">Tell Ava what you need. Luna checks the resource records, and Ava talks through what she finds.</p></div>
+      <div className="demo-banner"><strong>Fictional demonstration</strong><span>Use an invented caller and needs. Every provider and contact here is fictional. No real referral or route is available yet.</span></div>
+      <div className="workspace">
+        <section className="conversation" aria-labelledby="conversation-title">
+          <div className="section-top"><h2 id="conversation-title">Talk with Ava</h2><span className="guest">Guest session</span></div>
+          <div className={`voice-stage ${status === 'live' ? 'is-live' : ''}`}><div className="ava-orb" aria-hidden="true">a</div><p className="voice-state" role="status"><span className="state-dot"/>{labels[status]}</p><p className="voice-description">Start with a fictional meal need near Civic Space Park.<br/>For this test, it is 11:00 AM in Phoenix on November 20.</p>
+            <button className={active ? 'call-button end' : 'call-button'} onClick={() => active ? clientRef.current.stop() : clientRef.current.start()} disabled={!active && !health?.voice_configured}><MicIcon/>{status === 'connecting' ? 'Cancel connection' : status === 'live' ? 'End conversation' : 'Start microphone'}</button>
+            {health && !health.voice_configured && <p className="small">The server needs the authorized OpenAI credential before voice can start.</p>}
+            {audioBlocked && <button className="audio-button" onClick={() => audioRef.current.play().then(() => setAudioBlocked(false)).catch(() => setError('Allow audio playback in your browser.'))}>Play Ava audio</button>}
+          </div>
+          {error && <p className="error" role="alert">{error}</p>}
+          {research && <p className="research" role="status">{research}</p>}
+          <div className="transcript" role="log" aria-label="Temporary conversation transcript" aria-live="polite">{turns.length ? turns.map((turn) => <div className="turn" key={turn.id}><span>{turn.role}</span><p>{turn.text}</p></div>) : <p className="transcript-empty">Your conversation will appear here while the microphone is connected.</p>}</div>
+          <p className="privacy">No account needed. This app keeps no saved conversation or plan. Audio is processed by OpenAI, and API usage is billable. Sessions end after five minutes.</p>
+          <audio ref={audioRef} autoPlay />
+        </section>
+        <section className="findings" aria-labelledby="findings-title"><div className="section-top"><div><p className="eyebrow">Behind the conversation</p><h2 id="findings-title">Luna's findings</h2></div><span className="record-count">Reviewed fixtures</span></div><ResourceResult result={result}/></section>
+      </div>
+      <p className="scope-note">First slice for review · resource lookup only · routing, combined plans and saving come later</p>
+    </main>
+    <footer><span>Ava First 72</span><span>Listen. Find. Take the next step.</span></footer>
+  </div>;
+}

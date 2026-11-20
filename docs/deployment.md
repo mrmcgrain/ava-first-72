@@ -1,0 +1,49 @@
+# Private VPS testing
+
+The private source repository is [mrmcgrain/ava-first-72](https://github.com/mrmcgrain/ava-first-72).
+The test app is configured at [Ava First 72](https://receptionist.nullcorp.dev/ava-first-72/).
+Use the testing username and password saved outside Git in `.local/testing-access.txt`.
+The HTTP login protects both the page and every API request. Browser microphone access works over HTTPS.
+
+## Delivery pipeline
+
+`.github/workflows/deploy.yml` checks pull requests and pushes to `main`. It installs the pinned lockfile on Node 22.22.3, checks syntax and Prisma, seeds a separate disposable PostgreSQL 17 catalog, runs the full automated suite, builds the browser client with `/ava-first-72/` as its base path, and audits dependencies. No OpenAI credential is needed in CI.
+
+After checks pass on `main`, the workflow uploads the exact built artifact over SSH. A dedicated key can run only the Ava upload command. It cannot open a shell, forward ports or deploy other projects. GitHub stores `VPS_HOST`, `VPS_USER`, `VPS_SSH_KEY` and `VPS_KNOWN_HOSTS` as repository secrets. Host keys were obtained through the already authenticated administrator connection. The workflow uses read-only repository permissions and SHA-pinned official actions. See [GitHub's workflow security guidance](https://docs.github.com/en/actions/reference/security/secure-use).
+
+The upload command validates the archive and installs production dependencies without lifecycle scripts. The VPS uses the JSON fixture catalog, so Prisma generation is unnecessary there. A root-owned activation command switches the release symlink, restarts only Ava and checks the expected commit and voice readiness. An unsuccessful startup restores the previous release. Older successful releases remain available for manual rollback. Records-only pushes skip deployment; use **Run workflow** for an explicit rebuild.
+
+Deployment changes to `deploy/` are checked into the repository, but the privileged upload/activation scripts, service and Nginx configuration require an administrator to install them. Application deployments never replace those privileged files.
+
+## VPS layout
+
+- `/srv/ava-first-72/releases/<commit>` contains immutable application builds.
+- `/srv/ava-first-72/current` points to the active build.
+- `ava-first-72.service` runs as the separate `ava-first-72` user on `127.0.0.1:3072`, starts at boot and restarts after a crash.
+- `ava72-deploy` uploads only this app. Its sudo permission is limited to the argument-validated activation command.
+- `/etc/ava-first-72/runtime.env` is root-readable and contains the reused OpenAI key and nonsecret runtime settings. It imports no receptionist database or tenant settings.
+- `/etc/ava-first-72/testing.htpasswd` holds the testing password hash. [Nginx HTTP Basic authentication](https://nginx.org/en/docs/http/ngx_http_auth_basic_module.html) enforces access before requests reach Ava.
+- `/etc/ava-first-72/testing-access.txt` is a root-only recovery copy of the testing login.
+- `/etc/nginx/snippets/ava-first-72.conf` adds the separate HTTPS path to the existing receptionist virtual host. Existing routes and the receptionist service are retained. Nginx configuration was backed up before the include was added.
+
+No audio, transcripts or guest plans are written to disk. The OpenAI key stays on the VPS and never enters GitHub Actions or the browser. Nginx access logging is disabled for this path. Journald records service startup and errors without request bodies.
+
+## Operate and recover
+
+```bash
+# Administrator commands from this workstation:
+ssh -F /home/null/.ssh/config vps 'systemctl status ava-first-72 --no-pager'
+ssh -F /home/null/.ssh/config vps 'journalctl -u ava-first-72 -n 50 --no-pager'
+ssh -F /home/null/.ssh/config vps 'readlink /srv/ava-first-72/current'
+
+# Roll back to an existing full commit SHA:
+ssh -F /home/null/.ssh/config vps '/usr/local/sbin/ava-first-72-activate <full-commit-sha>'
+```
+
+The explicit SSH config bypasses a pre-existing local system SSH include permission error. No workstation SSH configuration was changed.
+
+For a replacement VPS, copy `deploy/` using administrator SSH and run `bootstrap.sh` as root with the path of an already authorized OpenAI env file and a dedicated deployment public key. Review paths and hostname before doing so. It creates separate Ava accounts, secret files, service and Nginx include. Keep private keys, runtime env files and testing credentials out of the repository and project-record mirrors.
+
+## Scope
+
+This remains the first fictional browser voice slice. The fixture clock is fixed at November 20, 2026 at 11:00 AM MST. The two synthetic meal records, unavailable travel calculations and existing session limits apply remotely. Real referrals, saved plans, phone lines, SMS and user-account identity are outside this increment. Physical microphone quality and audible acceptance still need a human test on the device you will use away from home.

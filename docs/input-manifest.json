@@ -1,0 +1,55 @@
+{
+  "inputs": [
+    {
+      "path": "/home/null/Downloads/ava-first-72-codex-handoff.md",
+      "sha256": "3695136d6be507df4e58e765119940ce67f10ee53732a5c9c2d0edf0e3ae578f",
+      "bytes": 9027
+    },
+    {
+      "path": "/home/null/ava-first-72-v0.1.1-prd-for-codex.md",
+      "sha256": "f27aaec5b4b1967c14625ac50f34af76a6bd3097fb2f13f8718241e80299aca5",
+      "bytes": 28153
+    },
+    {
+      "path": "/home/null/ava-first-72-voice-agent-prompt.md",
+      "sha256": "56e22c7277aeb0eeba2d30fb539fc2ec927f06d4594643f72a587e91e7fc1641",
+      "bytes": 12182
+    },
+    {
+      "path": "/home/null/Downloads/receptionist--main.zip",
+      "sha256": "b3f15e7b4d6650807a627b05261d427c6775a22e6b1b44297709b5ac7d241dc6",
+      "bytes": 1269629
+    },
+    {
+      "path": "/home/null/Downloads/ResourceGuide.xlsx",
+      "sha256": "1cc6765e03d76730ab086bc75adb0dd221b7f5c17be08e0349989f302b6a694d",
+      "bytes": 106265
+    }
+  ],
+  "inspected_zip_members": [
+    {
+      "path": "receptionist--main/package.json",
+      "sha256": "67ce9652d2dd11e866c14125e5400e1eaecc91f5d8d211476a6887c18dc75f83"
+    },
+    {
+      "path": "receptionist--main/browser-voice/browser-voice-module.js",
+      "sha256": "75e205bbec7fcae16658ecee23da0c9cd8dcd496cd707ab459bb8bc987d22244"
+    },
+    {
+      "path": "receptionist--main/web/src/features/browser-voice-test/BrowserVoiceTest.jsx",
+      "sha256": "d9987de9f20ce986f2bf58205df47e760d62be18d8d8be2b4b22bc949c6cd966"
+    },
+    {
+      "path": "receptionist--main/test/browser-voice.test.js",
+      "sha256": "cd798dfdf2618640873aebe5e8df2a97c1c7e02461927c9ba74deeaf31f49107"
+    },
+    {
+      "path": "receptionist--main/prisma/schema.prisma",
+      "sha256": "5db97181526c7f774cd9a92a77afb88519cbbd876b4d96fed849cf895cfa6568"
+    },
+    {
+      "path": "receptionist--main/persistence/postgres.js",
+      "sha256": "37472722af43cd9f7733fc5f75a0f7011a7ce799667c6d3d239d739e570c2838"
+    }
+  ]
+}

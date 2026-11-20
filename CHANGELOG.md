@@ -1,0 +1,19 @@
+# Changelog
+
+## Unreleased
+
+### Added
+- 2026-11-20: Private GitHub repository and checked-build VPS delivery workflow, with isolated PostgreSQL CI, restricted SSH deployment, service health checks and rollback.
+- 2026-11-20: Dedicated Ava systemd service, private HTTPS testing path, login recovery file outside Git and deployment runbook.
+
+### Changed
+- 2026-11-20: Configurable trusted HTTPS origin, subpath-aware browser assets/API calls and separate guest-capability header compatible with HTTP Basic testing access.
+
+### Added
+
+- 2026-11-20: Independent Ava First 72 first guest voice slice. Added architecture and read-only receptionist source audit, a loopback Express API, React/Vite microphone client, server-key OpenAI Realtime exchange, capability-scoped temporary sessions, strict Luna tool dispatch and reviewed fictional resource lookup. Added arbitrary loaded-category matching, deterministic intake/eligibility screening, source provenance, primary/backup results and explicit unavailable routing. Added an optional isolated PostgreSQL/Prisma catalog and tests. No phone, SMS, account, saved-plan, production identity or dashboard implementation.
+- 2026-11-20: Added runbook, runtime feature documentation, input hashes and validation evidence. Verified 34 tests including the separate PostgreSQL catalog, JavaScript syntax, production build, Prisma schema/client, zero reported npm audit vulnerabilities and a live OpenAI model/tool/result exchange. Physical microphone and human audible acceptance remain pending; transit/combined plans/continuity remain later increments.
+
+### Fixed
+
+- 2026-11-20: Bound the browser fetch receiver after a real-browser failure, protected canceled microphone/SDP setup cleanup and tool-response sequencing, and added regression coverage. Selected patched Effect 3.22.1 for Prisma configuration's transitive dependency and verified Prisma compatibility. Kept the final live smoke microphone silent to prevent artificial VAD interruptions; the application's speech VAD remains enabled.

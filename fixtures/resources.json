@@ -1,0 +1,41 @@
+{
+  "schema_version": 1,
+  "fictional": true,
+  "categories": [
+    { "key": "meals", "label": "Prepared meals", "aliases": ["food", "meal", "same day meal", "lunch", "hungry"] }
+  ],
+  "resources": [
+    {
+      "id": "demo-meal-a",
+      "fictional": true,
+      "name": "Practice Table A, fictional meal program",
+      "categories": ["meals"],
+      "address": "Training Site A, Demo Block 1, Phoenix, AZ, fictional address",
+      "contact": { "phone": "602-555-0101", "fictional": true },
+      "eligibility": { "min_age": 18, "photo_id_required": false },
+      "required_documents": [],
+      "appointment_required": false,
+      "intake": { "timezone": "America/Phoenix", "weekdays": [1, 2, 3, 4, 5], "opens": "10:30", "cutoff": "12:30", "service_ends": "13:00", "valid_from": "2026-11-20", "valid_through": "2026-11-20" },
+      "accessibility": null,
+      "unknowns": ["Meal supply is not confirmed.", "Physical access and dietary accommodations are unknown."],
+      "review": { "status": "reviewed", "reviewed_at": "2026-11-20T09:00:00-07:00", "reviewer": "Fixture author, synthetic consistency review", "scope": "synthetic_scenario_only", "disputed": false },
+      "source": { "id": "fixture-meal-a-v1", "kind": "authored_fictional_fixture", "locator": "fixtures/resources.json#demo-meal-a" }
+    },
+    {
+      "id": "demo-meal-b",
+      "fictional": true,
+      "name": "Practice Table B, fictional backup meal program",
+      "categories": ["meals"],
+      "address": "Training Site B, Demo Block 2, Phoenix, AZ, fictional address",
+      "contact": { "phone": "602-555-0102", "fictional": true },
+      "eligibility": { "min_age": 18, "photo_id_required": false },
+      "required_documents": [],
+      "appointment_required": false,
+      "intake": { "timezone": "America/Phoenix", "weekdays": [1, 2, 3, 4, 5], "opens": "11:00", "cutoff": "13:30", "service_ends": "14:00", "valid_from": "2026-11-20", "valid_through": "2026-11-20" },
+      "accessibility": null,
+      "unknowns": ["Meal supply is not confirmed.", "Physical access and dietary accommodations are unknown."],
+      "review": { "status": "reviewed", "reviewed_at": "2026-11-20T09:00:00-07:00", "reviewer": "Fixture author, synthetic consistency review", "scope": "synthetic_scenario_only", "disputed": false },
+      "source": { "id": "fixture-meal-b-v1", "kind": "authored_fictional_fixture", "locator": "fixtures/resources.json#demo-meal-b" }
+    }
+  ]
+}

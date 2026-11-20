@@ -1,0 +1,76 @@
+# Ava First 72 v0.1
+
+Independent browser-voice demonstration for fictional resource needs. Ava speaks with the caller, delegates lookup to the separate Luna backend, and explains reviewed fictional meal records. The existing receptionist project is a read-only architectural reference.
+
+This increment ends at the first guest lookup slice. Walking/transit routes, combined itineraries, saved plans, accounts, phone lines, SMS, live 211 transfer and a future app dashboard are not enabled. The data model and service boundaries support later increments. This is not the complete PRD v0.1 exit gate or a real-world referral service.
+
+## Use the private VPS test
+
+Open [Ava First 72](https://receptionist.nullcorp.dev/ava-first-72/) and sign in using the testing details in `.local/testing-access.txt`. Allow your browser to use the microphone, then click **Start microphone**. HTTPS supports microphone access from your phone or another computer. Use fictional callers and needs.
+
+The [private GitHub repository](https://github.com/mrmcgrain/ava-first-72) runs checks and deploys successful `main` builds to the separate VPS service. See the [deployment runbook](docs/deployment.md) for the workflow, login recovery, service commands and rollback.
+
+## Run locally
+
+Requires Node 22.12+ and npm. Node 26.13.1 and npm 11.20.0 were used here.
+
+```bash
+cd /mnt/dev/23/ava-first-72
+npm ci
+npm run build
+OPENAI_API_KEY_FILE='/mnt/dev/23/AI_Receptionist/ai-receptionist/.env' npm start
+```
+
+Open [Ava on localhost](http://localhost:3072). The user authorized reuse of the existing key. `OPENAI_API_KEY_FILE` reads only that variable at startup, without modifying or copying the external file or importing its other settings. An existing `OPENAI_API_KEY` in the process environment takes precedence. Keep the key out of browser/Vite variables, command arguments, source control and logs. No `.env` file containing a credential was created in this project.
+
+Microphone permission requires localhost or HTTPS. Click **Start microphone**, use an invented caller, and end the conversation with the same button. The app clears the temporary transcript and findings on end. Five-minute session limits and bounded tool calls apply. OpenAI processes audio and context in the cloud; usage is billable. App guest mode does not establish the provider's retention policy.
+
+Suggested fictional caller:
+
+> I need a meal today. I'm 35, near Civic Space Park. I have no car or photo ID, and I can walk about twenty minutes.
+
+Ava should ask useful clarifications, call Luna, explain a fictional result and its exact intake cutoff, disclose unknown supply and unavailable routing, and check understanding. All addresses and contacts are invented. Do not call or travel to them. The controlled test time is **November 20, 2026 at 11:00 AM MST**, not the actual current time. This date is deliberately fixed so the fixture intake checks remain repeatable.
+
+For development, run `AVA_DEV_ORIGIN=http://localhost:5172 npm run dev` with the same authorized credential configuration, and run `npm run web:dev` in another terminal. Use `http://localhost:5172`. Keep the default built app on port 3072 for the review session.
+
+## Validate
+
+```bash
+cd /mnt/dev/23/ava-first-72
+npm test
+npm run check
+npm run build
+npm run db:validate
+npm run db:generate
+npm audit
+```
+
+Tests mock OpenAI by default and do not make billable model calls. The optional PostgreSQL integration is explicitly skipped unless `AVA_TEST_DATABASE_URL` is provided. See [validation evidence](docs/validation.md) for what was actually executed, live-test limits and the open human audible check.
+
+## Optional catalog database
+
+The default JSON catalog is read-only and needs no database. PostgreSQL is for resource records only, not guest conversation persistence. To exercise the adapter, explicitly provide a separate database named `ava_first_72` or `ava_first_72_<suffix>`. Never use the receptionist database.
+
+```bash
+cd /mnt/dev/23/ava-first-72
+npm run db:generate
+# Set DATABASE_URL in your process environment for the separate Ava database.
+npm run db:push
+npm run db:seed
+CATALOG_BACKEND=postgres npm start
+# Set AVA_TEST_DATABASE_URL to the isolated seeded database before npm test.
+```
+
+`db:push` is a local development operation, not a production migration strategy. Seed writes only authored fictional records. The adapter validates metadata and source payloads before serving them.
+
+## Read the implementation
+
+- [Architecture and future contracts](docs/architecture.md)
+- [Read-only source reuse audit](docs/source-reuse-audit.md)
+- [Browser voice and Luna runtime guide](docs/features/browser-voice-luna.md)
+- [Validation and milestone status](docs/validation.md)
+- [Input hashes](docs/input-manifest.json)
+- [Current project state](logs/project-state.md)
+- [Exact project transcript](logs/prompt-log.md)
+
+Remote testing uses a separate service and a dedicated Nginx path. The receptionist application source remains unchanged.
