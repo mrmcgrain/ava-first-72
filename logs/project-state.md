@@ -1,74 +1,103 @@
 # Project state
 
 ## Objective
-Independent Ava First 72 v0.1 fictional resource navigator. First guest browser voice -> Luna -> reviewed resource -> spoken explanation slice is implemented and available for private VPS testing. Full v0.1 acceptance is incomplete.
+Independent Ava First 72 private browser voice resource navigator. Ava talks with the caller and delegates lookup to Luna. The full downloaded 211 catalog is stored, with only meal-related listings enabled. A separate official directory adds 16 enabled Averhealth, county adult probation and state community-supervision contacts; one Mesa office is held for conflicting phone sources. Recovery meeting schedules are staged and disabled. A read-only Knowledge & scope dashboard shows current connected data and pilot capabilities. Full PRD acceptance remains incomplete.
 
 ## Architecture
-React/Vite browser -> HTTPS Nginx testing login -> loopback Express SDP exchange -> OpenAI Realtime / Ava. Ava's `luna_search_resources` -> capability-scoped backend -> deterministic Luna service -> schema-validated fictional JSON or optional separate PostgreSQL/Prisma catalog. Tool result returns over the actual Realtime data channel. Routing explicitly unavailable. Localhost remains supported.
+React/Vite browser -> private HTTPS testing login -> loopback Express -> OpenAI Realtime/Ava. Capability-scoped `luna_search_resources` reads gated 211/public-contact data from isolated PostgreSQL; source-backed results remain call-first information. Audio uses browser/OpenAI WebRTC. Real searches use current time; fixtures retain their isolated scenario clock.
+
+`luna_plan_journey` uses a session resource allowlist, fresh gate/review checks, confirmed public origin/destination/entrance -> private OTP 2.10.0 walking/bus graph -> validated live/scheduled itinerary -> deterministic comparison against a caller-confirmed intake deadline with a ten-minute buffer. A separate loopback bridge filters GTFS updates and feeds protobuf to OTP. Unknown intake remains unknown. No saved personal plan or combined itinerary.
 
 ## Important files
-- `.github/workflows/deploy.yml`, `deploy/`, `docs/deployment.md`: checked-build CI/CD, one-time administrator setup, separate service and recovery runbook.
-- `docs/deployment-evidence.json`, `docs/validation.md`, `docs/live-smoke-evidence.json`: sanitized local/remote evidence and incomplete acceptance gates.
-- `README.md`: remote/local access and fictional caller review script.
-- `docs/architecture.md`, `docs/source-reuse-audit.md`, `docs/features/browser-voice-luna.md`: service contracts, source provenance and current runtime behavior.
-- `docs/input-manifest.json`: original supplied input hashes; inputs were not changed.
-- `src/voice/`, `src/luna/`, `src/resources/`, `src/routing/`: separate voice, lookup, catalog and route boundaries.
-- `fixtures/resources.json`: two reviewed synthetic meal records, one meals category, fixed 2026-11-20 intake date.
-- `prisma/schema.prisma`: catalog only, Category/Resource/ResourceCategory. No caller/history tables.
-- `logs/prompt-log.md`: canonical exact available user-prompt and visible assistant-response transcript. Prior delivery uncertainty is labeled.
-- `dailyprompt.md`, `weeklyprompt.md`, `allPrompts.md`: dated recaps and transcript index.
+- `src/routing/`, `test/transit.test.mjs`, `web/src/TransitJourney.jsx`: journey schema, public-location geocoding, filtered GTFS bridge, private OTP adapter, intake comparison and browser route results.
+- `scripts/build-transit-graph.py`, `deploy/transit/`, `docs/transit-planning.md`, `docs/transit-validation-evidence.json`: regional graph build/provenance, isolated service installation, operating limits and sanitized verification.
+- `catalog/public-contacts.json`, `src/resources/public-contacts.{mjs,sql}`, `import-public-contacts.mjs`, `set-contact-gate.mjs`, `src/luna/search-contacts.mjs`, `docs/public-contacts.md`, `docs/public-contacts-evidence.json`: 17 official public contacts, provenance/phone purpose, separate administrator gates, review holds, source-aware lookup and current evidence.
+- `web/src/KnowledgeScope.jsx`, `src/knowledge.mjs`, `src/scope.mjs`, `docs/features/knowledge-scope.md`, `docs/knowledge-scope-evidence.json`: read-only knowledge/scope view, enabled-listing browser, current capability declarations and evidence.
+- `src/resources/knowledge-inventory.{mjs,sql}`, `install-knowledge.mjs`: aggregate-only meeting source view; runtime still cannot read raw meeting tables.
+- `docs/catalog-import.md`, `docs/catalog-import-evidence.json`: source coverage, gates, import/refresh commands, deployment, rollback and verification.
+- `catalog/211-arizona.json`: unchanged workbook snapshot, 712 unique listings, 896 source rows, eight exports, 11 topics, 54 subtopics and nine topic/export crosswalks. All source fields and nulls retained.
+- `catalog/meetings.json`: fresh normalized Arizona AA/NA/CMA batch, source adapter hashes, fetch/validation results and timezone provenance; no meeting access passwords.
+- `src/resources/211-{contracts,policy,postgres}.mjs`, `211-schema.sql`: validation, candidate gate membership, isolated catalog transactions and read adapter.
+- `src/resources/import-211.mjs`, `set-211-gate.mjs`, `meeting-catalog.mjs`, `import-meetings.mjs`: explicit operator-only imports/gate commands. No HTTP/model write tools.
+- `scripts/extract-211-workbook.py`: offline lossless workbook conversion with openpyxl.
+- `scripts/fetch-meeting-catalog.ts`, `meeting-source-loader.mjs`: read-only reuse of existing meeting adapters and timezone validation, Node 24+; no changes to the reference project.
+- `src/luna/`, `src/voice/`, `web/src/`: gated search, voice instructions, ephemeral sessions and source-attributed browser results.
+- `.github/workflows/deploy.yml`, `deploy/`, `docs/deployment.md`: checked-build VPS delivery and isolated database setup/recovery.
+- `docs/diagrams/`: current call-flow and information-source Mermaid diagrams updated for real gated data.
+- `fixtures/resources.json`, `prisma/schema.prisma`: two reviewed synthetic meals and optional isolated fictional catalog for repeatable tests. They are not the live dataset.
+- `logs/prompt-log.md`: canonical exact available prompt and visible response transcript. Earlier delivery/history uncertainty remains labeled.
+- `dailyprompt.md`, `weeklyprompt.md`, `allPrompts.md`: Phoenix-date recaps and transcript index.
 
 ## Services
-- Private VPS app: https://receptionist.nullcorp.dev/ava-first-72/. HTTPS page and APIs require the testing login. Username `michael`; password only in ignored `.local/testing-access.txt` and root-only VPS recovery file. Never copy it into records or Git.
-- VPS `ava-first-72.service`: separate `ava-first-72` user, loopback 3072, enabled at boot and restart on failure. Runtime catalog is JSON, independent of the home computer or receptionist database.
-- Private GitHub source: https://github.com/mrmcgrain/ava-first-72, `main`. Code pushes and manual dispatch run CI/CD; record-only changes skip automatic runs.
-- VPS releases: `/srv/ava-first-72/releases/<commit>` and root-managed `current` symlink. Restricted `ava72-deploy` SSH upload key; activation validates a full SHA, restarts only Ava, verifies health and restores the previous healthy release on failure.
-- OpenAI requested model `gpt-realtime-2.1-mini`, voice `marin`, transcription `gpt-4o-mini-transcribe`.
-- Previously approved reused key was confirmed identical on the VPS. Only that value was configured in root-readable `/etc/ava-first-72/runtime.env`. It is absent from the browser, Git and GitHub Actions. Existing receptionist source/env files are unchanged.
-- Existing receptionist HTTPS virtual host has an additive Nginx Ava include, with its original configuration backed up. Receptionist `/app/` still returns 200.
-- Local review app: http://localhost:3072, manually running with the current source and root-path build; not installed for local reboot persistence. It reads the existing authorized external env file.
-- Optional isolated local PostgreSQL cluster under `.local/pgdata`, socket port 55472, stopped after initial tests. CI uses a separate disposable PostgreSQL 17 catalog.
-- No phone, SMS, transfer, identity, saved-plan, booking or dashboard integrations.
+- `ava-first-72-transit.service`: private VPS OTP 2.10.0 and Temurin 25.0.5.1, loopback 3082, enabled at boot, 3 GB memory cap and 150% CPU limit. App bridge on loopback 3083. No public router port.
+- Runtime assets `/srv/ava-first-72-transit`; 207 MB graph from city-produced GTFS mirrored by MobilityData and a cropped Geofabrik OSM extract. Schedule valid through January 24, 2027; manifest records input/graph hashes. Rebuild before expiry.
+- Public Nominatim is used for moderate user-triggered public landmarks/intersections, with process-wide throttling, attribution and caching. House-number origin queries are blocked; `AVA_GEOCODER_URL` can select a private compatible endpoint for private-address origins. Only the hosted app is active for public-geocoder journeys.
+- Private app: https://receptionist.nullcorp.dev/ava-first-72/. Existing testing login remains in ignored `.local/testing-access.txt` and root-only VPS recovery files. Never copy credentials into records or Git.
+- `ava-first-72.service`: separate unprivileged user, loopback 3072, automatic restart and boot enablement; starts after Docker. No receptionist application/database integration.
+- Dedicated VPS `ava-first-72-catalog` PostgreSQL 17 container: own persistent volume, only `127.0.0.1:55472`, restart unless stopped. Database `ava_first_72_catalog`.
+- `luna211`: all 712 real listings. Nine server-owned gates, only `meals` enabled. 127 candidate meal listings explicitly mention meals/breakfast/lunch/dinner/soup kitchen in their source name or description and belong to Food Resources. This is scope classification, not provider verification.
+- `luna_contacts`: 17 public contacts, 16 enabled. Gates `ua-testing`, `adult-probation` and `state-parole` enabled by explicit user choice. Three Averhealth sites, ten county probation locations plus department assistance, two ADCRR offices plus division assistance. Mesa ADCRR remains held. Runtime reads owner-executed public views in `luna211`, not raw contact tables or gate writes.
+- `luna_meetings`: 2,955 weekly schedule records, all source and record flags disabled. Runtime role has no direct access to this schema and no meeting search feature is enabled. It can read aggregate source counts through `luna211.meeting_inventory` for the dashboard.
+- Runtime DB role `ava_luna` has read-only access to `luna211`, including the public-contact review and gate views. It has no direct `luna_contacts` access. Imports and gate commands use a separate administrator credential. Root-only credentials under `/etc/ava-first-72`; backups under `/var/backups/ava-first-72`. No secret values in source/release/CI/records.
+- Private GitHub source https://github.com/mrmcgrain/ava-first-72, `main`. Successful code pushes deploy through restricted SSH. Root-owned upload/activation scripts support catalog files and real-mode health checks.
+- OpenAI model `gpt-realtime-2.1-mini`, voice `marin`, transcription `gpt-4o-mini-transcribe`. Previously authorized existing key remains server-only; this turn made no paid voice request or key change.
+- Local http://localhost:3072 uses the same real catalog/gate mode with its separate local `ava_first_72_resources` DB and existing authorized external key file. Local PostgreSQL cluster and app are manually running, not configured for boot. Local and VPS databases are separate copies with no automatic database synchronization.
+- Source workbook: `/mnt/dev/23/nextChapter/output/ava-211-arizona-resources.xlsx`, downloaded 2026-11-18. SHA-256 `44d2c5c05b96d0a0b4909ea97d88f1bc0c6b9a24bd773a5cfd33367012dd4f57`.
+- Source meeting implementation: `/mnt/dev/23/nextChapter/NextChapterAssignments/ReEntryApp/meetAggergator`, read-only reuse. No caller history, phone, SMS, transfers, accounts or saved plans. The requested read-only knowledge/scope dashboard is now available.
 
 ## Environment
-Local Linux, Node 26.13.1, npm 11.20.0, Python 3.14.8 observed. VPS Linux, Node 22.22.3, npm 10.9.8, Nginx and systemd. CI Ubuntu 24.04, Node 22.22.3 and PostgreSQL 17. Pinned Express 5.3.0, React 19.3.1, Vite 8.3.8, Zod 4.6.7, Prisma/client/pg-adapter 7.10.1; scoped Effect override 3.22.1. Real Chromium via Playwright CLI.
+Local Linux, Node 26.13.1/npm 11.20.0. VPS Node 22.22.3, Nginx/systemd and dedicated PostgreSQL 17 Docker container. CI Ubuntu 24.04/Node 22.22.3/PostgreSQL 17. Existing Express/React/Vite/Zod/Prisma pins retained; direct `pg` dependency pinned to installed 8.23.1. Meeting fetch bridge needs Node 24+ native TypeScript support plus the existing project's installed pure-JavaScript dependencies. Offline workbook conversion uses bundled Python/openpyxl.
 
 ## Decisions
-- Real project root `/mnt/dev/23/ava-first-72`; original `/mnt/dev/23/Ava Resources` remains an empty conversation workspace.
-- User explicitly authorized a private repository, commits/pushes needed to publish it and VPS CI/CD for testing away from home. Later milestones remain unrequested.
-- Reuse architectural/protocol/test patterns from the read-only source ZIP; no verbatim app-source copy or receptionist application changes.
-- Categories are data. Only one loaded category now; workbook provider rows are not ingested and no complete 211 coverage is claimed.
-- Fixed scenario clock `2026-11-20T11:00:00-07:00`. Reviewed means synthetic fixture consistency, not provider validation.
-- Guest help has no account or persistence consent. Only temporary in-memory state. No history writes, server transcript logs, raw-audio recording, browser storage or save endpoints.
-- Five-minute sessions, two concurrent, four creation attempts per fifteen minutes, eight unique tools, twenty browser-observed responses, 1,000 output tokens per response. These are not a guaranteed currency cap.
-- Bind to loopback; allow local origins and exact configured HTTPS origin for APIs. Allow normal top-level GET navigation to the static landing document from external chat/email links; retain host validation and block cross-site API calls/iframes. Browser uses `X-Ava-Session-Token` so private HTTP Basic Authorization remains available. Vite base path handles local root and `/ava-first-72/` builds.
-- CI has read-only repository permissions, SHA-pinned official actions and no OpenAI credential. Production dependency install skips lifecycle scripts because the remote runtime uses the fixture catalog.
-- Privileged deployment scripts, service and Nginx files are installed by the administrator, never replaced by ordinary application deployment.
-- Local Git credential helper invokes the already authenticated VPS GitHub CLI over SSH. No GitHub token saved locally. Explicit `-F /home/null/.ssh/config` bypasses a pre-existing system SSH include permission error without editing SSH settings.
+- Real root `/mnt/dev/23/ava-first-72`; `/mnt/dev/23/Ava Resources` holds transit source-research notes and records only. All application changes remain in this existing repository; no duplicate app was created.
+- User authorized private repository and VPS CI/CD for remote testing. November 21 explicitly requested all downloaded 211 rows in the DB, corrected scope to gated rollout, and selected meals first with other categories inactive.
+- The user explicitly enabled public contact lookup for confirmed Averhealth and Phoenix/Maricopa County on November 21. Current available total is 143, combining 127 meal listings and 16 official contacts. Other 211 categories and all meeting schedules remain gated.
+- Public contacts distinguish adult county probation, adult state parole/community supervision and UA testing; no federal/juvenile coverage or individual assignment inference. Main versus direct phones and physical versus mail addresses are explicit. Source-checked call-first information is not telephone verification, assigned instructions or legal advice. No universal monthly testing frequency is encoded.
+- Storing/importing data never enables a service. Gate choices survive repeat imports. Server filtering also protects name/ID lookups; caller/model inputs cannot enable a gate.
+- Real imported providers are never presented as fictional or automatically reviewed. Hours/intake/eligibility are preserved as source text; no opening, eligibility, service-area, capacity or travel guarantee. `primary`/`backup` remain null; `call_first` is distinct.
+- All original 211 fields and source memberships retained. Exact directory subtopic membership and full live-directory coverage are unverified. Crosswalks are planning relationships only.
+- Reuse the existing meeting feed adapters/schema/timezone resolver; normalize outside calls, upsert by source key plus meeting ID, preserve provenance and previous data on feed failure. No refresh schedule or deletion policy configured.
+- Fresh meeting batch: Phoenix AA 1,891 plus Tucson AA 519, Arizona NA 472 and CMA 73. MA fetch returned HTTP 403. Recovery Dharma remains a separate program outside this 12-step batch; CA/Al-Anon and other unconnected fellowships remain gaps.
+- Existing receptionist source, tenant configuration and database remain separate. Its page still returned 200 after deployment.
+- Guest conversation and tool state are memory-only and clear at end. No raw audio, transcript or personal plan persistence. Existing session/time/tool limits remain.
 
 ## Known issues
-- Physical microphone recognition, human audibility, understanding and natural interruptions remain unaccepted. Live checks used a muted synthetic microphone and fictional text turns.
-- One remote longer answer was `incomplete`; its reason was not captured. A requested short restatement completed. The prompt's word target is guidance.
-- The VPS smoke end returned 200 but `provider_ended: false`; the app correctly warned that remote shutdown was unconfirmed. Local peer/tracks closed and guest UI data cleared. Do not claim confirmed provider termination for that sample. Provider cleanup remains best effort on network/service failure.
-- Routing, combined planning, consent save/resume/versioning, dispute review and reported outcomes are unimplemented. AT-01 through AT-10 full exit gate has not passed.
-- Data licensing/freshness, review authority, retention/deletion, production identity/recovery, transit provider/feed/cost and concurrency benchmarks remain open.
+- Actual provider intake cutoffs are not established by the imported hours text. Routing compares only an explicitly caller-confirmed date/time, remains conditional, and never proves access/admission.
+- Journey search is bounded to two transfers, a two-hour departure window and the walking tolerance. Accessibility, physical access and temporary street conditions remain unverified. Public-geocoder/private-address limitations and manual schedule refresh are documented.
+- The local managed server ended cleanly during dashboard checks; exact stop cause is unconfirmed. The current server runs as a detached manual process and passed subsequent checks; local boot autostart is still not configured.
+- Mesa ADCRR office has conflicting official phones and remains held. State office addresses/direct numbers come from a 2025 official document retrieved through the public search index after direct HTTP 403; source age/access notes are retained. General Community Reentry assistance is enabled. Current office details, assignment, appointment and testing requirements need agency/provider confirmation.
+- All 211 listings remain imported/unverified and dated November 18. Live availability, source reuse rights and recurring-feed access remain unresolved.
+- Meals-only scope uses explicit source text classification, not provider approval. Mixed-service providers may only be discussed for meals; relevant eligibility/intake requirements still need confirmation.
+- MA directory/feed returned HTTP 403 from the fetch environment. Two Phoenix AA schedules failed validation. These are reported; no unsupported meeting rows were invented.
+- 2,955 rows are source weekly schedules, not unique groups or exhaustive Arizona/national 12-step coverage. CA, Al-Anon and other feeds need separate adapters/review. Meeting search remains unimplemented/disabled.
+- Local meeting Docker access was denied and its dependencies included Windows esbuild/workspace links. Fetch bridge safely reuses source modules with native TypeScript and a narrow resolver; source project was not repaired or modified.
+- Health catalog counts remain a startup snapshot. The Knowledge & scope view and resource browser read current gates on entry, manual refresh and every 30 seconds while visible; a restart is unnecessary for that view.
+- A smaller future 211 snapshot with extra stored rows deliberately fails transaction comparison; retirement/reconciliation policy needs a separate change. Meeting imports never delete or deactivate prior listings based only on missing rows.
+- Physical microphone/human audible acceptance remains pending. No new paid voice conversation was run for this data import. Prior provider-end confirmation/incomplete-answer observations remain in validation docs.
+- Single-resource bus/walking routing is implemented. Combined planning, save/resume/consent/versioning, identity, SMS and full PRD AT-01 through AT-10 remain incomplete.
 
 ## Current work
-Private repository and automatic VPS deployment complete. Ready for the user's remote fictional microphone test. Testing login uses the user-selected password, kept outside records. Phone external-link origin rejection repaired and deployed at 2026-11-20T12:56:16-07:00; emulated mobile browser passes, actual phone retry pending.
+Transit feature is deployed and a hosted Civic Space Park -> André House Route 8 journey passed against the actual PostgreSQL catalog, private OTP graph and fresh GTFS feeds. Voice transport was mocked for protocol/browser checks; human audible acceptance remains pending. The final voice-guidance release `d16d602e26ed8307af8879d070035eb6b83f0acd` passed CI/CD and authenticated hosted-browser health verification. Bus planning is explicitly independent of the gated transportation-assistance referral category.
+
+Hosted routing is the active instance. Local port 3072 retains resource/voice development with transit disabled and its local OTP process stopped to avoid multiple active public-geocoder instances. Local graph inputs are retained under ignored `.local/transit`; no local boot service was installed. Existing catalog/service gates remain 127 meals plus 16 enabled contacts; the Mesa hold and staged meetings remain in place.
 
 ## TODO
-- Perform an audible fictional conversation on the intended remote phone/computer; verify recognition, natural interruptions and microphone-off behavior.
-- Investigate repeated incomplete answers or unconfirmed provider cleanup if reproduced; the observed VPS sample is documented.
-- Review architecture and first slice before M3. Later reviewed increments: real routing, combined itineraries, consent continuity, then all ten PRD acceptance scenarios.
+- Human microphone test of bus directions and the cutoff confirmation flow using public test locations.
+- Refresh/rebuild the transit graph before January 24, 2027 or an intervening schedule change. Confirm actual provider intake deadlines separately; use a private geocoder for private-address origins.
+- Confirm the correct Mesa ADCRR office phone with the agency and review the held record before activation.
+- Human microphone test of real, source-attributed meal leads using the existing private login.
+- Confirm provider details and appropriate data terms before live referrals/public reuse.
+- Review the meeting gate, freshness thresholds and next fellowship/region scope before implementing/enabling meeting lookup.
+- Restore an approved MA feed path; add missing requested fellowships separately. Decide refresh cadence and stale/retirement behavior before scheduling a sync.
+- Later increments: combined plans and consent continuity; private-address geocoding requires a private provider.
 
 ## Last known working state
-- 2026-11-20T12:56:16-07:00: Reproduced and fixed external-link `origin_not_allowed`. Live mobile Chromium link now loads Ava, health 200/expected release and microphone button enabled at width 390. Unauthenticated access 401, foreign API and iframe 403. Local review server restarted on the same fixed source. Evidence: `docs/phone-access-evidence.json`.
-- 2026-11-20T12:37:47-07:00: Updated the existing `michael` testing password, root recovery file and ignored local login/browser configuration. New login accepted for page and health (200), former password rejected (401), unauthenticated access rejected (401). Deployed runtime unchanged.
-- Deployed runtime `3b40fc53cc07020887be649619db52ed6a211878`; successful phone-fix CI/CD: https://github.com/mrmcgrain/ava-first-72/actions/runs/44806320804. All 38 tests passed with isolated PostgreSQL, zero failures/skips, syntax/build/Prisma and audit checks passed. Public authenticated health returned this exact SHA and voice configured.
-- Private visibility confirmed. External no-login/wrong-login returned 401, valid page/health returned 200, foreign Origin returned 403. Existing receptionist returned 200.
-- Live HTTPS Chromium connected to OpenAI, the real model called Luna, two fictional source-backed records returned and a short generated explanation completed. Browser local cleanup passed; remote hangup confirmation did not. Mobile width 390 had no horizontal overflow.
-- Deployment key rejected a shell command, upload rejected a traversal archive, and a deliberately failed release restored and verified the prior healthy release. Probe removed. Installed activation script hash matched the checked source.
-- Localhost root build and current server were restored and health returned voice configured. Earlier local database-enabled run passed 34 tests; deployment and phone-link regression tests raise the hosted total to 38.
+- 2026-11-21: All 76 local tests passed with database integrations and zero failures/skips; syntax, browser build, Prisma validation and npm audit passed. Initial transit release `7e4de164765fbc3bc3c4efc00d6c8e8623fabe7b` passed CI/deployment. Actual hosted tool returned a live Route 8 journey and correctly unknown intake; authenticated HTTPS returned 200 and unauthenticated local TLS gate returned 401. OTP runs under its 3 GB cap. Final release `d16d602e26ed8307af8879d070035eb6b83f0acd` passed https://github.com/mrmcgrain/ava-first-72/actions/runs/44956491647; hosted Chromium returned HTTP 200 with routing and voice configured.
+- 2026-11-21T14:53:18-07:00: Active local and hosted public-contact release `3638ac2b9d5039f43166c5821cd5aaa4d224f7f6`. CI https://github.com/mrmcgrain/ava-first-72/actions/runs/44953484027 passed all 64 tests with zero failures/skips, syntax/build/Prisma checks and zero reported audit vulnerabilities.
+- Both databases: original 712 211 rows, 127 enabled meals, 17 public contacts with 16 enabled/one held, 2,955 disabled meeting schedules. Current dashboard total 143. Contact gate changes survive repeat imports; review-held Mesa numbers never enter enabled browsing or Luna responses.
+- Actual hosted runtime role passed source-attributed UA/probation/parole/ambiguous-PO/meal lookups, blocked rent and held Mesa facts, and was denied raw contact/meeting reads and all tested gate writes. Authenticated knowledge HTTPS 200; protected unauthenticated API 401; existing receptionist page 200.
+- Desktop/mobile public-contact filters, details, review hold and empty states verified. No document overflow/clipped detail cells at 390px. Mocked voice cards cite official sources; fake track stopped on End. No paid provider call.
+- Hosted pre-contact backup `/var/backups/ava-first-72/catalog-before-public-contacts-20261121T215050Z.sql`. Local app is a detached manual process; current PID is in `.local/local-server.pid`. No automatic local/VPS database sync or local boot start. Earlier delivery evidence remains in the conversation log.
 
 ## Records and mirror
-Project files are authoritative. Obsidian destination: `/mnt/data/Obsidian/SecondBrain/01-Projects/ava-first-72`. Standard records plus the three recaps/index files are mirrored using hash-verifying helpers. No credentials, application source or runtime files are mirrored. The final response is captured before emission, with delivery to be reconciled next turn.
+Project files are authoritative. Obsidian destination `/mnt/data/Obsidian/SecondBrain/01-Projects/ava-first-72`. Standard records plus the three recaps/index are mirrored with hash-verifying helpers. Both helpers verified the current records; the final response is included in the final sync. No pending conflicts or sync failures. Credentials, application source, database and runtime files are never mirrored. Final response is saved before emission and reconciled next turn.

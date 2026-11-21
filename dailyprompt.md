@@ -22,3 +22,27 @@ In progress. Last updated 2026-11-20T12:56:16-07:00 Coverage begins with the ini
 Evidence: [conversation log](logs/conversation-log.md), [validation](docs/validation.md), [exact transcript](logs/prompt-log.md).
 
 Project records, transcript and recaps mirrored to the documented Obsidian folder with verified hashes.
+
+## 2026-11-21
+
+In progress. Last updated 2026-11-21T15:30:26-07:00. Coverage is limited to available project records.
+
+- Inspected the current source, prompt, Luna schema/search and catalog, and checked the live VPS. At the earlier diagram check, active release was `3b40fc5`, with voice configured and the fictional JSON catalog active. Remote hashes of prompt, search, fixture and config matched local files.
+- Created [current call flow](docs/diagrams/ava-call-flow-current.mmd) and [Ava information sources](docs/diagrams/ava-knowledge-current.mmd) in Mermaid. Traced direct browser/OpenAI audio, browser-relayed Luna calls, temporary state and best-effort provider cleanup.
+- Documented the two meal fixtures, November 20 fixed scenario clock, caller-reported location and unavailable routing/live data/persistence. No app code, runtime configuration, deployment or paid voice request changed.
+
+Evidence: [conversation log](logs/conversation-log.md), [exact transcript](logs/prompt-log.md), current Mermaid sources above.
+
+- Imported every downloaded 211 resource into separate local and VPS PostgreSQL catalogs. Verified all 712 unique records, 896 source memberships, 11 topics and 54 subtopic links against the source snapshot. Enabled only the user-selected meals gate, covering 127 meal-related listings; all other service categories stay inactive.
+- Updated Ava, Luna and the browser for real source-attributed call-first results and current time. Actual live searches return meals and no blocked-category providers; runtime DB writes and access to meeting tables are denied.
+- Reused the existing meeting project's adapters, schema and timezone resolver without changing that project. Freshly staged 2,955 Arizona weekly AA/NA/CMA schedules, all disabled. Recorded two rejected Phoenix AA schedules and MA HTTP 403; no complete all-fellowship coverage claim.
+- Passed all 49 tests with PostgreSQL and zero skips/failures, syntax/build/Prisma checks and zero reported npm audit vulnerabilities. Deployed through private CI/CD, verified HTTPS access and the existing receptionist page. Used database results with mocked voice transport for mobile result rendering; no new paid voice call.
+- Added [catalog import/runbook](docs/catalog-import.md), [sanitized evidence](docs/catalog-import-evidence.json), refreshed the current Mermaid diagrams and took a private VPS catalog backup. Long provider URLs now wrap correctly; zero clipped cells or document overflow at 390px. Final CI/CD passed for release `66be9b0`.
+
+- November 21 local confirmation: verified the running localhost app uses its own local PostgreSQL database with 712 resources, 127 enabled meal listings and 2,955 disabled meeting schedules. Clarified separate local/VPS copies, online OpenAI voice and manual local restart requirements. Read-only verification; no application changes.
+
+- November 21 knowledge dashboard: added and deployed the read-only Knowledge & scope tab with current gate counts, searchable/expandable enabled provider facts, staged meeting summaries, source freshness and feature limits. Shared access policy with Luna and aggregate-only meeting view preserve gated data. All 54 tests and CI/build/audit passed; search, refresh/error recovery, keyboard/mobile layouts and mocked voice continuity verified. Opened the feature in the user’s local in-app browser. No gates/imported rows changed and no new paid voice call.
+
+- November 21 public contacts: confirmed Averhealth and Phoenix/Maricopa County, then enabled public lookup by explicit user choice. Imported 17 official contacts to both databases; 16 are enabled and the Mesa ADCRR office is held for conflicting official numbers. Added source/phone-purpose details, assignment/jurisdiction clarifications and searchable dashboard review. Current total is 143, with 127 meal listings; other 211 services and all meetings remain gated. All 64 local/CI tests passed without skips, browser/mobile and actual runtime permissions verified, and hosted release `3638ac2` activated. No new paid voice request. Mesa confirmation and human audible review remain open.
+
+- November 21 transit integration: implemented and privately deployed single-resource bus/walking journeys in the existing Ava app, including confirmed locations/entrances, fresh gates, walking limits, live/scheduled labeling and a ten-minute comparison against a caller-confirmed intake cutoff. Verified a real hosted Route 8 trip and unknown intake, 76 tests with database integrations, responsive browser results and private access controls. Final source `d16d602e26ed8307af8879d070035eb6b83f0acd` passed CI/CD. Runtime graph/JVM are isolated; source and runtime checksums recorded. Only the hosted public-geocoder instance remains active. Human audible acceptance, provider-verified cutoffs, private-address support and scheduled graph refresh remain open. [Runbook](/mnt/dev/23/ava-first-72/docs/transit-planning.md), [hosted evidence](/mnt/dev/23/ava-first-72/logs/transit-deployment-evidence.json).

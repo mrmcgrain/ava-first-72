@@ -1,0 +1,165 @@
+{
+  "verified_at": "2026-11-21T15:28:26-07:00",
+  "user_approved_deployment": true,
+  "source_release": "d16d602e26ed8307af8879d070035eb6b83f0acd",
+  "ci_run": "https://github.com/mrmcgrain/ava-first-72/actions/runs/44956491647",
+  "ci_conclusion": "success",
+  "previous_transit_release": "7e4de164765fbc3bc3c4efc00d6c8e8623fabe7b",
+  "previous_ci_run": "https://github.com/mrmcgrain/ava-first-72/actions/runs/44956120902",
+  "app_browser_health": {
+    "http": 200,
+    "routing": true,
+    "voice_configured": true,
+    "release": "d16d602e26ed8307af8879d070035eb6b83f0acd"
+  },
+  "private_nginx_local_tls_checks": {
+    "authenticated": 200,
+    "unauthenticated": 401
+  },
+  "routing_service": {
+    "active": true,
+    "enabled_at_boot": true,
+    "loopback_port": 3082,
+    "bridge_loopback_port": 3083,
+    "memory_cap_bytes": 3221225472,
+    "observed_memory_bytes": 1925861376,
+    "cpu_cap_percent": 150,
+    "runtime": "Temurin 25.0.5.1",
+    "otp": "2.10.0"
+  },
+  "hosted_journey": {
+    "check": "hosted_tool_journey",
+    "checked_at": "2026-11-21T22:21:56.455Z",
+    "catalog_match": true,
+    "location_confirmation": "needs_confirmation",
+    "status": "planned",
+    "reason": "Calculated from the loaded walking network and Valley Metro schedule, with fresh matching live updates when available.",
+    "live_updates": {
+      "trip_updates": "fresh_feed",
+      "service_alerts": "fresh_feed",
+      "checked_at": "2026-11-21T22:21:56.454Z"
+    },
+    "first_itinerary": {
+      "departure_at": "2026-11-21T22:41:12.000Z",
+      "arrival_at": "2026-11-21T23:01:08.000Z",
+      "duration_minutes": 40,
+      "walk_minutes": 14,
+      "transfers": 0,
+      "basis": "live",
+      "legs": [
+        {
+          "mode": "walk",
+          "start_at": "2026-11-21T22:41:12.000Z",
+          "end_at": "2026-11-21T22:45:18.000Z",
+          "duration_minutes": 5,
+          "distance_meters": 256,
+          "from": {
+            "name": "Origin",
+            "stop_id": null,
+            "stop_code": null
+          },
+          "to": {
+            "name": "1st Av & Van Buren St",
+            "stop_id": "VM:3781",
+            "stop_code": "10161"
+          },
+          "steps": [
+            {
+              "street": "unnamed path",
+              "direction": "DEPART",
+              "distance_meters": 256
+            }
+          ],
+          "alerts": []
+        },
+        {
+          "mode": "bus",
+          "start_at": "2026-11-21T22:47:18.000Z",
+          "end_at": "2026-11-21T22:50:51.000Z",
+          "duration_minutes": 4,
+          "distance_meters": 1112,
+          "from": {
+            "name": "1st Av & Van Buren St",
+            "stop_id": "VM:3781",
+            "stop_code": "10161"
+          },
+          "to": {
+            "name": "7th Av & Washington St",
+            "stop_id": "VM:4968",
+            "stop_code": "10739"
+          },
+          "route": "8",
+          "route_name": "7th Ave",
+          "headsign": "Central Ave+Baseline",
+          "trip_id": "VM:24788161",
+          "service_date": "2026-11-21",
+          "basis": "live",
+          "steps": [],
+          "alerts": []
+        },
+        {
+          "mode": "walk",
+          "start_at": "2026-11-21T22:51:21.000Z",
+          "end_at": "2026-11-21T23:01:08.000Z",
+          "duration_minutes": 10,
+          "distance_meters": 672,
+          "from": {
+            "name": "7th Av & Washington St",
+            "stop_id": "VM:4968",
+            "stop_code": "10739"
+          },
+          "to": {
+            "name": "Destination",
+            "stop_id": null,
+            "stop_code": null
+          },
+          "steps": [
+            {
+              "street": "unnamed path",
+              "direction": "DEPART",
+              "distance_meters": 381
+            },
+            {
+              "street": "South 9th Avenue",
+              "direction": "LEFT",
+              "distance_meters": 114
+            },
+            {
+              "street": "West Jackson Street",
+              "direction": "RIGHT",
+              "distance_meters": 148
+            },
+            {
+              "street": "unnamed path",
+              "direction": "RIGHT",
+              "distance_meters": 30
+            }
+          ],
+          "alerts": []
+        }
+      ],
+      "intake": {
+        "status": "unknown",
+        "recommended_for_cutoff": false,
+        "reason": "No confirmed intake deadline is available. Published office or service closing hours are not an intake cutoff."
+      }
+    },
+    "resource_id": "R0592",
+    "source_version": "GTFS_v4.5_20260914",
+    "provider": "mocked voice provider; actual deployed catalog, geocoding, OTP and GTFS feeds",
+    "personal_data": "public test locations only"
+  },
+  "browser": {
+    "desktop_width": 1440,
+    "mobile_width": 390,
+    "no_horizontal_overflow": true,
+    "voice_transport": "mocked",
+    "hosted_page": "real authenticated browser; no microphone started"
+  },
+  "limitations": [
+    "No paid OpenAI voice request or human audible acceptance in this turn.",
+    "Provider intake deadlines, admission, capacity and physical accessibility not verified.",
+    "urllib external probes returned 403; authenticated Chromium and direct local TLS checks succeeded.",
+    "Original receptionist service stayed active; no baseline interpretation claimed for its direct root-path 404."
+  ]
+}
