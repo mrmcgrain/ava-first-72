@@ -71,7 +71,7 @@ export async function search211({ snapshot, request, routePlanner, at }) {
     gated_needs: searches.filter((s) => s.blocked || !matchedNeeds.has(s.need)).map((s) => s.need),
     unmatched_needs: request.needs.filter((need) => !matchedNeeds.has(need)),
     search_summary: { catalog_resources: snapshot.resources.length, enabled_resources: allowed.size, matching_resources: ranked.length, returned_resources: candidates.length, limit: 5, ranking: 'Enabled service gates first, then need/category and keyword relevance, with matching address text preferred. No distance or service-area calculation.' },
-    sources: candidates.map((c) => ({ record_id: c.id, ...c.source, review_status: c.review_status, reviewed_at: null })),
+    sources: candidates.map((c) => ({ record_id: c.id, source_id: c.source.id, ...c.source, review_status: c.review_status, reviewed_at: null })),
     candidates, excluded: [], primary: null, backup: null,
     call_first: callable[0] ? { record_id: callable[0].id, source_id: callable[0].source.id, basis: 'Imported listing to contact for confirmation. Eligibility, availability and travel are unverified.' } : null,
     alternate_call_first: callable[1] ? { record_id: callable[1].id, source_id: callable[1].source.id } : null,

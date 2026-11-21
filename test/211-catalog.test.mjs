@@ -42,7 +42,7 @@ test('meals first searches real local leads without asserting eligibility, openi
     assert.equal(r.current_time,'2026-11-21T19:00:00.000Z');assert.equal(r.scenario_time,undefined);
     assert.equal(r.search_summary.catalog_resources,712);assert.equal(r.search_summary.enabled_resources,127);assert(r.candidates.length<=5);
     assert(r.candidates[0].address.includes('Phoenix'));assert.equal(r.routing.status,'unavailable');
-    for(const c of r.candidates){assert.deepEqual(c.enabled_service_scope,['meals']);assert.equal(c.screening.eligibility_status,'unverified');assert.equal(c.screening.intake_status,'unknown');assert(c.source.references.length>0);assert.equal(c.review_status,'imported_unverified');}
+    for(const c of r.candidates){assert.deepEqual(c.enabled_service_scope,['meals']);assert.equal(c.screening.eligibility_status,'unverified');assert.equal(c.screening.intake_status,'unknown');assert(c.source.references.length>0);assert.equal(c.review_status,'imported_unverified');assert(r.sources.some((s)=>s.record_id===c.id && s.source_id===c.source.id));}
   }
   for(const need of ['rent','housing','transportation','food bank','food delivery','groceries','recovery','mental health','R0001']){
     const r=await luna.searchResources(input([need]));assert.equal(r.status,'no_match',need);assert.deepEqual(r.candidates,[]);assert.deepEqual(r.sources,[]);
