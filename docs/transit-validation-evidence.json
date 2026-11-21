@@ -1,0 +1,176 @@
+{
+  "checked_at": "2026-11-21T22:09:15.058Z",
+  "method": "Actual PostgreSQL resource search, session tool relay, public geocoding, private OTP graph and public GTFS-RT feeds. Voice provider mocked; no paid voice call or physical microphone acceptance.",
+  "resource_id": "R0592",
+  "origin": "Civic Space Park, 424, Downtown, Central City, Phoenix, Maricopa County, Arizona, 85003, United States",
+  "destination": "213, South 11th Avenue, Central City, Phoenix, Maricopa County, Arizona, 85007, United States",
+  "status": "planned",
+  "first_itinerary": {
+    "departure_at": "2026-11-21T22:33:02.000Z",
+    "arrival_at": "2026-11-21T22:52:24.000Z",
+    "duration_minutes": 46,
+    "walk_minutes": 13,
+    "transfers": 0,
+    "basis": "live",
+    "legs": [
+      {
+        "mode": "walk",
+        "start_at": "2026-11-21T22:33:02.000Z",
+        "end_at": "2026-11-21T22:36:07.000Z",
+        "duration_minutes": 4,
+        "distance_meters": 197,
+        "from": {
+          "name": "Origin",
+          "stop_id": null,
+          "stop_code": null
+        },
+        "to": {
+          "name": "1st Av & Fillmore St",
+          "stop_id": "VM:20055",
+          "stop_code": "10872"
+        },
+        "steps": [
+          {
+            "street": "unnamed path",
+            "direction": "DEPART",
+            "distance_meters": 72
+          },
+          {
+            "street": "unnamed path",
+            "direction": "RIGHT",
+            "distance_meters": 125
+          }
+        ],
+        "alerts": []
+      },
+      {
+        "mode": "bus",
+        "start_at": "2026-11-21T22:38:07.000Z",
+        "end_at": "2026-11-21T22:42:07.000Z",
+        "duration_minutes": 4,
+        "distance_meters": 1411,
+        "from": {
+          "name": "1st Av & Fillmore St",
+          "stop_id": "VM:20055",
+          "stop_code": "10872"
+        },
+        "to": {
+          "name": "7th Av & Washington St",
+          "stop_id": "VM:4968",
+          "stop_code": "10739"
+        },
+        "route": "8",
+        "route_name": "7th Ave",
+        "headsign": "Central Ave+Baseline",
+        "trip_id": "VM:24788161",
+        "service_date": "2026-11-21",
+        "basis": "live",
+        "steps": [],
+        "alerts": []
+      },
+      {
+        "mode": "walk",
+        "start_at": "2026-11-21T22:42:37.000Z",
+        "end_at": "2026-11-21T22:52:24.000Z",
+        "duration_minutes": 10,
+        "distance_meters": 672,
+        "from": {
+          "name": "7th Av & Washington St",
+          "stop_id": "VM:4968",
+          "stop_code": "10739"
+        },
+        "to": {
+          "name": "Destination",
+          "stop_id": null,
+          "stop_code": null
+        },
+        "steps": [
+          {
+            "street": "unnamed path",
+            "direction": "DEPART",
+            "distance_meters": 381
+          },
+          {
+            "street": "South 9th Avenue",
+            "direction": "LEFT",
+            "distance_meters": 114
+          },
+          {
+            "street": "West Jackson Street",
+            "direction": "RIGHT",
+            "distance_meters": 148
+          },
+          {
+            "street": "unnamed path",
+            "direction": "RIGHT",
+            "distance_meters": 30
+          }
+        ],
+        "alerts": []
+      }
+    ],
+    "intake": {
+      "status": "unknown",
+      "recommended_for_cutoff": false,
+      "reason": "No confirmed intake deadline is available. Published office or service closing hours are not an intake cutoff."
+    }
+  },
+  "live_updates": {
+    "trip_updates": "fresh_feed",
+    "service_alerts": "fresh_feed",
+    "checked_at": "2026-11-21T22:06:56.236Z"
+  },
+  "sources": {
+    "schedule": "https://www.phoenixopendata.com/dataset/valley-metro-bus-schedule",
+    "schedule_archive": "https://files.mobilitydatabase.org/mdb-147/mdb-147-202611110057/mdb-147-202611110057.zip",
+    "feed_version": "GTFS_v4.5_20260914",
+    "valid_through": "20270124",
+    "graph_sha256": "c09dac94304f05fdf770c0d8553624da66beb50724332e13619d1d9ceede2379",
+    "streets": "https://download.geofabrik.de/north-america/us/arizona/arizona-latest.osm.pbf"
+  },
+  "intake_comparison_tests": [
+    {
+      "scenario": "hypothetical cutoff 20 minutes after arrival",
+      "result": {
+        "status": "estimated_before_cutoff",
+        "recommended_for_cutoff": true,
+        "arrival_at": "2026-11-21T22:52:24.000Z",
+        "cutoff_at": "2026-11-21T23:12:00.000Z",
+        "timezone": "America/Phoenix",
+        "cutoff_basis": "caller_confirmed",
+        "margin_minutes": 19,
+        "buffer_minutes": 10,
+        "reason": "The estimated arrival is at least ten minutes before the intake cutoff the caller gave. This is an estimate conditional on that deadline, current service and provider confirmation, not a promise of admission."
+      }
+    },
+    {
+      "scenario": "hypothetical cutoff 5 minutes after arrival",
+      "result": {
+        "status": "too_tight",
+        "recommended_for_cutoff": false,
+        "arrival_at": "2026-11-21T22:52:24.000Z",
+        "cutoff_at": "2026-11-21T22:57:00.000Z",
+        "timezone": "America/Phoenix",
+        "cutoff_basis": "caller_confirmed",
+        "margin_minutes": 4,
+        "buffer_minutes": 10,
+        "reason": "The estimated arrival leaves less than ten minutes before the cutoff. Treat this option as too tight and look for an alternative."
+      }
+    },
+    {
+      "scenario": "hypothetical cutoff before arrival",
+      "result": {
+        "status": "estimated_after_cutoff",
+        "recommended_for_cutoff": false,
+        "arrival_at": "2026-11-21T22:52:24.000Z",
+        "cutoff_at": "2026-11-21T22:47:00.000Z",
+        "timezone": "America/Phoenix",
+        "cutoff_basis": "caller_confirmed",
+        "margin_minutes": -6,
+        "buffer_minutes": 10,
+        "reason": "The estimated arrival is at or after the intake cutoff the caller gave. Find another option."
+      }
+    }
+  ],
+  "cutoff_warning": "The three deadlines are explicitly hypothetical test inputs, not provider-verified intake times."
+}

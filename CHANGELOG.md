@@ -4,6 +4,8 @@
 
 ### Added
 
+- 2026-11-21: Added optional private OpenTripPlanner/Valley Metro bus journeys through Ava, including session-scoped location confirmation, current resource-gate checks, walking limits and specific entrances, fresh GTFS updates with scheduled fallback, source-backed route cards and deterministic comparison against caller-confirmed intake deadlines with a ten-minute buffer. Added pinned regional graph build tooling, a prepared isolated routing service, public-landmark geocoding limits and 12 transit regression tests.
+
 - 2026-11-21: Added a separate official Phoenix/Maricopa County directory with 17 Averhealth, adult probation and state community-supervision contacts. Enabled 16 behind three administrator gates; held the Mesa office for conflicting official numbers. Added source-aware Luna/voice results, jurisdiction and assignment clarifications, a searchable contact review dashboard, runtime read-only views and import/gate commands. Existing 127 meal listings remain enabled; other 211 services and all meetings remain gated.
 
 - 2026-11-21: Read-only Knowledge & scope dashboard with current database/gate counts, searchable enabled provider records, staged meeting source summaries, source freshness, feature scope and local/hosted instance labels. Added aggregate-only meeting inventory view and shared Luna/browser gate policy; private origin/access controls and raw meeting restrictions remain enforced. Added dynamic refresh, keyboard tabs, responsive layout and regression checks.

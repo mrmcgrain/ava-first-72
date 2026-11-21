@@ -2,7 +2,7 @@
 
 Independent browser-voice test. Ava speaks with the caller and delegates lookup to Luna. The live catalog now stores the full downloaded 211 Arizona workbook and enables only meal-related call-first listings. Fictional fixtures remain available for isolated tests. The existing receptionist project is a read-only architectural reference.
 
-This increment ends at the first guest lookup slice. Walking/transit routes, combined itineraries, saved plans, accounts, phone lines, SMS, live 211 transfer and a future app dashboard are not enabled. The data model and service boundaries support later increments. This is not the complete PRD v0.1 exit gate or a real-world referral service.
+This increment ends at the first guest lookup slice. Optional walking and Valley Metro bus routing is implemented for the real gated catalog. It requires a private OpenTripPlanner service and explicit transit configuration. It compares estimated arrival with a caller-confirmed intake deadline; unknown intake times stay unknown. Combined itineraries, saved plans, accounts, phone lines, SMS and live 211 transfer remain unavailable. The data model and service boundaries support later increments. This is not the complete PRD v0.1 exit gate or a real-world referral service.
 
 ## Use the private VPS test
 
@@ -78,3 +78,7 @@ Open the **Knowledge & scope** tab, or use [the local knowledge view](http://loc
 - [Exact project transcript](logs/prompt-log.md)
 
 Remote testing uses a separate service and a dedicated Nginx path. The receptionist application source remains unchanged.
+
+## Valley Metro journeys
+
+See [transit setup, behavior and verification](docs/transit-planning.md). Enable only after the private graph and loopback engine are installed. Existing resource search and contact gates are retained. A route does not establish eligibility, an assigned reporting office, admission or service availability. The [sanitized real-route check](docs/transit-validation-evidence.json) used public locations and a mocked voice provider; it was not a human microphone test.

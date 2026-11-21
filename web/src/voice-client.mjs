@@ -160,14 +160,14 @@ export class VoiceClient {
     if (!call.call_id || run.seenTools.has(call.call_id)) return;
     run.seenTools.add(call.call_id);
     run.pendingTools += 1;
-    this.onResearch('Luna is searching the resource catalog.');
+    this.onResearch(call.name === 'luna_plan_journey' ? 'Luna is checking the locations and bus journey.' : 'Luna is searching the resource catalog.');
     let result;
     try {
       result = await this.api(`/api/voice/sessions/${run.session.id}/tools`, {
         method: 'POST', session: run.session,
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ name: call.name, call_id: call.call_id, arguments: call.arguments }),
-        signal: AbortSignal.any([run.abort.signal, AbortSignal.timeout(10_000)]),
+        signal: AbortSignal.any([run.abort.signal, AbortSignal.timeout(call.name === 'luna_plan_journey' ? 45_000 : 10_000)]),
       });
     } catch {
       result = { output: { status: 'error', fictional: true, primary: null, backup: null, candidates: [], sources: [], uncertainties: ['The resource lookup could not be completed. Do not invent a recommendation.'] } };
@@ -175,7 +175,7 @@ export class VoiceClient {
     run.pendingTools -= 1;
     if (this.active !== run || run.cancelled) return;
     this.onResult(result.output);
-    this.onResearch(result.output.status === 'error' ? 'Luna could not complete this lookup.' : result.output.status === 'no_match' ? 'No matching listing was found.' : result.output.fictional === false ? 'Luna found published listings or contacts. Call first to confirm the details.' : 'Luna returned the practice records.');
+    this.onResearch(result.output.kind === 'transit_journey' ? result.output.status === 'planned' ? 'Luna calculated a journey. Arrival times are estimates.' : result.output.reason : result.output.status === 'error' ? 'Luna could not complete this lookup.' : result.output.status === 'no_match' ? 'No matching listing was found.' : result.output.fictional === false ? 'Luna found published listings or contacts. Call first to confirm the details.' : 'Luna returned the practice records.');
     this.send(run, { type: 'conversation.item.create', item: { type: 'function_call_output', call_id: call.call_id, output: JSON.stringify(result.output) } });
     run.continuation = true;
     this.continueResponse(run);

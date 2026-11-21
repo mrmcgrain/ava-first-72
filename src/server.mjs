@@ -5,6 +5,10 @@ import { loadFixtureCatalog } from './resources/catalog.mjs';
 import { createRealtimeProvider } from './voice/realtime.mjs';
 import { createSessionService } from './voice/sessions.mjs';
 import { createKnowledgeService } from './knowledge.mjs';
+import { readFile } from 'node:fs/promises';
+import { createTransitFeeds, startTransitFeedBridge } from './routing/feeds.mjs';
+import { createJourneyPlanner } from './routing/journey.mjs';
+import { createGeocoder } from './routing/geocode.mjs';
 
 const config = readConfig();
 const catalog = config.catalogBackend === '211-postgres'
@@ -13,13 +17,21 @@ const catalog = config.catalogBackend === '211-postgres'
   ? await (await import('./resources/prisma-catalog.mjs')).loadPrismaCatalog(config.databaseUrl)
   : await loadFixtureCatalog();
 const luna = createLuna({ catalog, scenarioTime: config.scenarioTime });
+let journeyPlanner, feedBridge;
+if (config.transitEnabled) {
+  const directory = config.transitDataDirectory || new URL('../.local/transit/graph/', import.meta.url).pathname;
+  const manifest = JSON.parse(await readFile(`${directory}/manifest.json`, 'utf8'));
+  const feeds = createTransitFeeds();
+  journeyPlanner = createJourneyPlanner({ luna, manifest, engineUrl: config.transitUrl, feeds, geocoder: createGeocoder({bounds:manifest.bounds,endpoint:config.geocoderUrl}) });
+  feedBridge = await startTransitFeedBridge(feeds);
+}
 const provider = createRealtimeProvider(config);
-const sessions = createSessionService({ ...config, provider, luna });
+const sessions = createSessionService({ ...config, provider, luna, journeyPlanner });
 const knowledge = createKnowledgeService({ catalog, config });
 const app = createApp({ sessions, config, catalogKind: catalog.kind, catalogSummary: catalog.summary, knowledge });
 const server = app.listen(config.port, '127.0.0.1', () => {
   console.log(`Ava First 72: http://localhost:${config.port}. Catalog: ${catalog.kind}.`);
-  console.log(`Guest mode. Voice ${config.apiKey ? 'configured' : 'not configured'}. Routing and saves unavailable.`);
+  console.log(`Guest mode. Voice ${config.apiKey ? 'configured' : 'not configured'}. Transit ${config.transitEnabled ? 'configured' : 'disabled'}. Saving unavailable.`);
 });
 let closing = false;
 async function shutdown() {
@@ -27,6 +39,7 @@ async function shutdown() {
   closing = true;
   server.close();
   await sessions.close();
+  await feedBridge?.close();
   await catalog.close();
 }
 process.on('SIGTERM', shutdown);

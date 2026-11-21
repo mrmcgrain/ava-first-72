@@ -1,6 +1,7 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { VoiceClient } from './voice-client.mjs';
 import KnowledgeScope from './KnowledgeScope.jsx';
+import TransitJourney from './TransitJourney.jsx';
 
 function MicIcon() {
   return <svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="9" y="2" width="6" height="12" rx="3" stroke="currentColor" strokeWidth="1.7"/><path d="M5 10v2a7 7 0 0 0 14 0v-2M12 19v3m-4 0h8" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round"/></svg>;
@@ -8,6 +9,7 @@ function MicIcon() {
 
 function ResourceResult({ result }) {
   if (!result) return <div className="empty"><span aria-hidden="true">↗</span><p>When you share a need, Luna will search the enabled resource categories.</p></div>;
+  if (result.kind === 'transit_journey') return <TransitJourney result={result}/>;
   if (result.fictional === false) return <>
     <p className="small">{result.catalog === '211-arizona-and-official-contacts' ? '211 Arizona and official public contacts.' : 'Downloaded 211 Arizona listings.'} Enabled: {result.enabled_gates?.join(', ') || 'none'}. Call first to confirm.</p>
     {result.clarifications?.map((question) => <p className="notice" key={question}>{question}</p>)}
@@ -118,12 +120,12 @@ export default function App() {
           {error && <p className="error" role="alert">{error}</p>}
           {research && <p className="research" role="status">{research}</p>}
           <div className="transcript" role="log" aria-label="Temporary conversation transcript" aria-live="polite">{turns.length ? turns.map((turn) => <div className="turn" key={turn.id}><span>{turn.role}</span><p>{turn.text}</p></div>) : <p className="transcript-empty">Your conversation will appear here while the microphone is connected.</p>}</div>
-          <p className="privacy">No account needed. This app keeps no saved conversation or plan. Audio is processed by OpenAI, and API usage is billable. Sessions end after five minutes.</p>
+          <p className="privacy">No account needed. This app keeps no saved conversation or plan. Audio is processed by OpenAI, and API usage is billable. Sessions end after five minutes.{health?.capabilities?.routing && ' For route lookups, use a public landmark or intersection. Supplied locations go to OpenStreetMap geocoding. Journey calculation runs on our private server.'}</p>
           <audio ref={audioRef} autoPlay />
         </section>
         <section className="findings" aria-labelledby="findings-title"><div className="section-top"><div><p className="eyebrow">Behind the conversation</p><h2 id="findings-title">Luna's findings</h2></div><span className="record-count">{realListings ? `${enabledCount} listings enabled` : 'Reviewed fixtures'}</span></div><ResourceResult result={result}/></section>
       </div>
-      <p className="scope-note">First slice for review · resource lookup only · routing, combined plans and saving come later</p>
+      <p className="scope-note">{health?.capabilities?.routing ? 'Resource lookup and bus journey estimates · Confirm both locations and the actual intake cutoff · Combined plans and saving come later' : 'Resource lookup · Journey planning is not enabled on this instance · Combined plans and saving come later'}</p>
       </div>
     </main>
     <footer><span>Ava First 72</span><span>Listen. Find. Take the next step.</span></footer>

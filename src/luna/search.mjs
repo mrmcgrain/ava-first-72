@@ -35,6 +35,12 @@ export function screenResource(record, constraints, at) {
 export function createLuna({ catalog, scenarioTime = '2026-11-20T11:00:00-07:00', routePlanner = unavailableRoutePlanner, now = () => new Date().toISOString() }) {
   if (scenarioTime !== null && !Number.isFinite(new Date(scenarioTime).getTime())) throw new Error('Invalid scenario clock.');
   return Object.freeze({
+    async resolveJourneyDestination(id) {
+      // Reapply the current gates and review holds instead of trusting a model
+      // address or an earlier snapshot. Fictional destinations never route.
+      const result = await this.searchResources({ needs: [id], origin: { description: 'unknown', confidence: 'unknown' }, constraints: {} });
+      return result.fictional === false ? result.candidates.find((record) => record.id === id) || null : null;
+    },
     /** @param {import('./contracts.mjs').ResourceSearchRequest} input */
     async searchResources(input) {
       const request = searchRequestSchema.parse(input);

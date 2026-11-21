@@ -1,0 +1,4 @@
+<configuration>
+  <!-- No caller locations, GraphQL requests or route results are persisted. -->
+  <root level="OFF"/>
+</configuration>

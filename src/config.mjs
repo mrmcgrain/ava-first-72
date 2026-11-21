@@ -24,6 +24,13 @@ export function readConfig(env = process.env) {
   }
   const releaseSha = env.AVA_RELEASE_SHA || '';
   if (releaseSha && !/^[a-f0-9]{40}$/.test(releaseSha)) throw new Error('AVA_RELEASE_SHA must be a full Git commit SHA.');
+  const transitEnabled = env.AVA_TRANSIT_ENABLED === '1';
+  if (transitEnabled && catalogBackend !== '211-postgres') throw new Error('Transit planning requires the real gated resource catalog.');
+  const transitUrl = env.AVA_TRANSIT_URL || 'http://127.0.0.1:3082';
+  const engine = new URL(transitUrl);
+  if (engine.protocol !== 'http:' || !['127.0.0.1', 'localhost', '[::1]'].includes(engine.hostname) || engine.username || engine.password || engine.pathname !== '/' || engine.search || engine.hash) throw new Error('AVA_TRANSIT_URL must be a loopback HTTP origin.');
+  const geocoderUrl = new URL(env.AVA_GEOCODER_URL || 'https://nominatim.openstreetmap.org/search');
+  if ((geocoderUrl.protocol !== 'https:' && !(geocoderUrl.protocol === 'http:' && ['127.0.0.1','localhost','[::1]'].includes(geocoderUrl.hostname))) || geocoderUrl.username || geocoderUrl.password || geocoderUrl.search || geocoderUrl.hash) throw new Error('AVA_GEOCODER_URL must be an HTTPS or loopback Nominatim-compatible endpoint without credentials.');
   return {
     apiKey,
     port,
@@ -39,5 +46,9 @@ export function readConfig(env = process.env) {
     devOrigin: env.AVA_DEV_ORIGIN || '',
     publicOrigin,
     releaseSha,
+    transitEnabled,
+    transitUrl: engine.origin,
+    transitDataDirectory: env.AVA_TRANSIT_DATA_DIR || '',
+    geocoderUrl: geocoderUrl.toString(),
   };
 }

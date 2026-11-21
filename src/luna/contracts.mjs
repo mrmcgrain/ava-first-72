@@ -1,4 +1,5 @@
 import { z } from 'zod';
+import { journeyRequestSchema } from '../routing/contracts.mjs';
 
 const text = z.string().trim().min(1).max(160);
 export const searchRequestSchema = z.object({
@@ -19,9 +20,9 @@ export const searchRequestSchema = z.object({
 /** @typedef {{status: 'partial'|'no_match'|'error', fictional: true, candidates: object[], sources: object[], uncertainties: string[]}} ResourceSearchResult */
 
 export const toolEnvelopeSchema = z.object({
-  name: z.literal('luna_search_resources'),
+  name: z.enum(['luna_search_resources', 'luna_plan_journey']),
   call_id: z.string().regex(/^[a-zA-Z0-9_-]{1,200}$/),
-  arguments: z.union([z.string().max(8000), searchRequestSchema]),
+  arguments: z.union([z.string().max(8000), searchRequestSchema, journeyRequestSchema]),
 }).strict();
 
 const clock = z.string().regex(/^([01]\d|2[0-3]):[0-5]\d$/);

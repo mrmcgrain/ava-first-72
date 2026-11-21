@@ -7,6 +7,6 @@
  */
 export const unavailableRoutePlanner = Object.freeze({
   async route() {
-    return { status: 'unavailable', legs: [], reason: 'Walking and transit routing are a later milestone. Travel feasibility has not been calculated.' };
+    return { status: 'unavailable', legs: [], reason: 'Travel feasibility has not been calculated for this resource lookup. A separate journey lookup is needed when that feature is enabled.' };
   },
 });

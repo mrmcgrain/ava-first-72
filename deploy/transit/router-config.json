@@ -1,0 +1,18 @@
+{
+  "updaters": [
+    {
+      "type": "stop-time-updater",
+      "feedId": "VM",
+      "frequency": "20s",
+      "url": "http://127.0.0.1:3083/trips.pb",
+      "fuzzyTripMatching": false
+    },
+    {
+      "type": "real-time-alerts",
+      "feedId": "VM",
+      "frequency": "30s",
+      "url": "http://127.0.0.1:3083/alerts.pb",
+      "fuzzyTripMatching": false
+    }
+  ]
+}

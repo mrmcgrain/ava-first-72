@@ -1,0 +1,27 @@
+[Unit]
+Description=Private Valley Metro journey engine for Ava First 72
+After=network-online.target ava-first-72.service
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=ava-first-72
+Group=ava-first-72
+WorkingDirectory=/srv/ava-first-72-transit
+ExecStart=/srv/ava-first-72-transit/jre/bin/java -Xms256m -Xmx2300m -XX:ActiveProcessorCount=2 -Dlogback.configurationFile=/srv/ava-first-72-transit/logback.xml -jar /srv/ava-first-72-transit/otp.jar --load --bindAddress 127.0.0.1 --port 3082 --maxThreads 4 /srv/ava-first-72-transit/graph
+Restart=on-failure
+RestartSec=10
+TimeoutStartSec=180
+TimeoutStopSec=30
+MemoryMax=3G
+CPUQuota=150%
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=true
+RestrictAddressFamilies=AF_INET AF_INET6 AF_UNIX
+StandardOutput=null
+StandardError=journal
+
+[Install]
+WantedBy=multi-user.target
