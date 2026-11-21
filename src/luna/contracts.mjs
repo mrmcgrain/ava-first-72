@@ -81,6 +81,6 @@ const { $schema, ...parameters } = z.toJSONSchema(searchRequestSchema);
 export const searchTool = Object.freeze({
   type: 'function',
   name: 'luna_search_resources',
-  description: 'Ask Luna to search enabled resources or public Averhealth UA, Maricopa adult probation and Arizona state parole/community-supervision contacts by need, name or ID. Supply caller-reported location and constraints. Respect gates, source attribution, review holds and returned clarifications. Public contacts do not identify an assigned office or testing schedule. No route, legal compliance, case lookup or save operation is available.',
+  description: 'Ask Luna to search enabled resources or public Averhealth UA, Maricopa adult probation and Arizona state parole/community-supervision contacts by need, name or ID. Supply caller-reported location and constraints. Respect gates, source attribution, review holds and returned clarifications. Public contacts do not identify an assigned office or testing schedule. This tool returns listings only; use the separate journey tool for routes when it is enabled. No legal compliance, case lookup or save operation is available.',
   parameters,
 });

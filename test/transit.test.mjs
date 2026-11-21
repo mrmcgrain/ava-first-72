@@ -166,6 +166,7 @@ test('journey tool is scoped to real enabled sessions and clears private locatio
   const instructions=sessionConfig({fictional:false,transitEnabled:true});
   assert.deepEqual(instructions.tools.map((x)=>x.name),['luna_search_resources','luna_plan_journey']);
   assert.match(instructions.instructions,/Never turn office closing hours/);
+  assert.match(instructions.instructions,/independent of the transportation-resource gate/);
   assert.equal(sessionConfig({fictional:true,transitEnabled:true}).tools.length,1);
 });
 
