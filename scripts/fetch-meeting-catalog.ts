@@ -1,0 +1,55 @@
+// Run with Node 24+ built-in TypeScript support and meeting-source-loader.mjs.
+// The existing meeting project and its dependencies are read-only references.
+import { mkdir, readFile, writeFile } from 'node:fs/promises';
+import { createHash } from 'node:crypto';
+import { resolve } from 'node:path';
+import { pathToFileURL } from 'node:url';
+
+const root = process.env.MEETING_AGGREGATOR_ROOT || '/mnt/dev/23/nextChapter/NextChapterAssignments/ReEntryApp/meetAggergator';
+const source = (file: string) => pathToFileURL(resolve(root, file)).href;
+const { sourceRegistry } = await import(source('apps/api/src/sources/registry.ts'));
+const { createTimezoneResolver } = await import(source('apps/api/src/timezone.ts'));
+const { meetingInputSchema } = await import(source('packages/shared/src/index.ts'));
+const fillTimezone = createTimezoneResolver();
+const output = resolve(new URL('../catalog/meetings.json', import.meta.url).pathname);
+const selected = ['phoenix-aa','tucson-aa','arizona-na','arizona-cma','arizona-ma'];
+const sources = await Promise.all(selected.map(async (key) => {
+  const definition = sourceRegistry[key];
+  const base = { key, name: definition.name, directory_url: definition.url, attribution: definition.attribution, fetched_at: new Date().toISOString(), luna_enabled: false };
+  try {
+    const input = await definition.adapter.fetch();
+    const normalized = (await definition.adapter.normalize(input)).map(fillTimezone);
+    const meetings: unknown[] = [];
+    let rejected = 0;
+    for (const row of normalized) {
+      const parsed = meetingInputSchema.safeParse(row);
+      if (!parsed.success) { rejected++; continue; }
+      const { rawSourceData, onlineNotes, ...m } = parsed.data;
+      // Do not copy meeting access passwords, contacts or raw feed payloads.
+      if (m.onlineUrl) {
+        const url = new URL(m.onlineUrl);
+        for (const param of [...url.searchParams.keys()]) if (/pwd|pass|token|secret|auth|key/i.test(param)) url.searchParams.delete(param);
+        url.username = ''; url.password = ''; url.hash = '';
+        m.onlineUrl = url.toString();
+        // Some feeds append passcode instructions in a URL path instead of a
+        // query field. Omit those links rather than copying access credentials.
+        try { if (/password|passcode|\bpwd\b/i.test(decodeURIComponent(m.onlineUrl))) m.onlineUrl = null; }
+        catch { m.onlineUrl = null; }
+      }
+      meetings.push({ ...m, onlineNotes: null, timezone_assumption_note: rawSourceData?.timezoneAssumptionNote || null, timezone_resolution: rawSourceData?.timezoneResolution || null });
+    }
+    const ids = meetings.map((m: any) => m.sourceMeetingId);
+    if (!meetings.length || new Set(ids).size !== ids.length) throw new Error('Invalid complete source batch.');
+    return { ...base, status: rejected ? 'partial' : 'success', normalized_count: normalized.length, rejected_count: rejected, meetings };
+  } catch {
+    return { ...base, status: 'failed', normalized_count: 0, rejected_count: 0, meetings: [], error: 'Fetch or validation failed. Existing stored meetings must be preserved.' };
+  }
+}));
+const provenance = [];
+for (const file of ['apps/api/src/sources/registry.ts','apps/api/src/sources/phoenix-aa.ts','apps/api/src/sources/tucson-aa.ts','apps/api/src/sources/arizona-na.ts','apps/api/src/sources/arizona-cma.ts','apps/api/src/sources/arizona-ma.ts','apps/api/src/timezone.ts','packages/shared/src/index.ts']) {
+  provenance.push({ file, sha256: createHash('sha256').update(await readFile(resolve(root,file))).digest('hex') });
+}
+await mkdir(resolve(output,'..'), {recursive:true});
+await writeFile(output,JSON.stringify({schema_version:1,region:'Arizona',source_project:root,adapter_provenance:provenance,sources},null,2)+'\n');
+console.log(JSON.stringify(sources.map(({key,status,meetings,rejected_count})=>({key,status,meeting_count:meetings.length,rejected_count})),null,2));
+if (sources.some((s)=>s.status==='failed')) process.exitCode=2;

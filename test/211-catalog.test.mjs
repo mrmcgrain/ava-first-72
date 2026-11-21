@@ -1,0 +1,91 @@
+import assert from 'node:assert/strict';
+import test from 'node:test';
+import { importedCatalogSchema } from '../src/resources/211-contracts.mjs';
+import { read211File, create211Pool, import211Catalog, load211PostgresCatalog } from '../src/resources/211-postgres.mjs';
+import { gateDefinitions, gateAssignments } from '../src/resources/211-policy.mjs';
+import { createLuna } from '../src/luna/search.mjs';
+import { sessionConfig } from '../src/voice/realtime.mjs';
+import { readConfig } from '../src/config.mjs';
+import { createSessionService } from '../src/voice/sessions.mjs';
+
+const data = await read211File();
+const input = (needs) => ({needs,origin:{description:'Phoenix 85003',confidence:'caller_reported'},constraints:{age:35,has_photo_id:false}});
+function service(enabled=[]) {
+  const snapshot={...data,gates:gateDefinitions.map((g)=>({...g,enabled:enabled.includes(g.key)})),resource_gates:gateAssignments(data)};
+  return createLuna({catalog:{snapshot:async()=>structuredClone(snapshot)},scenarioTime:null,now:()=> '2026-11-21T19:00:00.000Z'});
+}
+
+test('the complete downloaded workbook has 712 real records and all source-row and taxonomy links',()=>{
+  assert.equal(data.resources.length,712);assert.equal(data.memberships.length,896);assert.equal(data.exports.length,8);assert.equal(data.topics.length,11);assert.equal(data.subtopics.length,54);
+  assert(data.resources.every((r)=>r.fictional===false && r.review_status==='imported_unverified'));
+  assert.equal(data.workbook_sha256,'44d2c5c05b96d0a0b4909ea97d88f1bc0c6b9a24bd773a5cfd33367012dd4f57');
+});
+
+test('bad references, missing rows and duplicate source memberships fail validation',()=>{
+  for(const change of [(d)=>d.resources.pop(),(d)=>d.memberships.pop(),(d)=>d.memberships.push(d.memberships[0]),(d)=>d.subtopics[0].topic_id='unknown']){
+    const copy=structuredClone(data);change(copy);assert.equal(importedCatalogSchema.safeParse(copy).success,false);
+  }
+});
+
+test('imported data stays invisible until its server-owned gate is enabled',async()=>{
+  const luna=service();
+  for(const needs of [['meals'],['rent'],['R0405'],['Next Phase Family Dining Room']]){
+    const r=await luna.searchResources(input(needs));assert.equal(r.status,'no_match');assert.deepEqual(r.candidates,[]);assert.deepEqual(r.sources,[]);
+  }
+});
+
+test('meals first searches real local leads without asserting eligibility, opening, a route or other services',async()=>{
+  const luna=service(['meals']);
+  for(const needs of [['meals'],['food'],['meals','rent']]){
+    const r=await luna.searchResources(input(needs));
+    assert.equal(r.fictional,false);assert.equal(r.status,'partial');assert.equal(r.primary,null);assert.equal(r.backup,null);assert(r.call_first);
+    assert.equal(r.current_time,'2026-11-21T19:00:00.000Z');assert.equal(r.scenario_time,undefined);
+    assert.equal(r.search_summary.catalog_resources,712);assert.equal(r.search_summary.enabled_resources,127);assert(r.candidates.length<=5);
+    assert(r.candidates[0].address.includes('Phoenix'));assert.equal(r.routing.status,'unavailable');
+    for(const c of r.candidates){assert.deepEqual(c.enabled_service_scope,['meals']);assert.equal(c.screening.eligibility_status,'unverified');assert.equal(c.screening.intake_status,'unknown');assert(c.source.references.length>0);assert.equal(c.review_status,'imported_unverified');}
+  }
+  for(const need of ['rent','housing','transportation','food bank','food delivery','groceries','recovery','mental health','R0001']){
+    const r=await luna.searchResources(input([need]));assert.equal(r.status,'no_match',need);assert.deepEqual(r.candidates,[]);assert.deepEqual(r.sources,[]);
+  }
+});
+
+test('each downloaded export can be searched when explicitly enabled',async()=>{
+  const luna=service(gateDefinitions.map((g)=>g.key));
+  for(const need of ['housing','rent','utilities','food bank','mental health','substance use','transportation','heat relief']){
+    const r=await luna.searchResources(input([need]));assert(r.candidates.length>0,need);
+  }
+});
+
+test('real-catalog voice configuration uses source attribution, live time and gate rules',()=>{
+  const config=readConfig({CATALOG_BACKEND:'211-postgres'});
+  assert.equal(config.fictional,false);assert.equal(config.scenarioTime,null);
+  const p=sessionConfig({...config,model:'test'}).instructions;
+  assert(p.includes('real 211 Arizona'));assert(p.includes('enabled_gates'));assert(p.includes('call-first'));assert(!p.includes('Every loaded provider, address and contact number is fictional'));
+});
+
+test('actual guest tool relay carries real gated search results with no fictional guidance',async(t)=>{
+  const sessions=createSessionService({provider:{open:async()=>({callId:'rtc_test',answerSdp:'v=0'}),hangup:async()=>true},luna:service(['meals']),fictional:false});
+  t.after(()=>sessions.close());
+  const s=await sessions.start('v=0\r\nm=audio 9 RTP/AVP 0\r\n');
+  const reply=await sessions.execute(s.id,s.token,{name:'luna_search_resources',call_id:'meal-one',arguments:input(['meals'])});
+  assert.equal(reply.output.fictional,false);assert(reply.responseInstructions.includes('real 211'));assert(reply.output.call_first);
+  const gated=await sessions.execute(s.id,s.token,{name:'luna_search_resources',call_id:'rent-one',arguments:input(['rent'])});
+  assert.equal(gated.output.status,'no_match');assert.deepEqual(gated.output.candidates,[]);
+});
+
+test('PostgreSQL import round-trips every field, is idempotent, and preserves gate choices', {skip:!process.env.AVA_211_TEST_DATABASE_URL},async(t)=>{
+  const pool=create211Pool(process.env.AVA_211_TEST_DATABASE_URL);t.after(()=>pool.end());
+  await import211Catalog(pool,data);
+  await pool.query('UPDATE luna211.gates SET enabled=false');
+  let catalog=await load211PostgresCatalog(process.env.AVA_211_TEST_DATABASE_URL);
+  assert.equal(catalog.summary.resource_count,712);assert.equal(catalog.summary.enabled_resource_count,0);await catalog.close();
+  await pool.query("UPDATE luna211.gates SET enabled=true WHERE key='meals'");
+  await import211Catalog(pool,data);
+  catalog=await load211PostgresCatalog(process.env.AVA_211_TEST_DATABASE_URL);t.after(()=>catalog.close());
+  assert.deepEqual(catalog.summary.enabled_gates,['meals']);assert.equal(catalog.summary.enabled_resource_count,127);
+  const stored=await catalog.snapshot();
+  assert.deepEqual(stored.resources,data.resources);assert.equal(stored.memberships.length,896);
+  const r=await createLuna({catalog,scenarioTime:null}).searchResources(input(['meals']));assert(r.call_first);assert.equal(r.fictional,false);
+  const invalid=structuredClone(data);invalid.memberships.pop();await assert.rejects(()=>import211Catalog(pool,invalid));
+  assert.equal((await catalog.snapshot()).resources.length,712);
+});

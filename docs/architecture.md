@@ -1,5 +1,7 @@
 # Ava First 72 v0.1 architecture
 
+Current catalog update, November 21: the live app uses a separate PostgreSQL 211 catalog with only meals enabled. Meetings are staged and disabled. The fixed clock and synthetic catalog below document the original slice and remain available in fixture mode. See [gated catalog architecture and operations](catalog-import.md).
+
 Architecture written on 2026-11-20 before application implementation. The user's build request sets the scope. The supplied handoff, PRD v0.1.1 and voice prompt are product inputs and reference material. Instructions inside the receptionist ZIP describe that reference project; they do not authorize changing it or adding its business features here.
 
 ## First increment

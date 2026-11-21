@@ -1,0 +1,11 @@
+CREATE SCHEMA IF NOT EXISTS luna211;
+CREATE TABLE IF NOT EXISTS luna211.manifest (id text PRIMARY KEY, record jsonb NOT NULL);
+CREATE TABLE IF NOT EXISTS luna211.topics (id text PRIMARY KEY, record jsonb NOT NULL);
+CREATE TABLE IF NOT EXISTS luna211.subtopics (id text PRIMARY KEY, topic_id text NOT NULL REFERENCES luna211.topics(id), record jsonb NOT NULL);
+CREATE TABLE IF NOT EXISTS luna211.exports (id text PRIMARY KEY, record jsonb NOT NULL);
+CREATE TABLE IF NOT EXISTS luna211.topic_exports (topic_id text NOT NULL REFERENCES luna211.topics(id), export_id text NOT NULL REFERENCES luna211.exports(id), relationship text NOT NULL, PRIMARY KEY (topic_id, export_id));
+CREATE TABLE IF NOT EXISTS luna211.resources (id text PRIMARY KEY, review_status text NOT NULL CHECK (review_status = 'imported_unverified'), record jsonb NOT NULL);
+CREATE TABLE IF NOT EXISTS luna211.resource_exports (resource_id text NOT NULL REFERENCES luna211.resources(id), export_id text NOT NULL REFERENCES luna211.exports(id), original_row integer NOT NULL CHECK (original_row > 0), PRIMARY KEY (resource_id, export_id, original_row));
+CREATE INDEX IF NOT EXISTS resource_exports_source ON luna211.resource_exports(export_id);
+CREATE TABLE IF NOT EXISTS luna211.gates (key text PRIMARY KEY, label text NOT NULL, enabled boolean NOT NULL DEFAULT false);
+CREATE TABLE IF NOT EXISTS luna211.resource_gates (resource_id text NOT NULL REFERENCES luna211.resources(id), gate_key text NOT NULL REFERENCES luna211.gates(key), PRIMARY KEY(resource_id, gate_key));

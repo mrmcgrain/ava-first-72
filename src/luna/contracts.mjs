@@ -80,6 +80,6 @@ const { $schema, ...parameters } = z.toJSONSchema(searchRequestSchema);
 export const searchTool = Object.freeze({
   type: 'function',
   name: 'luna_search_resources',
-  description: 'Ask Luna to search reviewed fictional resource records. Supply needs as category words and only caller-reported constraints. No route or save operation is available.',
+  description: 'Ask Luna to search the configured resource catalog by needs, category words, provider name or record ID. Supply caller-reported city/ZIP/landmark and constraints. Respect each result’s fictional flag, provenance and verification status. Imported 211 listings are call-first leads. No route or save operation is available.',
   parameters,
 });

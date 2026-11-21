@@ -91,7 +91,7 @@ export class VoiceClient {
         if (!current()) return;
         clearTimeout(run.connectionTimer);
         this.onState('live');
-        this.send(run, { type: 'response.create', response: { instructions: `Begin the fictional Ava practice conversation. Say exactly: "${run.session.greeting}"` } });
+        this.send(run, { type: 'response.create', response: { instructions: `Begin the Ava conversation. Say exactly: "${run.session.greeting}"` } });
       });
       run.channel.addEventListener('message', (message) => { if (current()) this.handleMessage(run, message.data); });
       run.channel.addEventListener('close', () => { if (current()) this.stop('ended'); });
@@ -160,7 +160,7 @@ export class VoiceClient {
     if (!call.call_id || run.seenTools.has(call.call_id)) return;
     run.seenTools.add(call.call_id);
     run.pendingTools += 1;
-    this.onResearch('Luna is checking the reviewed practice records.');
+    this.onResearch('Luna is searching the resource catalog.');
     let result;
     try {
       result = await this.api(`/api/voice/sessions/${run.session.id}/tools`, {
@@ -175,7 +175,7 @@ export class VoiceClient {
     run.pendingTools -= 1;
     if (this.active !== run || run.cancelled) return;
     this.onResult(result.output);
-    this.onResearch(result.output.status === 'error' ? 'Luna could not complete this lookup.' : result.output.status === 'no_match' ? 'No reviewed match was found.' : 'Luna returned the practice records.');
+    this.onResearch(result.output.status === 'error' ? 'Luna could not complete this lookup.' : result.output.status === 'no_match' ? 'No matching listing was found.' : result.output.fictional === false ? 'Luna found 211 listings. Call first to confirm the details.' : 'Luna returned the practice records.');
     this.send(run, { type: 'conversation.item.create', item: { type: 'function_call_output', call_id: call.call_id, output: JSON.stringify(result.output) } });
     run.continuation = true;
     this.continueResponse(run);

@@ -7,7 +7,7 @@ import { PublicError } from './realtime.mjs';
 const digest = (input) => createHash('sha256').update(input).digest();
 const notFound = () => new PublicError(404, 'session_not_found', 'This guest session has ended or could not be found.');
 
-export function createSessionService({ provider, luna, sessionTtlMs = 300_000, maxSessions = 2, maxTools = 8, maxResponses = 20, now = Date.now, creationLimit = 4, creationWindowMs = 900_000 }) {
+export function createSessionService({ provider, luna, fictional = true, sessionTtlMs = 300_000, maxSessions = 2, maxTools = 8, maxResponses = 20, now = Date.now, creationLimit = 4, creationWindowMs = 900_000 }) {
   const sessions = new Map();
   let starting = 0;
   let creationTimes = [];
@@ -63,7 +63,7 @@ export function createSessionService({ provider, luna, sessionTtlMs = 300_000, m
       const promise = (async () => {
         let output;
         try { output = await luna.searchResources(args); }
-        catch { output = { status: 'error', fictional: true, candidates: [], sources: [], primary: null, backup: null, uncertainties: ['The resource lookup failed. No recommendation is available.'] }; }
+        catch { output = { status: 'error', fictional, candidates: [], sources: [], primary: null, backup: null, uncertainties: ['The resource lookup failed. No recommendation is available.'] }; }
         requireSession(id, token);
         return { output, responseInstructions: guidanceFor(output) };
       })();

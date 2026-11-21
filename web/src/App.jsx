@@ -6,7 +6,27 @@ function MicIcon() {
 }
 
 function ResourceResult({ result }) {
-  if (!result) return <div className="empty"><span aria-hidden="true">↗</span><p>When you share a need, Luna will check the reviewed practice records.</p></div>;
+  if (!result) return <div className="empty"><span aria-hidden="true">↗</span><p>When you share a need, Luna will search the enabled resource categories.</p></div>;
+  if (result.fictional === false) return <>
+    <p className="small">Downloaded 211 Arizona listings. Enabled: {result.enabled_gates?.join(', ') || 'none'}. Call first to confirm.</p>
+    {result.gated_needs?.length > 0 && <p className="notice">Unavailable in the current pilot or no enabled match: {result.gated_needs.join(', ')}.</p>}
+    {result.candidates?.map((record) => <article className="resource" key={record.id}>
+      <div className="resource-label">Call-first listing · {record.enabled_service_scope.join(', ')}</div>
+      <h3>{record.name}</h3><p>{record.address || 'Address not supplied'}</p>
+      <p>{record.description}</p>
+      <dl>
+        <div><dt>Listed hours</dt><dd>{record.hours_text || 'Not supplied'}</dd></div>
+        <div><dt>Listed eligibility</dt><dd>{record.eligibility_text || 'Not supplied'}</dd></div>
+        <div><dt>Listed intake</dt><dd>{record.intake_text || 'Not supplied'}</dd></div>
+        <div><dt>Phone</dt><dd>{record.contact.phone || 'Not supplied'}</dd></div>
+        <div><dt>Website</dt><dd>{record.contact.website || 'Not supplied'}</dd></div>
+        <div><dt>Source</dt><dd>211 Arizona · {record.id} · downloaded {record.source.downloaded_at}</dd></div>
+      </dl>
+      <p className="notice">Current hours, eligibility, availability and travel need confirmation.</p>
+    </article>)}
+    {!result.candidates?.length && <p>{result.status === 'error' ? 'The resource lookup could not be completed.' : 'No matching enabled listing was found. Other services remain gated.'}</p>}
+    <p className="notice">Travel has not been calculated. An imported listing does not confirm admission or availability.</p>
+  </>;
   if (['no_match', 'error'].includes(result.status)) return <div role="status"><h3>{result.status === 'error' ? 'Lookup unavailable' : 'No reviewed match'}</h3><p>{result.uncertainties?.at(-1)}</p><p>Ava can explain the limits and the human-help option.</p></div>;
   return <>
     <p className="small">Fictional records. Intake checks use November 20, 2026 at 11:00 AM MST.</p>
@@ -57,16 +77,17 @@ export default function App() {
     return () => { abort.abort(); window.removeEventListener('pagehide', unload); client.stop(); };
   }, []);
   const active = ['connecting', 'live'].includes(status);
+  const realListings = health?.fictional === false;
   const labels = { idle: 'Ready when you are', connecting: 'Connecting your microphone', live: 'Microphone is live', ended: 'Session ended. History cleared.', error: 'Connection ended' };
   return <div className="page">
     <header><a className="brand" href={import.meta.env.BASE_URL} aria-label="Ava First 72 home"><span className="brand-mark">a</span><span>Ava <span className="brand-light">First 72</span></span></a><span className="pilot">v0.1 · Private practice</span></header>
     <main>
       <div className="intro"><p className="eyebrow">A place to start</p><h1>One conversation.<br/>One next step.</h1><p className="lead">Tell Ava what you need. Luna checks the resource records, and Ava talks through what she finds.</p></div>
-      <div className="demo-banner"><strong>Fictional demonstration</strong><span>Use an invented caller and needs. Every provider and contact here is fictional. No real referral or route is available yet.</span></div>
+      <div className="demo-banner"><strong>{realListings ? '211 Arizona · Meals pilot' : 'Fictional demonstration'}</strong><span>{realListings ? `${health.catalog_summary?.resource_count || 0} listings stored. Only meals is enabled. Provider hours, eligibility and availability need confirmation. Use an invented caller for testing.` : 'Use an invented caller and needs. Every provider and contact here is fictional. No real referral or route is available yet.'}</span></div>
       <div className="workspace">
         <section className="conversation" aria-labelledby="conversation-title">
           <div className="section-top"><h2 id="conversation-title">Talk with Ava</h2><span className="guest">Guest session</span></div>
-          <div className={`voice-stage ${status === 'live' ? 'is-live' : ''}`}><div className="ava-orb" aria-hidden="true">a</div><p className="voice-state" role="status"><span className="state-dot"/>{labels[status]}</p><p className="voice-description">Start with a fictional meal need near Civic Space Park.<br/>For this test, it is 11:00 AM in Phoenix on November 20.</p>
+          <div className={`voice-stage ${status === 'live' ? 'is-live' : ''}`}><div className="ava-orb" aria-hidden="true">a</div><p className="voice-state" role="status"><span className="state-dot"/>{labels[status]}</p><p className="voice-description">{realListings ? 'Ask for a meal and share your city or ZIP. Luna searches real downloaded listings within the meals gate.' : <>Start with a fictional meal need near Civic Space Park.<br/>For this test, it is 11:00 AM in Phoenix on November 20.</>}</p>
             <button className={active ? 'call-button end' : 'call-button'} onClick={() => active ? clientRef.current.stop() : clientRef.current.start()} disabled={!active && !health?.voice_configured}><MicIcon/>{status === 'connecting' ? 'Cancel connection' : status === 'live' ? 'End conversation' : 'Start microphone'}</button>
             {health && !health.voice_configured && <p className="small">The server needs the authorized OpenAI credential before voice can start.</p>}
             {audioBlocked && <button className="audio-button" onClick={() => audioRef.current.play().then(() => setAudioBlocked(false)).catch(() => setError('Allow audio playback in your browser.'))}>Play Ava audio</button>}
@@ -77,7 +98,7 @@ export default function App() {
           <p className="privacy">No account needed. This app keeps no saved conversation or plan. Audio is processed by OpenAI, and API usage is billable. Sessions end after five minutes.</p>
           <audio ref={audioRef} autoPlay />
         </section>
-        <section className="findings" aria-labelledby="findings-title"><div className="section-top"><div><p className="eyebrow">Behind the conversation</p><h2 id="findings-title">Luna's findings</h2></div><span className="record-count">Reviewed fixtures</span></div><ResourceResult result={result}/></section>
+        <section className="findings" aria-labelledby="findings-title"><div className="section-top"><div><p className="eyebrow">Behind the conversation</p><h2 id="findings-title">Luna's findings</h2></div><span className="record-count">{realListings ? `${health.catalog_summary?.enabled_resource_count || 0} meal listings enabled` : 'Reviewed fixtures'}</span></div><ResourceResult result={result}/></section>
       </div>
       <p className="scope-note">First slice for review · resource lookup only · routing, combined plans and saving come later</p>
     </main>

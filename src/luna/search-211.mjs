@@ -1,0 +1,90 @@
+import { gateDefinitions } from '../resources/211-policy.mjs';
+const normalize = (s = '') => String(s || '').normalize('NFKD').toLowerCase().replace(/[^\p{L}\p{N}]+/gu, ' ').trim();
+const contains = (text, phrase) => Boolean(phrase) && ` ${text} `.includes(` ${phrase} `);
+const ignored = new Set(['i','a','an','the','need','needs','help','with','for','to','in','near','me','my','please','some','at','and','of','can','get','find','would','like','am','im','today']);
+const tokens = (s) => normalize(s).split(' ').filter((w) => w && !ignored.has(w));
+
+export async function search211({ snapshot, request, routePlanner, at }) {
+  const exportsById = new Map(snapshot.exports.map((e) => [e.id, e]));
+  const memberships = new Map(snapshot.resources.map((r) => [r.id, []]));
+  for (const m of snapshot.memberships) memberships.get(m.resource_id).push(m);
+  const enabled = new Set((snapshot.gates || []).filter((g) => g.enabled).map((g) => g.key));
+  const allowed = new Map();
+  for (const row of snapshot.resource_gates || []) {
+    if (!enabled.has(row.gate_key)) continue;
+    if (!allowed.has(row.resource_id)) allowed.set(row.resource_id, new Set());
+    allowed.get(row.resource_id).add(row.gate_key);
+  }
+  const searches = request.needs.map((need) => {
+    const normalized = normalize(need);
+    const matches = gateDefinitions.map((g) => ({ g, specificity: Math.max(0, ...[g.key,g.label,...g.aliases].filter((term) => contains(normalized,normalize(term))).map((term) => normalize(term).split(' ').length)) }));
+    const specificity = Math.max(0, ...matches.map((m) => m.specificity));
+    const matched = matches.filter((m) => m.specificity > 0 && m.specificity === specificity).map((m) => m.g);
+    const gates = matched.filter((g) => enabled.has(g.key)).map((g) => g.key);
+    return { need, normalized, words: tokens(need), gates, blocked: matched.length > 0 && gates.length === 0, categories: [...new Set(matched.filter((g) => enabled.has(g.key)).flatMap((g) => g.exports))] };
+  });
+  const location = tokens(request.origin.description).filter((t) => t.length > 2 && !['unknown', 'reported', 'location', 'street', 'avenue', 'road'].includes(t));
+  const matchedNeeds = new Set();
+  const ranked = [];
+  for (const record of snapshot.resources) {
+    if (!allowed.has(record.id)) continue;
+    const groups = [...new Set(memberships.get(record.id).map((m) => m.export_id))];
+    const name = normalize(record.name);
+    const content = normalize([record.name, record.description, record.eligibility_text, record.intake_text].join(' '));
+    let score = 0;
+    for (const search of searches) {
+      if (search.blocked) continue;
+      const exactId = normalize(record.id) === search.normalized;
+      const categoryMatch = search.gates.some((key) => allowed.get(record.id).has(key));
+      const textMatch = search.gates.length > 0 && search.words.length > 0 && search.words.every((w) => contains(content, w));
+      const nameLookup = search.words.length > 1 && contains(name, search.normalized);
+      if (!exactId && !categoryMatch && !textMatch && !nameLookup) continue;
+      matchedNeeds.add(search.need);
+      score += exactId ? 100000 : 0;
+      score += nameLookup ? 10000 : 0;
+      score += categoryMatch ? 20 : 0;
+      score += search.words.reduce((sum, word) => sum + (contains(name, word) ? 40 : 0) + (contains(content, word) ? 8 : 0), 0);
+    }
+    if (!score) continue;
+    const address = normalize(record.address);
+    const zip = location.find((w) => /^\d{5}$/.test(w) && contains(address, w));
+    const locationWords = location.filter((w) => contains(address, w));
+    const locationScore = zip ? 4000 : locationWords.length * 500;
+    ranked.push({ record, groups, score: score + locationScore, locationMatch: zip ? 'address_zip_text' : locationWords.length ? 'address_text' : 'unconfirmed' });
+  }
+  ranked.sort((a,b) => b.score - a.score || a.record.id.localeCompare(b.record.id));
+  // Keep each voice tool result bounded while searching every imported row.
+  const candidates = ranked.slice(0, 5).map(({ record, groups, locationMatch }) => {
+    const refs = memberships.get(record.id).map((m) => ({ ...m, url: exportsById.get(m.export_id).url, label: exportsById.get(m.export_id).label, downloaded_at: exportsById.get(m.export_id).downloaded_at }));
+    const first = refs.find((m) => m.export_id === record.first_export_id);
+    return { ...record, record_id: record.id, categories: groups, enabled_service_scope: [...allowed.get(record.id)], source: { id: `211-arizona:${record.id}`, kind: '211_arizona_export', locator: first.url, downloaded_at: snapshot.downloaded_at, workbook_sha256: snapshot.workbook_sha256, references: refs }, screening: { status: 'call_first_unverified', eligibility_status: 'unverified', intake_status: 'unknown', reachability: 'unknown', location_match: locationMatch, questions: [] }, unknowns: ['Current hours and intake cutoff need confirmation.', 'Eligibility, required documents and service area need confirmation.', 'Current capacity, funding and availability are unknown.'] };
+  });
+  const routing = await routePlanner.route({ origin: request.origin, destinations: candidates.map((c) => ({ resource_id: c.id, address: c.address })), departAt: at, modes: request.constraints.mobility, constraints: request.constraints });
+  const callable = candidates.filter((c) => c.contact.phone);
+  return {
+    status: candidates.length ? 'partial' : 'no_match', fictional: false,
+    catalog: '211-arizona', current_time: at, downloaded_at: snapshot.downloaded_at,
+    needs: request.needs, origin: request.origin,
+    matched_categories: [...new Set(searches.flatMap((s) => s.categories))],
+    available_categories: gateDefinitions.filter((g) => enabled.has(g.key)).map((g) => g.label),
+    enabled_gates: [...enabled],
+    gated_needs: searches.filter((s) => s.blocked || !matchedNeeds.has(s.need)).map((s) => s.need),
+    unmatched_needs: request.needs.filter((need) => !matchedNeeds.has(need)),
+    search_summary: { catalog_resources: snapshot.resources.length, enabled_resources: allowed.size, matching_resources: ranked.length, returned_resources: candidates.length, limit: 5, ranking: 'Enabled service gates first, then need/category and keyword relevance, with matching address text preferred. No distance or service-area calculation.' },
+    sources: candidates.map((c) => ({ record_id: c.id, ...c.source, review_status: c.review_status, reviewed_at: null })),
+    candidates, excluded: [], primary: null, backup: null,
+    call_first: callable[0] ? { record_id: callable[0].id, source_id: callable[0].source.id, basis: 'Imported listing to contact for confirmation. Eligibility, availability and travel are unverified.' } : null,
+    alternate_call_first: callable[1] ? { record_id: callable[1].id, source_id: callable[1].source.id } : null,
+    routing,
+    verification: candidates.map((c) => ({ record_id: c.id, phone: c.contact.phone, fictional: false, facts_to_confirm: c.unknowns })),
+    directory_searches: [],
+    uncertainties: [
+      `These are real 211 Arizona listings downloaded ${snapshot.downloaded_at}, not provider-verified referrals. Call first to confirm.`,
+      'Published hours are quoted text. Open-now status, eligibility and current availability have not been verified.',
+      'Location ranking uses address text only. Service area and travel feasibility are unverified.',
+      `Only these service gates are enabled: ${[...enabled].join(', ') || 'none'}. Other stored services are unavailable through Luna until their gate is enabled. Mixed-service listings may only be discussed for the enabled service scope.`,
+      snapshot.coverage, routing.reason,
+      ...(!candidates.length ? ['No matching listing was found in the downloaded guides. This is not a search of the complete live 211 directory.'] : []),
+    ],
+  };
+}

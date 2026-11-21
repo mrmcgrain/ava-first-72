@@ -15,7 +15,7 @@ if [[ -n "$previous" && ! $previous =~ ^/srv/ava-first-72/releases/[a-f0-9]{40}$
 wait_for_health() {
   local expected_sha=$1
   for attempt in {1..30}; do
-    if curl --fail --silent --max-time 2 http://127.0.0.1:3072/api/health | python3 -c 'import json,sys; x=json.load(sys.stdin); assert x["status"]=="ok" and x["project"]=="ava-first-72" and x["fictional"] is True and x["voice_configured"] is True and x["release"]==sys.argv[1]' "$expected_sha" 2>/dev/null; then
+    if curl --fail --silent --max-time 2 http://127.0.0.1:3072/api/health | python3 -c 'import json,sys; x=json.load(sys.stdin); assert x["status"]=="ok" and x["project"]=="ava-first-72" and isinstance(x["fictional"],bool) and x["voice_configured"] is True and x["release"]==sys.argv[1]' "$expected_sha" 2>/dev/null; then
       return 0
     fi
     sleep 1

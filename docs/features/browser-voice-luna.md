@@ -1,5 +1,7 @@
 # Browser voice and Luna lookup
 
+November 21 catalog update: the production lookup now uses real, dated 211 Arizona records behind a meals-only gate. It returns call-first leads without asserting eligibility or opening status. Meeting rows are staged and disabled. Synthetic screening and the fixed test clock below remain fixture-mode behavior. See [catalog operations](../catalog-import.md).
+
 ## Implemented behavior
 
 The React screen starts a browser microphone and a WebRTC peer. Express exchanges the SDP with OpenAI using a server-only credential. Ava's sole function is `luna_search_resources`; the browser posts that call to the guest session's backend endpoint. Luna searches the validated reviewed catalog, checks intake and caller constraints, and returns factual records with source IDs and unknowns. The browser sends the actual backend result to Ava, then requests the next spoken response.

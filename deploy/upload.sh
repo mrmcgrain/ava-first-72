@@ -25,7 +25,7 @@ with tarfile.open(sys.argv[1], 'r:gz') as archive:
     for member in members:
         path = pathlib.PurePosixPath(member.name)
         name = str(path)
-        allowed = name in {'package.json', 'package-lock.json', 'src', 'fixtures', 'web', 'web/dist'} or name.startswith(('src/', 'fixtures/', 'web/dist/'))
+        allowed = name in {'package.json', 'package-lock.json', 'src', 'fixtures', 'catalog', 'web', 'web/dist'} or name.startswith(('src/', 'fixtures/', 'catalog/', 'web/dist/'))
         if path.is_absolute() or '..' in path.parts or not allowed or not (member.isfile() or member.isdir()):
             raise SystemExit('Unexpected release path or file type.')
     archive.extractall(sys.argv[2], members=members, filter='data')

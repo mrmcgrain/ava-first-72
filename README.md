@@ -1,6 +1,6 @@
 # Ava First 72 v0.1
 
-Independent browser-voice demonstration for fictional resource needs. Ava speaks with the caller, delegates lookup to the separate Luna backend, and explains reviewed fictional meal records. The existing receptionist project is a read-only architectural reference.
+Independent browser-voice test. Ava speaks with the caller and delegates lookup to Luna. The live catalog now stores the full downloaded 211 Arizona workbook and enables only meal-related call-first listings. Fictional fixtures remain available for isolated tests. The existing receptionist project is a read-only architectural reference.
 
 This increment ends at the first guest lookup slice. Walking/transit routes, combined itineraries, saved plans, accounts, phone lines, SMS, live 211 transfer and a future app dashboard are not enabled. The data model and service boundaries support later increments. This is not the complete PRD v0.1 exit gate or a real-world referral service.
 
@@ -25,11 +25,11 @@ Open [Ava on localhost](http://localhost:3072). The user authorized reuse of the
 
 Microphone permission requires localhost or HTTPS. Click **Start microphone**, use an invented caller, and end the conversation with the same button. The app clears the temporary transcript and findings on end. Five-minute session limits and bounded tool calls apply. OpenAI processes audio and context in the cloud; usage is billable. App guest mode does not establish the provider's retention policy.
 
-Suggested fictional caller:
+Suggested test caller:
 
 > I need a meal today. I'm 35, near Civic Space Park. I have no car or photo ID, and I can walk about twenty minutes.
 
-Ava should ask useful clarifications, call Luna, explain a fictional result and its exact intake cutoff, disclose unknown supply and unavailable routing, and check understanding. All addresses and contacts are invented. Do not call or travel to them. The controlled test time is **November 20, 2026 at 11:00 AM MST**, not the actual current time. This date is deliberately fixed so the fixture intake checks remain repeatable.
+With `CATALOG_BACKEND=211-postgres`, Ava searches only enabled meal listings and attributes facts to the downloaded 211 source. Current hours, eligibility, availability and travel need confirmation. Other categories and the staged meeting data remain gated. Real searches use current time. With the default fictional fixture backend, provider details are invented and the November 20 scenario clock still applies. See [catalog import and gate operations](docs/catalog-import.md).
 
 For development, run `AVA_DEV_ORIGIN=http://localhost:5172 npm run dev` with the same authorized credential configuration, and run `npm run web:dev` in another terminal. Use `http://localhost:5172`. Keep the default built app on port 3072 for the review session.
 

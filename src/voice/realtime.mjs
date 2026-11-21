@@ -7,12 +7,12 @@ export class PublicError extends Error {
 
 const CALLS_URL = 'https://api.openai.com/v1/realtime/calls';
 
-export function sessionConfig({ model, scenarioTime }) {
+export function sessionConfig({ model, scenarioTime, fictional = true }) {
   return {
     type: 'realtime',
     model,
     output_modalities: ['audio'],
-    instructions: buildInstructions(scenarioTime),
+    instructions: buildInstructions(scenarioTime, { fictional }),
     max_output_tokens: 1000,
     audio: {
       input: { transcription: { model: 'gpt-4o-mini-transcribe', language: 'en' }, turn_detection: { type: 'server_vad', create_response: true, interrupt_response: true, silence_duration_ms: 650 } },
@@ -23,13 +23,13 @@ export function sessionConfig({ model, scenarioTime }) {
   };
 }
 
-export function createRealtimeProvider({ apiKey, model, scenarioTime, fetchImpl = fetch, setupTimeoutMs = 20_000 }) {
+export function createRealtimeProvider({ apiKey, model, scenarioTime, fictional = true, fetchImpl = fetch, setupTimeoutMs = 20_000 }) {
   return Object.freeze({
     async open(sdp, safetyId) {
       if (!apiKey) throw new PublicError(503, 'voice_not_configured', 'OpenAI voice is not configured on this server.');
       const form = new FormData();
       form.set('sdp', sdp);
-      form.set('session', JSON.stringify(sessionConfig({ model, scenarioTime })));
+      form.set('session', JSON.stringify(sessionConfig({ model, scenarioTime, fictional })));
       let response;
       try {
         response = await fetchImpl(CALLS_URL, {

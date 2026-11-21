@@ -2,7 +2,7 @@ import express from 'express';
 import { fileURLToPath } from 'node:url';
 import { PublicError } from './voice/realtime.mjs';
 
-export function createApp({ sessions, config, catalogKind }) {
+export function createApp({ sessions, config, catalogKind, catalogSummary = null }) {
   const app = express();
   app.disable('x-powered-by');
   app.use((req, res, next) => {
@@ -32,9 +32,9 @@ export function createApp({ sessions, config, catalogKind }) {
     next();
   });
   app.get('/api/health', (req, res) => res.json({
-    status: 'ok', project: 'ava-first-72', fictional: true, voice_configured: Boolean(config.apiKey),
+    status: 'ok', project: 'ava-first-72', fictional: config.fictional !== false, voice_configured: Boolean(config.apiKey),
     release: config.releaseSha || 'local',
-    catalog: catalogKind, scenario_time: config.scenarioTime,
+    catalog: catalogKind, catalog_summary: catalogSummary, scenario_time: config.scenarioTime,
     capabilities: { resource_search: true, routing: false, combined_plans: false, persistence: false, transfers: false },
     limits: { session_seconds: config.sessionTtlMs / 1000, unique_tool_calls: config.maxTools, responses: config.maxResponses },
   }));

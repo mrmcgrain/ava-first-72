@@ -6,15 +6,17 @@ import { createRealtimeProvider } from './voice/realtime.mjs';
 import { createSessionService } from './voice/sessions.mjs';
 
 const config = readConfig();
-const catalog = config.catalogBackend === 'postgres'
+const catalog = config.catalogBackend === '211-postgres'
+  ? await (await import('./resources/211-postgres.mjs')).load211PostgresCatalog(config.databaseUrl)
+  : config.catalogBackend === 'postgres'
   ? await (await import('./resources/prisma-catalog.mjs')).loadPrismaCatalog(config.databaseUrl)
   : await loadFixtureCatalog();
 const luna = createLuna({ catalog, scenarioTime: config.scenarioTime });
 const provider = createRealtimeProvider(config);
 const sessions = createSessionService({ ...config, provider, luna });
-const app = createApp({ sessions, config, catalogKind: catalog.kind });
+const app = createApp({ sessions, config, catalogKind: catalog.kind, catalogSummary: catalog.summary });
 const server = app.listen(config.port, '127.0.0.1', () => {
-  console.log(`Ava First 72 fictional demonstration: http://localhost:${config.port}`);
+  console.log(`Ava First 72: http://localhost:${config.port}. Catalog: ${catalog.kind}.`);
   console.log(`Guest mode. Voice ${config.apiKey ? 'configured' : 'not configured'}. Routing and saves unavailable.`);
 });
 let closing = false;
