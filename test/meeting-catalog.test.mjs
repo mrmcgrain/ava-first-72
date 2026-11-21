@@ -32,4 +32,16 @@ test('meeting database staging is idempotent, disabled and preserves records whe
   const failed=structuredClone(data);const source=failed.sources.find((s)=>s.meetings.length);source.meetings=[];source.status='failed';source.normalized_count=0;source.rejected_count=0;
   await importMeetings(pool,failed);
   assert.equal((await pool.query('SELECT count(*)::integer AS total FROM luna_meetings.meetings')).rows[0].total,count);
+  const inventory=await pool.query('SELECT * FROM luna211.meeting_inventory');
+  assert.equal(inventory.rows.reduce((sum,r)=>sum+r.record_count,0),count);
+  assert(!inventory.fields.some((f)=>['name','address','record','start_time','online_url'].includes(f.name)));
+  // A view-only role can read counts while raw meeting records remain inaccessible.
+  const client=await pool.connect();const role=`ava_knowledge_test_${process.pid}`;
+  try {
+    await client.query('BEGIN');await client.query(`CREATE ROLE ${role} NOLOGIN`);
+    await client.query(`GRANT USAGE ON SCHEMA luna211 TO ${role}`);await client.query(`GRANT SELECT ON luna211.meeting_inventory TO ${role}`);
+    await client.query(`SET LOCAL ROLE ${role}`);
+    assert((await client.query('SELECT * FROM luna211.meeting_inventory')).rowCount>0);
+    await assert.rejects(()=>client.query('SELECT * FROM luna_meetings.meetings LIMIT 1'),(error)=>error.code==='42501');
+  } finally {await client.query('ROLLBACK');client.release();}
 });

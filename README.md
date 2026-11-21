@@ -63,6 +63,10 @@ CATALOG_BACKEND=postgres npm start
 
 `db:push` is a local development operation, not a production migration strategy. Seed writes only authored fictional records. The adapter validates metadata and source payloads before serving them.
 
+## Knowledge and scope
+
+Open the **Knowledge & scope** tab, or use [the local knowledge view](http://localhost:3072/#knowledge). It shows the current instance's enabled provider records, service gates, staged meeting summaries, source freshness and feature limits. Search and expand enabled listings to inspect the source facts Ava can retrieve. Status refreshes from the database; it does not enable services or change records. See the [knowledge dashboard guide](docs/features/knowledge-scope.md).
+
 ## Read the implementation
 
 - [Architecture and future contracts](docs/architecture.md)

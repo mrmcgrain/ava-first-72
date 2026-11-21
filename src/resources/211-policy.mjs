@@ -23,3 +23,15 @@ export function gateAssignments(data) {
   }
   return rows;
 }
+
+// Both Luna and the read-only knowledge browser use this exact access policy.
+export function resourceAccess(snapshot) {
+  const enabled = new Set((snapshot.gates || []).filter((g) => g.enabled).map((g) => g.key));
+  const allowed = new Map();
+  for (const row of snapshot.resource_gates || []) {
+    if (!enabled.has(row.gate_key)) continue;
+    if (!allowed.has(row.resource_id)) allowed.set(row.resource_id, new Set());
+    allowed.get(row.resource_id).add(row.gate_key);
+  }
+  return { enabled, allowed };
+}

@@ -3,6 +3,7 @@ import { Pool } from 'pg';
 import { assertIsolatedDatabase } from './prisma-catalog.mjs';
 import { importedCatalogSchema, catalogSummary } from './211-contracts.mjs';
 import { gateDefinitions, gateAssignments } from './211-policy.mjs';
+import { readMeetingInventory } from './knowledge-inventory.mjs';
 
 export const importedCatalogPath = new URL('../../catalog/211-arizona.json', import.meta.url);
 
@@ -22,7 +23,7 @@ export async function import211Catalog(pool, input) {
   const client = await pool.connect();
   try {
     await client.query('BEGIN');
-    await client.query("SELECT pg_advisory_xact_lock(hashtext('ava-first-72-211-import'))");
+    await client.query("SELECT pg_advisory_xact_lock(hashtext('ava-first-72-catalog-import'))");
     await client.query(await readFile(new URL('./211-schema.sql', import.meta.url), 'utf8'));
     // Stable IDs are upserted. No unrelated schemas, catalogs or callers are touched.
     for (const [table, rows] of [['topics', topics], ['exports', exports]]) {
@@ -80,6 +81,6 @@ export async function load211PostgresCatalog(url) {
     const initial = await snapshot();
     const enabled = new Set(initial.gates.filter((g) => g.enabled).map((g) => g.key));
     const summary = { ...catalogSummary(initial), enabled_gates: [...enabled], enabled_resource_count: new Set(initial.resource_gates.filter((r) => enabled.has(r.gate_key)).map((r) => r.resource_id)).size };
-    return Object.freeze({ kind: 'postgres_211_arizona', fictional: false, summary, snapshot, async close() { await pool.end(); } });
+    return Object.freeze({ kind: 'postgres_211_arizona', fictional: false, summary, snapshot, meetingInventory: () => readMeetingInventory(pool), async close() { await pool.end(); } });
   } catch (error) { await pool.end(); throw error; }
 }

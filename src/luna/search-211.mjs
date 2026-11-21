@@ -1,4 +1,4 @@
-import { gateDefinitions } from '../resources/211-policy.mjs';
+import { gateDefinitions, resourceAccess } from '../resources/211-policy.mjs';
 const normalize = (s = '') => String(s || '').normalize('NFKD').toLowerCase().replace(/[^\p{L}\p{N}]+/gu, ' ').trim();
 const contains = (text, phrase) => Boolean(phrase) && ` ${text} `.includes(` ${phrase} `);
 const ignored = new Set(['i','a','an','the','need','needs','help','with','for','to','in','near','me','my','please','some','at','and','of','can','get','find','would','like','am','im','today']);
@@ -8,13 +8,7 @@ export async function search211({ snapshot, request, routePlanner, at }) {
   const exportsById = new Map(snapshot.exports.map((e) => [e.id, e]));
   const memberships = new Map(snapshot.resources.map((r) => [r.id, []]));
   for (const m of snapshot.memberships) memberships.get(m.resource_id).push(m);
-  const enabled = new Set((snapshot.gates || []).filter((g) => g.enabled).map((g) => g.key));
-  const allowed = new Map();
-  for (const row of snapshot.resource_gates || []) {
-    if (!enabled.has(row.gate_key)) continue;
-    if (!allowed.has(row.resource_id)) allowed.set(row.resource_id, new Set());
-    allowed.get(row.resource_id).add(row.gate_key);
-  }
+  const { enabled, allowed } = resourceAccess(snapshot);
   const searches = request.needs.map((need) => {
     const normalized = normalize(need);
     const matches = gateDefinitions.map((g) => ({ g, specificity: Math.max(0, ...[g.key,g.label,...g.aliases].filter((term) => contains(normalized,normalize(term))).map((term) => normalize(term).split(' ').length)) }));

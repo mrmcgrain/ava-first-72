@@ -1,8 +1,9 @@
 import express from 'express';
 import { fileURLToPath } from 'node:url';
 import { PublicError } from './voice/realtime.mjs';
+import { capabilities } from './scope.mjs';
 
-export function createApp({ sessions, config, catalogKind, catalogSummary = null }) {
+export function createApp({ sessions, config, catalogKind, catalogSummary = null, knowledge }) {
   const app = express();
   app.disable('x-powered-by');
   app.use((req, res, next) => {
@@ -35,9 +36,17 @@ export function createApp({ sessions, config, catalogKind, catalogSummary = null
     status: 'ok', project: 'ava-first-72', fictional: config.fictional !== false, voice_configured: Boolean(config.apiKey),
     release: config.releaseSha || 'local',
     catalog: catalogKind, catalog_summary: catalogSummary, scenario_time: config.scenarioTime,
-    capabilities: { resource_search: true, routing: false, combined_plans: false, persistence: false, transfers: false },
+    capabilities,
     limits: { session_seconds: config.sessionTtlMs / 1000, unique_tool_calls: config.maxTools, responses: config.maxResponses },
   }));
+  app.get('/api/knowledge', async (req, res) => {
+    if (!knowledge) throw new PublicError(503, 'knowledge_unavailable', 'Knowledge status is unavailable.');
+    res.json(await knowledge.overview());
+  });
+  app.get('/api/knowledge/resources', async (req, res) => {
+    if (!knowledge) throw new PublicError(503, 'knowledge_unavailable', 'Knowledge status is unavailable.');
+    res.json(await knowledge.resources(req.query));
+  });
   app.post('/api/voice/sessions', express.text({ type: 'application/sdp', limit: '64kb' }), async (req, res) => {
     let disconnected = false;
     res.on('close', () => { if (!res.writableEnded) disconnected = true; });

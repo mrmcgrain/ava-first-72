@@ -1,5 +1,6 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { VoiceClient } from './voice-client.mjs';
+import KnowledgeScope from './KnowledgeScope.jsx';
 
 function MicIcon() {
   return <svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="9" y="2" width="6" height="12" rx="3" stroke="currentColor" strokeWidth="1.7"/><path d="M5 10v2a7 7 0 0 0 14 0v-2M12 19v3m-4 0h8" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round"/></svg>;
@@ -56,9 +57,17 @@ export default function App() {
   const [research, setResearch] = useState('');
   const [result, setResult] = useState(null);
   const [health, setHealth] = useState(null);
+  const [knowledge, setKnowledge] = useState(null);
+  const [view, setView] = useState(() => window.location.hash === '#knowledge' ? 'knowledge' : 'conversation');
   const [audioBlocked, setAudioBlocked] = useState(false);
   const audioRef = useRef(null);
   const clientRef = useRef(null);
+  useEffect(() => { document.title = view === 'knowledge' ? 'Ava First 72 · Knowledge & scope' : 'Ava First 72 · Practice conversation'; }, [view]);
+  useEffect(() => {
+    const update = () => setView(window.location.hash === '#knowledge' ? 'knowledge' : 'conversation');
+    window.addEventListener('hashchange',update);
+    return () => window.removeEventListener('hashchange',update);
+  }, []);
   useEffect(() => {
     const abort = new AbortController();
     fetch(`${import.meta.env.BASE_URL}api/health`, { signal: abort.signal, credentials: 'same-origin' }).then((response) => response.ok ? response.json() : Promise.reject()).then(setHealth).catch(() => { if (!abort.signal.aborted) setError('The Ava server is unavailable.'); });
@@ -78,12 +87,23 @@ export default function App() {
   }, []);
   const active = ['connecting', 'live'].includes(status);
   const realListings = health?.fictional === false;
+  const summary = knowledge?.catalog_summary || health?.catalog_summary;
+  const selectView = (next) => { setView(next); window.history.replaceState(null,'',`${window.location.pathname}${window.location.search}${next==='knowledge' ? '#knowledge' : '#conversation'}`); };
+  const tabsKeyDown = (event) => {
+    if (!['ArrowLeft','ArrowRight','Home','End'].includes(event.key)) return;
+    event.preventDefault();
+    const next = event.key==='Home' ? 'conversation' : event.key==='End' ? 'knowledge' : view==='knowledge' ? 'conversation' : 'knowledge';
+    selectView(next); document.getElementById(`${next}-tab`)?.focus();
+  };
   const labels = { idle: 'Ready when you are', connecting: 'Connecting your microphone', live: 'Microphone is live', ended: 'Session ended. History cleared.', error: 'Connection ended' };
   return <div className="page">
     <header><a className="brand" href={import.meta.env.BASE_URL} aria-label="Ava First 72 home"><span className="brand-mark">a</span><span>Ava <span className="brand-light">First 72</span></span></a><span className="pilot">v0.1 · Private practice</span></header>
     <main>
-      <div className="intro"><p className="eyebrow">A place to start</p><h1>One conversation.<br/>One next step.</h1><p className="lead">Tell Ava what you need. Luna checks the resource records, and Ava talks through what she finds.</p></div>
-      <div className="demo-banner"><strong>{realListings ? '211 Arizona · Meals pilot' : 'Fictional demonstration'}</strong><span>{realListings ? `${health.catalog_summary?.resource_count || 0} listings stored. Only meals is enabled. Provider hours, eligibility and availability need confirmation. Use an invented caller for testing.` : 'Use an invented caller and needs. Every provider and contact here is fictional. No real referral or route is available yet.'}</span></div>
+      <div className={`intro ${view==='knowledge' ? 'knowledge-intro' : ''}`}><p className="eyebrow">{view==='knowledge' ? 'Connected knowledge' : 'A place to start'}</p><h1>{view==='knowledge' ? <>What Ava<br/>can use.</> : <>One conversation.<br/>One next step.</>}</h1><p className="lead">{view==='knowledge' ? 'See what Luna can search now, what is stored for later, and the current limits of the pilot.' : 'Tell Ava what you need. Luna checks the resource records, and Ava talks through what she finds.'}</p></div>
+      <div className="dashboard-tabs" role="tablist" aria-label="Ava dashboard" onKeyDown={tabsKeyDown}><button id="conversation-tab" role="tab" aria-selected={view==='conversation'} aria-controls="conversation-panel" tabIndex={view==='conversation' ? 0 : -1} onClick={()=>selectView('conversation')}>Conversation{status==='live' && <span className="dashboard-live" aria-label="Microphone live"/>}</button><button id="knowledge-tab" role="tab" aria-selected={view==='knowledge'} aria-controls="knowledge-panel" tabIndex={view==='knowledge' ? 0 : -1} onClick={()=>selectView('knowledge')}>Knowledge &amp; scope<span aria-hidden="true">↗</span></button></div>
+      <div id="knowledge-panel" role="tabpanel" aria-labelledby="knowledge-tab" hidden={view!=='knowledge'}><KnowledgeScope visible={view==='knowledge'} onSnapshot={setKnowledge}/></div>
+      <div id="conversation-panel" role="tabpanel" aria-labelledby="conversation-tab" hidden={view!=='conversation'}>
+      <div className="demo-banner"><strong>{realListings ? '211 Arizona · Meals pilot' : 'Fictional demonstration'}</strong><span>{realListings ? `${summary?.resource_count || 0} listings stored. ${summary?.enabled_resource_count || 0} listings in enabled services. Provider hours, eligibility and availability need confirmation. Use an invented caller for testing.` : 'Use an invented caller and needs. Every provider and contact here is fictional. No real referral or route is available yet.'}</span></div>
       <div className="workspace">
         <section className="conversation" aria-labelledby="conversation-title">
           <div className="section-top"><h2 id="conversation-title">Talk with Ava</h2><span className="guest">Guest session</span></div>
@@ -98,9 +118,10 @@ export default function App() {
           <p className="privacy">No account needed. This app keeps no saved conversation or plan. Audio is processed by OpenAI, and API usage is billable. Sessions end after five minutes.</p>
           <audio ref={audioRef} autoPlay />
         </section>
-        <section className="findings" aria-labelledby="findings-title"><div className="section-top"><div><p className="eyebrow">Behind the conversation</p><h2 id="findings-title">Luna's findings</h2></div><span className="record-count">{realListings ? `${health.catalog_summary?.enabled_resource_count || 0} meal listings enabled` : 'Reviewed fixtures'}</span></div><ResourceResult result={result}/></section>
+        <section className="findings" aria-labelledby="findings-title"><div className="section-top"><div><p className="eyebrow">Behind the conversation</p><h2 id="findings-title">Luna's findings</h2></div><span className="record-count">{realListings ? `${summary?.enabled_resource_count || 0} listings enabled` : 'Reviewed fixtures'}</span></div><ResourceResult result={result}/></section>
       </div>
       <p className="scope-note">First slice for review · resource lookup only · routing, combined plans and saving come later</p>
+      </div>
     </main>
     <footer><span>Ava First 72</span><span>Listen. Find. Take the next step.</span></footer>
   </div>;

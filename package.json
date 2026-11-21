@@ -21,7 +21,8 @@
     "catalog:import-211": "node src/resources/import-211.mjs",
     "catalog:gate": "node src/resources/set-211-gate.mjs",
     "catalog:fetch-meetings": "node --import ./scripts/meeting-source-loader.mjs ./scripts/fetch-meeting-catalog.ts",
-    "catalog:import-meetings": "node src/resources/import-meetings.mjs"
+    "catalog:import-meetings": "node src/resources/import-meetings.mjs",
+    "catalog:knowledge-setup": "node src/resources/install-knowledge.mjs"
   },
   "dependencies": {
     "@prisma/adapter-pg": "7.10.1",

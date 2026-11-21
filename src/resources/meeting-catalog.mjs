@@ -1,5 +1,6 @@
 import { z } from 'zod';
 import { readFile } from 'node:fs/promises';
+import { installKnowledgeInventory } from './knowledge-inventory.mjs';
 
 const text = z.string().nullable();
 const clock = z.string().regex(/^([01]\d|2[0-3]):[0-5]\d$/);
@@ -50,7 +51,7 @@ export async function importMeetings(pool, input) {
   const counts = [];
   try {
     await client.query('BEGIN');
-    await client.query("SELECT pg_advisory_xact_lock(hashtext('ava-first-72-meeting-import'))");
+    await client.query("SELECT pg_advisory_xact_lock(hashtext('ava-first-72-catalog-import'))");
     await client.query(`CREATE SCHEMA IF NOT EXISTS luna_meetings;
       CREATE TABLE IF NOT EXISTS luna_meetings.sources (key text PRIMARY KEY, enabled boolean NOT NULL DEFAULT false, record jsonb NOT NULL);
       CREATE TABLE IF NOT EXISTS luna_meetings.meetings (source_key text NOT NULL REFERENCES luna_meetings.sources(key), source_meeting_id text NOT NULL, enabled boolean NOT NULL DEFAULT false, record jsonb NOT NULL, PRIMARY KEY(source_key,source_meeting_id));
@@ -63,6 +64,7 @@ export async function importMeetings(pool, input) {
       counts.push({source:source.key,status:source.status,imported:meetings.length,rejected:source.rejected_count});
     }
     await client.query('INSERT INTO luna_meetings.imports (provenance) VALUES ($1::jsonb)',[JSON.stringify({region:catalog.region,source_project:catalog.source_project,adapters:catalog.adapter_provenance,counts})]);
+    await installKnowledgeInventory(client);
     await client.query('COMMIT');
     return {sources:counts,imported:counts.reduce((sum,c)=>sum+c.imported,0),activation:'disabled; a separate meeting search gate is required'};
   } catch(error) { await client.query('ROLLBACK').catch(()=>{}); throw error; }
