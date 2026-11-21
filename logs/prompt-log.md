@@ -782,3 +782,15 @@ The exact final text follows. Delivery is pending emission and must be reconcile
 ### Turn recording status | transit integration
 
 Available user prompts, the deployment approval and all visible assistant text for this chat turn are recorded. Final prepared for emission after mirror verification. No delivered final is claimed before emission; reconcile on the next project turn.
+
+### Final response preparation, current revision
+
+The earlier prepared draft was not emitted. This revision clarifies that the intake deadline is caller-confirmed. No previously delivered response was changed.
+
+### assistant / final, current prepared response
+
+```json
+"Connected and deployed to your [private Ava site](https://receptionist.nullcorp.dev/ava-first-72/). Refresh the page and start a new conversation using your existing testing login.\n\nAva can now give the bus number and direction, boarding and exit stops, walking legs, transfers, and an estimated arrival time. She distinguishes live predictions from timetable estimates.\n\nFor intake, she compares arrival with the intake deadline the caller confirms and allows a **ten-minute buffer**. She flags trips that arrive late or leave too little margin. If the cutoff is unknown, she says so and offers the provider's contact for confirmation. Published closing hours alone do not become an intake deadline.\n\nI verified a real Civic Space Park to André House journey using Route 8 and fresh transit updates. All **76 automated tests** passed, along with desktop/mobile browser checks and [deployment checks](https://github.com/mrmcgrain/ava-first-72/actions/runs/44956491647). The voice transport was mocked during verification; a human microphone check is still needed.\n\nTry asking:\n\n> \"I'm at Civic Space Park in Phoenix. Can you plan a bus trip to André House? I can walk up to twenty minutes.\"\n\nShe should confirm the matched starting point and destination before giving directions. This pilot uses public landmarks or intersections for starting points; private home-address lookup requires a private geocoder. Arrival estimates still depend on current service and provider access.\n\n[Implementation notes](</mnt/dev/23/ava-first-72/docs/transit-planning.md>) and project records are saved, with the records and recaps mirrored to Obsidian."
+```
+
+Recording complete; current final prepared for emission after verified sync. Delivery is reconciled on the next project turn.
