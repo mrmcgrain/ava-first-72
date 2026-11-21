@@ -4,6 +4,14 @@
 
 ### Added
 
+- 2026-11-21: Added a separate official Phoenix/Maricopa County directory with 17 Averhealth, adult probation and state community-supervision contacts. Enabled 16 behind three administrator gates; held the Mesa office for conflicting official numbers. Added source-aware Luna/voice results, jurisdiction and assignment clarifications, a searchable contact review dashboard, runtime read-only views and import/gate commands. Existing 127 meal listings remain enabled; other 211 services and all meetings remain gated.
+
+- 2026-11-21: Read-only Knowledge & scope dashboard with current database/gate counts, searchable enabled provider records, staged meeting source summaries, source freshness, feature scope and local/hosted instance labels. Added aggregate-only meeting inventory view and shared Luna/browser gate policy; private origin/access controls and raw meeting restrictions remain enforced. Added dynamic refresh, keyboard tabs, responsive layout and regression checks.
+
+- 2026-11-21: Imported the full downloaded 211 workbook into an isolated PostgreSQL catalog with lossless provenance, transactional validation and server-enforced service gates. Enabled only the 127 meal-related listings and updated Ava/browser output for real call-first records and current time.
+- 2026-11-21: Reused existing Arizona meeting feed adapters to stage 2,955 validated AA/NA/CMA schedules under disabled source/record gates; preserved timezone provenance, stripped meeting access credentials, and recorded MA HTTP 403 and two rejected Phoenix AA schedules. Added import/gate runbook, isolated catalog setup, CI and regression coverage.
+
+- 2026-11-21: Added current Mermaid browser call-flow and Ava information-source diagrams, checked against the live release and current prompt/catalog code.
 - 2026-11-20: Private GitHub repository and checked-build VPS delivery workflow, with isolated PostgreSQL CI, restricted SSH deployment, service health checks and rollback.
 - 2026-11-20: Dedicated Ava systemd service, private HTTPS testing path, login recovery file outside Git and deployment runbook.
 

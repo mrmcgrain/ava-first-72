@@ -175,7 +175,7 @@ export class VoiceClient {
     run.pendingTools -= 1;
     if (this.active !== run || run.cancelled) return;
     this.onResult(result.output);
-    this.onResearch(result.output.status === 'error' ? 'Luna could not complete this lookup.' : result.output.status === 'no_match' ? 'No matching listing was found.' : result.output.fictional === false ? 'Luna found 211 listings. Call first to confirm the details.' : 'Luna returned the practice records.');
+    this.onResearch(result.output.status === 'error' ? 'Luna could not complete this lookup.' : result.output.status === 'no_match' ? 'No matching listing was found.' : result.output.fictional === false ? 'Luna found published listings or contacts. Call first to confirm the details.' : 'Luna returned the practice records.');
     this.send(run, { type: 'conversation.item.create', item: { type: 'function_call_output', call_id: call.call_id, output: JSON.stringify(result.output) } });
     run.continuation = true;
     this.continueResponse(run);

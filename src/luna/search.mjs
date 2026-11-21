@@ -1,6 +1,7 @@
 import { searchRequestSchema } from './contracts.mjs';
 import { unavailableRoutePlanner } from '../routing/provider.mjs';
 import { search211 } from './search-211.mjs';
+import { searchPublicContacts, combineContactResults } from './search-contacts.mjs';
 
 const normalize = (value) => value.toLowerCase().replace(/[^\p{L}\p{N}]+/gu, ' ').trim();
 const phoenix = new Intl.DateTimeFormat('en-CA', { timeZone: 'America/Phoenix', year: 'numeric', month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit', hourCycle: 'h23', weekday: 'short' });
@@ -38,7 +39,12 @@ export function createLuna({ catalog, scenarioTime = '2026-11-20T11:00:00-07:00'
     async searchResources(input) {
       const request = searchRequestSchema.parse(input);
       const snapshot = await catalog.snapshot();
-      if (snapshot.fictional === false) return search211({ snapshot, request, routePlanner, at: now() });
+      if (snapshot.fictional === false) {
+        const result = await search211({ snapshot, request, routePlanner, at: now() });
+        if (!catalog.contactInventory) return result;
+        const inventory = await catalog.contactInventory().catch(() => ({status:'unavailable',records:[],gates:[]}));
+        return combineContactResults(result,searchPublicContacts(inventory,request),request);
+      }
       const wanted = new Set(request.needs.map(normalize));
       const matching = snapshot.categories.filter((category) => [category.key, category.label, ...category.aliases].some((term) => wanted.has(normalize(term))));
       const categoryKeys = new Set(matching.map((category) => category.key));

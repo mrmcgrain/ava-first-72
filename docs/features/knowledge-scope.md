@@ -11,6 +11,7 @@ The existing dashboard has a Conversation tab and a read-only Knowledge & scope 
 - Meeting source summary counts, last successful fetch dates, latest attempt status and rejection counts. No individual meeting schedules, names, addresses or joining links are exposed.
 - App-provided conversation context and declared feature scope, including unavailable meeting lookup, routing, combined plans, saved history, SMS, phone/transfer and device location.
 - Downloaded source groups, snapshot date, coverage limits and a local/hosted instance label.
+- A public-contact review section for Averhealth, county adult probation and Arizona state community supervision, with enabled/held states, phone purpose, source links and dates. Current scope adds 16 enabled official contacts to 127 meal listings. One Mesa office remains on review hold. See [public contacts](../public-contacts.md).
 
 Status is fetched on entry, every 30 seconds while visible, and on Refresh status. The server reads current gates for each request. The search query and open provider details survive status refreshes. Failed reads show an error instead of inventing counts or falling back to staged provider data. Meeting inventory that cannot be read is unknown, not zero.
 
@@ -18,7 +19,7 @@ Status is fetched on entry, every 30 seconds while visible, and on Refresh statu
 
 `src/knowledge.mjs` builds the overview and resource pages from the configured catalog. `resourceAccess` in `src/resources/211-policy.mjs` is shared with Luna's live search. `src/scope.mjs` supplies the capability declarations used by both health and the dashboard. The health catalog count remains a startup snapshot; the knowledge endpoints read current state.
 
-`GET /api/knowledge` returns gate/source counts, feature scope and meeting summary metadata. `GET /api/knowledge/resources` accepts bounded `q`, `gate`, `offset` and `limit` parameters and returns enabled listings only. Both endpoints retain the existing host/origin guards and private VPS login, have no model/capability write tools, and send no-store responses. No credentials, connection strings, guest conversations or raw voice instructions are returned.
+`GET /api/knowledge` returns gate/source counts, feature scope and meeting summary metadata. `GET /api/knowledge/resources` accepts bounded `q`, `gate`, `offset` and `limit` parameters and returns enabled listings and official contacts only. `GET /api/knowledge/contacts` accepts `q` and `group` for operator review of all public contacts, including review holds. `contactAccess` is shared with Luna and excludes held records from enabled browsing. All endpoints retain the existing host/origin guards and private VPS login, have no model/capability write tools, and send no-store responses. No credentials, connection strings, guest conversations or raw voice instructions are returned.
 
 The PostgreSQL `luna211.meeting_inventory` view aggregates the underlying disabled meeting tables. The catalog owner defines it; the runtime role receives SELECT on that view only. The view contains source keys/names, counts, validation status and timestamps. It contains no meeting identities, venue/contact facts, weekly schedules or join URLs. Runtime access to `luna_meetings` remains denied. Updating or creating this view does not enable a gate or modify imported rows.
 

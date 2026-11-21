@@ -3,6 +3,7 @@ import { resourceAccess } from './resources/211-policy.mjs';
 import { catalogSummary } from './resources/211-contracts.mjs';
 import { scopeFeatures } from './scope.mjs';
 import { PublicError } from './voice/realtime.mjs';
+import { contactGroups, contactAccess } from './resources/public-contacts.mjs';
 
 const browseQuery = z.object({
   q: z.string().trim().max(160).default(''),
@@ -11,6 +12,10 @@ const browseQuery = z.object({
   limit: z.coerce.number().int().min(1).max(50).default(10),
 }).strict();
 const normalize = (value) => String(value || '').normalize('NFKD').replace(/\p{M}/gu, '').toLowerCase();
+const contactQuery = z.object({ q: z.string().trim().max(160).default(''), group: z.enum(['', ...contactGroups.map((g) => g.key)]).default('') }).strict();
+const contactsFor = (catalog) => catalog.contactInventory
+  ? catalog.contactInventory().catch(() => ({ status: 'unavailable', records: [] }))
+  : Promise.resolve({ status: 'unavailable', records: [] });
 const meetingLabels = {
   'phoenix-aa': ['Phoenix / Salt River AA', 'AA'], 'tucson-aa': ['Tucson AA', 'AA'],
   'arizona-na': ['Arizona NA', 'NA'], 'arizona-cma': ['Arizona CMA', 'CMA'], 'arizona-ma': ['Arizona MA', 'MA'],
@@ -51,15 +56,32 @@ function displayResource(record, snapshot, access) {
   };
 }
 
+function displayContact(record) {
+  return { id:record.id,name:record.name,address:record.address,description:record.first_contact_note,
+    hours:record.published_hours,eligibility:record.jurisdiction,intake:record.cautions.join(' '),
+    phone:record.phones.map((p) => `${p.number} · ${p.label}`).join('; '),website:record.sources[0].url,
+    fictional:false,services:[record.group],review_status:record.review_status,
+    source:{name:record.agency,date:record.sources[0].checked_at,groups:[contactGroups.find((g) => g.key===record.group).label],references:record.sources},
+  };
+}
+
 export function createKnowledgeService({ catalog, config, now = () => new Date().toISOString() }) {
   return Object.freeze({
     async overview() {
-      const [snapshot, meetings] = await Promise.all([
+      const [snapshot, meetings, contacts] = await Promise.all([
         catalog.snapshot(),
         catalog.meetingInventory ? catalog.meetingInventory().catch(() => ({ status: 'unavailable', sources: [] })) : Promise.resolve({ status: 'unavailable', sources: [] }),
+        contactsFor(catalog),
       ]);
       const access = accessTo(snapshot);
-      const gates = gatesFor(snapshot, access);
+      const allowedContacts = contactAccess(contacts);
+      const contactsKnown = contacts.status === 'available';
+      const contactGates = contactGroups.map((group) => ({ ...group,
+        enabled:contactsKnown ? contacts.gates?.some((g) => g.key === group.key && g.enabled) || false : null,
+        stored:contacts.status === 'available' ? contacts.records.filter((r) => r.group === group.key).length : null,
+        available:contactsKnown ? allowedContacts.filter((r) => r.group === group.key).length : null,
+      }));
+      const gates = [...gatesFor(snapshot, access), ...contactGates];
       const sources = meetings.sources.map((row) => ({
         key: row.source_key, label: meetingLabels[row.source_key]?.[0] || row.source_name || row.source_key,
         program: meetingLabels[row.source_key]?.[1] || row.programs?.join(', ') || 'Recovery',
@@ -71,8 +93,14 @@ export function createKnowledgeService({ catalog, config, now = () => new Date()
         : { ...catalogSummary(snapshot), enabled_resource_count: access.allowed.size, enabled_gates: [...access.enabled] };
       return {
         checked_at: now(), instance: config.publicOrigin ? 'hosted' : 'local', fictional: snapshot.fictional,
-        catalog_summary: summary, gates,
+        catalog_summary: summary, enabled_listing_count: catalog.contactInventory && !contactsKnown ? null : access.allowed.size + allowedContacts.length, gates,
         meetings: { status: meetings.status, stored: meetings.status === 'available' ? sources.reduce((sum,s) => sum+s.stored,0) : null, available: 0, search_enabled: false, sources },
+        public_contacts: {
+          status: contacts.status, stored: contacts.status === 'available' ? contacts.records.length : null,
+          available: contactsKnown ? allowedContacts.length : null, search_enabled: contactsKnown ? contactGates.some((g) => g.enabled) : null, scope: 'operator_review',
+          review_required: contacts.status === 'available' ? contacts.records.filter((r) => r.review_status === 'review_required').length : null,
+          groups: contactGates,
+        },
         sources: snapshot.fictional ? [] : snapshot.exports.map((e) => ({ id: e.id, label: e.label, source_rows: e.source_rows, downloaded_at: e.downloaded_at, url: e.url })),
         scope: {
           service_labels: gates.filter((g) => g.enabled).map((g) => g.label), features: scopeFeatures(config),
@@ -83,27 +111,43 @@ export function createKnowledgeService({ catalog, config, now = () => new Date()
             { label: 'How Ava should respond', detail: 'Use the returned source facts, explain unknowns, keep answers brief and respect the priorities the caller states.' },
           ],
           knowledge_note: 'Ava retrieves matching listings through Luna during a conversation. The entire stored catalog is not sent to Ava.',
-          verification_note: snapshot.fictional ? 'Synthetic practice records only. Do not call or travel to the fictional sites.' : 'Imported listings are call-first leads. Current hours, eligibility, service area and availability need provider confirmation.',
+          verification_note: snapshot.fictional ? 'Synthetic practice records only. Do not call or travel to the fictional sites.' : 'Published listings are call-first leads. Confirm current details, availability and any assigned testing or reporting location with the provider or agency.',
           coverage_note: snapshot.fictional ? 'This instance is using the fictional fixture catalog.' : snapshot.coverage,
           gates_note: 'Category counts overlap. Meals is a subset of Food Resources. Importing a record does not enable its service.',
         },
       };
     },
+    async contacts(query = {}) {
+      const parsed = contactQuery.safeParse(query);
+      if (!parsed.success) throw new PublicError(400, 'invalid_contact_query', 'Choose a contact category and a search of at most 160 characters.');
+      const inventory = await contactsFor(catalog);
+      if (inventory.status !== 'available') throw new PublicError(503, 'contacts_unavailable', 'Public contacts could not be loaded.');
+      const { q, group } = parsed.data;
+      const words = normalize(q).split(/\s+/).filter(Boolean);
+      const rows = inventory.records.filter((record) => (!group || record.group === group)
+        && words.every((word) => normalize([record.id,record.name,record.agency,record.address,record.city,...record.phones.map((p) => p.number)].join(' ')).includes(word)))
+        .sort((a,b) => a.group.localeCompare(b.group) || a.name.localeCompare(b.name));
+      return { scope: 'operator_review', available: rows.filter((r) => r.luna_enabled).length, checked_at: now(), total: rows.length, items: rows };
+    },
     async resources(query = {}) {
       const parsed = browseQuery.safeParse(query);
       if (!parsed.success) throw new PublicError(400, 'invalid_knowledge_query', 'Use a search of at most 160 characters and a page size from 1 to 50.');
       const { q, gate, offset, limit } = parsed.data;
-      const snapshot = await catalog.snapshot();
+      const [snapshot,contacts] = await Promise.all([catalog.snapshot(),contactsFor(catalog)]);
       const access = accessTo(snapshot);
       const words = normalize(q).split(/\s+/).filter(Boolean);
-      const rows = snapshot.resources.filter((record) => {
+      const resourceRows = snapshot.resources.filter((record) => {
         if (!access.allowed.has(record.id)) return false;
         if (gate && !access.allowed.get(record.id).has(gate)) return false;
         const haystack = normalize([record.id,record.name,record.address,record.description].join(' '));
         return words.every((word) => haystack.includes(word));
-      }).sort((a,b) => a.name.localeCompare(b.name) || a.id.localeCompare(b.id));
-      return { scope: 'enabled_only', checked_at: now(), total: rows.length, available_total: access.allowed.size, offset, limit,
-        items: rows.slice(offset,offset+limit).map((record) => displayResource(record,snapshot,access)),
+      }).map((record) => displayResource(record,snapshot,access));
+      const allowedContacts = contactAccess(contacts);
+      const rows = [...resourceRows,...allowedContacts.filter((record) => (!gate || gate === record.group)
+        && words.every((word) => normalize([record.id,record.name,record.address,record.first_contact_note].join(' ')).includes(word))).map(displayContact)]
+        .sort((a,b) => a.name.localeCompare(b.name) || a.id.localeCompare(b.id));
+      return { scope: 'enabled_only', checked_at: now(), total: rows.length, available_total: access.allowed.size+allowedContacts.length, offset, limit,
+        items: rows.slice(offset,offset+limit),
       };
     },
   });

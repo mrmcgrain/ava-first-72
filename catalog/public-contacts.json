@@ -1,0 +1,907 @@
+{
+  "schema_version": 1,
+  "region": "Phoenix / Maricopa County, Arizona",
+  "checked_at": "2026-11-21T21:36:06.000Z",
+  "coverage": "Curated public contacts for three Averhealth sites, ten county adult probation locations plus department assistance, and two state community-reentry offices plus division assistance. This is a staged initial county directory, not a complete Arizona directory or a source of individual reporting instructions.",
+  "records": [
+    {
+      "id": "averhealth-mesa-country-club",
+      "group": "ua-testing",
+      "name": "Averhealth Mesa / Country Club",
+      "agency": "Averhealth",
+      "jurisdiction": "Assigned testing program; Maricopa County location directory",
+      "kind": "testing_site",
+      "address": "423 N. Country Club Dr. Suite 19, Mesa, AZ 85201",
+      "mailing_address": null,
+      "city": "Mesa",
+      "state": "AZ",
+      "county": "Maricopa",
+      "phones": [
+        {
+          "number": "480-565-2130",
+          "label": "Published site phone",
+          "kind": "site",
+          "source_url": "https://averhealth.com/locations/"
+        }
+      ],
+      "published_hours": "Published Monday through Friday noon to 8 PM; Saturday and Sunday closed. Testing hours are per notification.",
+      "first_contact_note": "Confirm the assigned provider and location on the caller's testing notice. Use that notice or contact the provider to confirm when to test and what to bring.",
+      "cautions": [
+        "Testing frequency and reporting times depend on the individual notification. No universal monthly schedule is recorded.",
+        "Published hours are directory information, not confirmation that a test can be completed now.",
+        "No specimen, payment, ID or walk-in requirements were independently confirmed."
+      ],
+      "review_status": "source_checked_call_first",
+      "review_note": null,
+      "sources": [
+        {
+          "title": "Averhealth official locations",
+          "url": "https://averhealth.com/locations/",
+          "checked_at": "2026-11-21T21:36:06.000Z",
+          "published_year": null,
+          "access": "direct_page",
+          "note": null
+        }
+      ]
+    },
+    {
+      "id": "averhealth-phoenix-central",
+      "group": "ua-testing",
+      "name": "Averhealth Phoenix Central",
+      "agency": "Averhealth",
+      "jurisdiction": "Assigned testing program; Maricopa County location directory",
+      "kind": "testing_site",
+      "address": "3341 N. 19th Ave., Phoenix, AZ 85015",
+      "mailing_address": null,
+      "city": "Phoenix",
+      "state": "AZ",
+      "county": "Maricopa",
+      "phones": [
+        {
+          "number": "480-324-0400",
+          "label": "Published site phone",
+          "kind": "site",
+          "source_url": "https://averhealth.com/locations/"
+        }
+      ],
+      "published_hours": "Published Monday through Friday noon to 8 PM; Saturday and Sunday closed. Testing hours are per notification.",
+      "first_contact_note": "Confirm the assigned provider and location on the caller's testing notice. Use that notice or contact the provider to confirm when to test and what to bring.",
+      "cautions": [
+        "Testing frequency and reporting times depend on the individual notification. No universal monthly schedule is recorded.",
+        "Published hours are directory information, not confirmation that a test can be completed now.",
+        "No specimen, payment, ID or walk-in requirements were independently confirmed."
+      ],
+      "review_status": "source_checked_call_first",
+      "review_note": null,
+      "sources": [
+        {
+          "title": "Averhealth official locations",
+          "url": "https://averhealth.com/locations/",
+          "checked_at": "2026-11-21T21:36:06.000Z",
+          "published_year": null,
+          "access": "direct_page",
+          "note": null
+        }
+      ]
+    },
+    {
+      "id": "averhealth-phoenix-west",
+      "group": "ua-testing",
+      "name": "Averhealth Phoenix West",
+      "agency": "Averhealth",
+      "jurisdiction": "Assigned testing program; Maricopa County location directory",
+      "kind": "testing_site",
+      "address": "7342 W Indian School Rd. Suite 107, Phoenix, AZ 85033",
+      "mailing_address": null,
+      "city": "Phoenix",
+      "state": "AZ",
+      "county": "Maricopa",
+      "phones": [
+        {
+          "number": "520-666-2205",
+          "label": "Published site phone",
+          "kind": "site",
+          "source_url": "https://averhealth.com/locations/"
+        }
+      ],
+      "published_hours": "Published Monday through Friday noon to 8 PM; Saturday and Sunday closed. Testing hours are per notification.",
+      "first_contact_note": "Confirm the assigned provider and location on the caller's testing notice. Use that notice or contact the provider to confirm when to test and what to bring.",
+      "cautions": [
+        "Testing frequency and reporting times depend on the individual notification. No universal monthly schedule is recorded.",
+        "Published hours are directory information, not confirmation that a test can be completed now.",
+        "No specimen, payment, ID or walk-in requirements were independently confirmed."
+      ],
+      "review_status": "source_checked_call_first",
+      "review_note": null,
+      "sources": [
+        {
+          "title": "Averhealth official locations",
+          "url": "https://averhealth.com/locations/",
+          "checked_at": "2026-11-21T21:36:06.000Z",
+          "published_year": null,
+          "access": "direct_page",
+          "note": null
+        }
+      ]
+    },
+    {
+      "id": "maricopa-adult-probation-contact",
+      "group": "adult-probation",
+      "name": "Maricopa County Adult Probation department contact",
+      "agency": "Judicial Branch of Arizona in Maricopa County",
+      "jurisdiction": "Maricopa County adult probation; not juvenile or federal supervision",
+      "kind": "department_contact",
+      "address": null,
+      "mailing_address": "PO Box 3407, Phoenix, AZ 85030",
+      "city": "Phoenix",
+      "state": "AZ",
+      "county": "Maricopa",
+      "phones": [
+        {
+          "number": "602-506-3581",
+          "label": "Adult Probation department main line; not a direct office line",
+          "kind": "department_main",
+          "source_url": "https://superiorcourt.maricopa.gov/about/contact/"
+        },
+        {
+          "number": "602-372-5300",
+          "label": "Main office number published in the probation reporting FAQ",
+          "kind": "assistance",
+          "source_url": "https://superiorcourt.maricopa.gov/departments/probation-offices/adult-probation/resources-for-individuals-on-probation/"
+        }
+      ],
+      "published_hours": null,
+      "first_contact_note": "For help identifying the correct probation contact, start with the supervising officer or the department. The contact page lists 602-506-3581; the reporting FAQ separately lists 602-372-5300.",
+      "cautions": [
+        "The PO Box is for mail, not in-person reporting.",
+        "The two numbers have different published contexts. Neither is an assigned officer number.",
+        "Confirm the assigned office and reporting method with the supervising officer or department. Proximity does not establish an assignment.",
+        "Published building hours do not establish an appointment, reporting deadline or walk-in acceptance."
+      ],
+      "review_status": "source_checked_call_first",
+      "review_note": null,
+      "sources": [
+        {
+          "title": "Adult Probation department contacts",
+          "url": "https://superiorcourt.maricopa.gov/about/contact/",
+          "checked_at": "2026-11-21T21:36:06.000Z",
+          "published_year": null,
+          "access": "direct_page",
+          "note": null
+        },
+        {
+          "title": "Resources for individuals on probation",
+          "url": "https://superiorcourt.maricopa.gov/departments/probation-offices/adult-probation/resources-for-individuals-on-probation/",
+          "checked_at": "2026-11-21T21:36:06.000Z",
+          "published_year": null,
+          "access": "direct_page",
+          "note": null
+        }
+      ]
+    },
+    {
+      "id": "maricopa-probation-black-canyon-building-bcb",
+      "group": "adult-probation",
+      "name": "Black Canyon Building / Adult Probation",
+      "agency": "Judicial Branch of Arizona in Maricopa County",
+      "jurisdiction": "Maricopa County adult probation; not juvenile or federal supervision",
+      "kind": "probation_office",
+      "address": "2445 W Indianola Ave., Phoenix, AZ 85015",
+      "mailing_address": null,
+      "city": "Phoenix",
+      "state": "AZ",
+      "county": "Maricopa",
+      "phones": [
+        {
+          "number": "602-506-3581",
+          "label": "Adult Probation department main line; not a direct office line",
+          "kind": "department_main",
+          "source_url": "https://superiorcourt.maricopa.gov/about/contact/"
+        }
+      ],
+      "published_hours": "Published building hours: Monday through Friday, 8 AM to 5 PM.",
+      "first_contact_note": "Use the published address only after confirming the caller's assigned reporting location and appointment details. This location page does not publish a direct probation phone; the number shown is the department main line.",
+      "cautions": [
+        "Confirm the assigned office and reporting method with the supervising officer or department. Proximity does not establish an assignment.",
+        "Published building hours do not establish an appointment, reporting deadline or walk-in acceptance."
+      ],
+      "review_status": "source_checked_call_first",
+      "review_note": null,
+      "sources": [
+        {
+          "title": "Black Canyon Building official location",
+          "url": "https://superiorcourt.maricopa.gov/court-locations/black-canyon-building-bcb/",
+          "checked_at": "2026-11-21T21:36:06.000Z",
+          "published_year": null,
+          "access": "direct_page",
+          "note": null
+        },
+        {
+          "title": "Adult probation location index",
+          "url": "https://superiorcourt.maricopa.gov/court-locations/",
+          "checked_at": "2026-11-21T21:36:06.000Z",
+          "published_year": null,
+          "access": "direct_page",
+          "note": null
+        },
+        {
+          "title": "Adult Probation department contacts",
+          "url": "https://superiorcourt.maricopa.gov/about/contact/",
+          "checked_at": "2026-11-21T21:36:06.000Z",
+          "published_year": null,
+          "access": "direct_page",
+          "note": null
+        }
+      ]
+    },
+    {
+      "id": "maricopa-probation-downtown-justice-court-center",
+      "group": "adult-probation",
+      "name": "Downtown Justice Center / Adult Probation",
+      "agency": "Judicial Branch of Arizona in Maricopa County",
+      "jurisdiction": "Maricopa County adult probation; not juvenile or federal supervision",
+      "kind": "probation_office",
+      "address": "620 W Jackson St., Phoenix, AZ 85003",
+      "mailing_address": null,
+      "city": "Phoenix",
+      "state": "AZ",
+      "county": "Maricopa",
+      "phones": [
+        {
+          "number": "602-506-3581",
+          "label": "Adult Probation department main line; not a direct office line",
+          "kind": "department_main",
+          "source_url": "https://superiorcourt.maricopa.gov/about/contact/"
+        }
+      ],
+      "published_hours": "Published building hours: Monday through Friday, 8 AM to 5 PM.",
+      "first_contact_note": "Use the published address only after confirming the caller's assigned reporting location and appointment details. This location page does not publish a direct probation phone; the number shown is the department main line.",
+      "cautions": [
+        "Confirm the assigned office and reporting method with the supervising officer or department. Proximity does not establish an assignment.",
+        "Published building hours do not establish an appointment, reporting deadline or walk-in acceptance."
+      ],
+      "review_status": "source_checked_call_first",
+      "review_note": null,
+      "sources": [
+        {
+          "title": "Downtown Justice Center official location",
+          "url": "https://superiorcourt.maricopa.gov/court-locations/downtown-justice-court-center/",
+          "checked_at": "2026-11-21T21:36:06.000Z",
+          "published_year": null,
+          "access": "direct_page",
+          "note": null
+        },
+        {
+          "title": "Adult probation location index",
+          "url": "https://superiorcourt.maricopa.gov/court-locations/",
+          "checked_at": "2026-11-21T21:36:06.000Z",
+          "published_year": null,
+          "access": "direct_page",
+          "note": null
+        },
+        {
+          "title": "Adult Probation department contacts",
+          "url": "https://superiorcourt.maricopa.gov/about/contact/",
+          "checked_at": "2026-11-21T21:36:06.000Z",
+          "published_year": null,
+          "access": "direct_page",
+          "note": null
+        }
+      ]
+    },
+    {
+      "id": "maricopa-probation-luhrs-tower",
+      "group": "adult-probation",
+      "name": "Luhrs Tower / Adult Probation",
+      "agency": "Judicial Branch of Arizona in Maricopa County",
+      "jurisdiction": "Maricopa County adult probation; not juvenile or federal supervision",
+      "kind": "probation_office",
+      "address": "125 S 1st Ave., 1st floor, Phoenix, AZ 85003",
+      "mailing_address": null,
+      "city": "Phoenix",
+      "state": "AZ",
+      "county": "Maricopa",
+      "phones": [
+        {
+          "number": "602-506-3581",
+          "label": "Adult Probation department main line; not a direct office line",
+          "kind": "department_main",
+          "source_url": "https://superiorcourt.maricopa.gov/about/contact/"
+        }
+      ],
+      "published_hours": "Published building hours: Monday through Friday, 8 AM to 5 PM.",
+      "first_contact_note": "Use the published address only after confirming the caller's assigned reporting location and appointment details. This location page does not publish a direct probation phone; the number shown is the department main line.",
+      "cautions": [
+        "Confirm the assigned office and reporting method with the supervising officer or department. Proximity does not establish an assignment.",
+        "Published building hours do not establish an appointment, reporting deadline or walk-in acceptance."
+      ],
+      "review_status": "source_checked_call_first",
+      "review_note": null,
+      "sources": [
+        {
+          "title": "Luhrs Tower official location",
+          "url": "https://superiorcourt.maricopa.gov/court-locations/luhrs-tower/",
+          "checked_at": "2026-11-21T21:36:06.000Z",
+          "published_year": null,
+          "access": "direct_page",
+          "note": null
+        },
+        {
+          "title": "Adult probation location index",
+          "url": "https://superiorcourt.maricopa.gov/court-locations/",
+          "checked_at": "2026-11-21T21:36:06.000Z",
+          "published_year": null,
+          "access": "direct_page",
+          "note": null
+        },
+        {
+          "title": "Adult Probation department contacts",
+          "url": "https://superiorcourt.maricopa.gov/about/contact/",
+          "checked_at": "2026-11-21T21:36:06.000Z",
+          "published_year": null,
+          "access": "direct_page",
+          "note": null
+        }
+      ]
+    },
+    {
+      "id": "maricopa-probation-scottsdale-building",
+      "group": "adult-probation",
+      "name": "Scottsdale Adult Probation / Adult Probation",
+      "agency": "Judicial Branch of Arizona in Maricopa County",
+      "jurisdiction": "Maricopa County adult probation; not juvenile or federal supervision",
+      "kind": "probation_office",
+      "address": "8230 E Butherus Dr., Scottsdale, AZ 85260",
+      "mailing_address": null,
+      "city": "Scottsdale",
+      "state": "AZ",
+      "county": "Maricopa",
+      "phones": [
+        {
+          "number": "602-506-3581",
+          "label": "Adult Probation department main line; not a direct office line",
+          "kind": "department_main",
+          "source_url": "https://superiorcourt.maricopa.gov/about/contact/"
+        }
+      ],
+      "published_hours": "Published building hours: Monday through Friday, 8 AM to 5 PM.",
+      "first_contact_note": "Use the published address only after confirming the caller's assigned reporting location and appointment details. This location page does not publish a direct probation phone; the number shown is the department main line.",
+      "cautions": [
+        "Confirm the assigned office and reporting method with the supervising officer or department. Proximity does not establish an assignment.",
+        "Published building hours do not establish an appointment, reporting deadline or walk-in acceptance."
+      ],
+      "review_status": "source_checked_call_first",
+      "review_note": null,
+      "sources": [
+        {
+          "title": "Scottsdale Adult Probation official location",
+          "url": "https://superiorcourt.maricopa.gov/court-locations/scottsdale-building/",
+          "checked_at": "2026-11-21T21:36:06.000Z",
+          "published_year": null,
+          "access": "direct_page",
+          "note": null
+        },
+        {
+          "title": "Adult probation location index",
+          "url": "https://superiorcourt.maricopa.gov/court-locations/",
+          "checked_at": "2026-11-21T21:36:06.000Z",
+          "published_year": null,
+          "access": "direct_page",
+          "note": null
+        },
+        {
+          "title": "Adult Probation department contacts",
+          "url": "https://superiorcourt.maricopa.gov/about/contact/",
+          "checked_at": "2026-11-21T21:36:06.000Z",
+          "published_year": null,
+          "access": "direct_page",
+          "note": null
+        }
+      ]
+    },
+    {
+      "id": "maricopa-probation-southeast-justice-center",
+      "group": "adult-probation",
+      "name": "Southeast Justice Center / Adult Probation",
+      "agency": "Judicial Branch of Arizona in Maricopa County",
+      "jurisdiction": "Maricopa County adult probation; not juvenile or federal supervision",
+      "kind": "probation_office",
+      "address": "222 E Javelina Ave., Mesa, AZ 85210",
+      "mailing_address": null,
+      "city": "Mesa",
+      "state": "AZ",
+      "county": "Maricopa",
+      "phones": [
+        {
+          "number": "602-506-3581",
+          "label": "Adult Probation department main line; not a direct office line",
+          "kind": "department_main",
+          "source_url": "https://superiorcourt.maricopa.gov/about/contact/"
+        }
+      ],
+      "published_hours": "Published building hours: Monday through Friday, 8 AM to 5 PM.",
+      "first_contact_note": "Use the published address only after confirming the caller's assigned reporting location and appointment details. This location page does not publish a direct probation phone; the number shown is the department main line.",
+      "cautions": [
+        "Confirm the assigned office and reporting method with the supervising officer or department. Proximity does not establish an assignment.",
+        "Published building hours do not establish an appointment, reporting deadline or walk-in acceptance."
+      ],
+      "review_status": "source_checked_call_first",
+      "review_note": null,
+      "sources": [
+        {
+          "title": "Southeast Justice Center official location",
+          "url": "https://superiorcourt.maricopa.gov/court-locations/southeast-justice-center/",
+          "checked_at": "2026-11-21T21:36:06.000Z",
+          "published_year": null,
+          "access": "direct_page",
+          "note": null
+        },
+        {
+          "title": "Adult probation location index",
+          "url": "https://superiorcourt.maricopa.gov/court-locations/",
+          "checked_at": "2026-11-21T21:36:06.000Z",
+          "published_year": null,
+          "access": "direct_page",
+          "note": null
+        },
+        {
+          "title": "Adult Probation department contacts",
+          "url": "https://superiorcourt.maricopa.gov/about/contact/",
+          "checked_at": "2026-11-21T21:36:06.000Z",
+          "published_year": null,
+          "access": "direct_page",
+          "note": null
+        }
+      ]
+    },
+    {
+      "id": "maricopa-probation-southport-building",
+      "group": "adult-probation",
+      "name": "Southport Building / Adult Probation",
+      "agency": "Judicial Branch of Arizona in Maricopa County",
+      "jurisdiction": "Maricopa County adult probation; not juvenile or federal supervision",
+      "kind": "probation_office",
+      "address": "3535 S 7th St., Phoenix, AZ 85040",
+      "mailing_address": null,
+      "city": "Phoenix",
+      "state": "AZ",
+      "county": "Maricopa",
+      "phones": [
+        {
+          "number": "602-506-3581",
+          "label": "Adult Probation department main line; not a direct office line",
+          "kind": "department_main",
+          "source_url": "https://superiorcourt.maricopa.gov/about/contact/"
+        }
+      ],
+      "published_hours": "Published building hours: Monday through Friday, 8 AM to 5 PM.",
+      "first_contact_note": "Use the published address only after confirming the caller's assigned reporting location and appointment details. This location page does not publish a direct probation phone; the number shown is the department main line.",
+      "cautions": [
+        "Confirm the assigned office and reporting method with the supervising officer or department. Proximity does not establish an assignment.",
+        "Published building hours do not establish an appointment, reporting deadline or walk-in acceptance."
+      ],
+      "review_status": "source_checked_call_first",
+      "review_note": null,
+      "sources": [
+        {
+          "title": "Southport Building official location",
+          "url": "https://superiorcourt.maricopa.gov/court-locations/southport-building/",
+          "checked_at": "2026-11-21T21:36:06.000Z",
+          "published_year": null,
+          "access": "direct_page",
+          "note": null
+        },
+        {
+          "title": "Adult probation location index",
+          "url": "https://superiorcourt.maricopa.gov/court-locations/",
+          "checked_at": "2026-11-21T21:36:06.000Z",
+          "published_year": null,
+          "access": "direct_page",
+          "note": null
+        },
+        {
+          "title": "Adult Probation department contacts",
+          "url": "https://superiorcourt.maricopa.gov/about/contact/",
+          "checked_at": "2026-11-21T21:36:06.000Z",
+          "published_year": null,
+          "access": "direct_page",
+          "note": null
+        }
+      ]
+    },
+    {
+      "id": "maricopa-probation-southwest-regional-court-center",
+      "group": "adult-probation",
+      "name": "Southwest Regional Court Center / Adult Probation",
+      "agency": "Judicial Branch of Arizona in Maricopa County",
+      "jurisdiction": "Maricopa County adult probation; not juvenile or federal supervision",
+      "kind": "probation_office",
+      "address": "10420 W Van Buren St., Suite 106, Avondale, AZ 85323",
+      "mailing_address": null,
+      "city": "Avondale",
+      "state": "AZ",
+      "county": "Maricopa",
+      "phones": [
+        {
+          "number": "602-506-3581",
+          "label": "Adult Probation department main line; not a direct office line",
+          "kind": "department_main",
+          "source_url": "https://superiorcourt.maricopa.gov/about/contact/"
+        }
+      ],
+      "published_hours": "Published building hours: Monday through Friday, 8 AM to 5 PM.",
+      "first_contact_note": "Use the published address only after confirming the caller's assigned reporting location and appointment details. This location page does not publish a direct probation phone; the number shown is the department main line.",
+      "cautions": [
+        "Confirm the assigned office and reporting method with the supervising officer or department. Proximity does not establish an assignment.",
+        "Published building hours do not establish an appointment, reporting deadline or walk-in acceptance."
+      ],
+      "review_status": "source_checked_call_first",
+      "review_note": null,
+      "sources": [
+        {
+          "title": "Southwest Regional Court Center official location",
+          "url": "https://superiorcourt.maricopa.gov/court-locations/southwest-regional-court-center/",
+          "checked_at": "2026-11-21T21:36:06.000Z",
+          "published_year": null,
+          "access": "direct_page",
+          "note": null
+        },
+        {
+          "title": "Adult probation location index",
+          "url": "https://superiorcourt.maricopa.gov/court-locations/",
+          "checked_at": "2026-11-21T21:36:06.000Z",
+          "published_year": null,
+          "access": "direct_page",
+          "note": null
+        },
+        {
+          "title": "Adult Probation department contacts",
+          "url": "https://superiorcourt.maricopa.gov/about/contact/",
+          "checked_at": "2026-11-21T21:36:06.000Z",
+          "published_year": null,
+          "access": "direct_page",
+          "note": null
+        }
+      ]
+    },
+    {
+      "id": "maricopa-probation-sunnyslope-building",
+      "group": "adult-probation",
+      "name": "Sunnyslope Building / Adult Probation",
+      "agency": "Judicial Branch of Arizona in Maricopa County",
+      "jurisdiction": "Maricopa County adult probation; not juvenile or federal supervision",
+      "kind": "probation_office",
+      "address": "333 W Hatcher, Phoenix, AZ 85021",
+      "mailing_address": null,
+      "city": "Phoenix",
+      "state": "AZ",
+      "county": "Maricopa",
+      "phones": [
+        {
+          "number": "602-506-3581",
+          "label": "Adult Probation department main line; not a direct office line",
+          "kind": "department_main",
+          "source_url": "https://superiorcourt.maricopa.gov/about/contact/"
+        }
+      ],
+      "published_hours": "Published building hours: Monday through Friday, 8 AM to 5 PM.",
+      "first_contact_note": "Use the published address only after confirming the caller's assigned reporting location and appointment details. This location page does not publish a direct probation phone; the number shown is the department main line.",
+      "cautions": [
+        "Confirm the assigned office and reporting method with the supervising officer or department. Proximity does not establish an assignment.",
+        "Published building hours do not establish an appointment, reporting deadline or walk-in acceptance."
+      ],
+      "review_status": "source_checked_call_first",
+      "review_note": null,
+      "sources": [
+        {
+          "title": "Sunnyslope Building official location",
+          "url": "https://superiorcourt.maricopa.gov/court-locations/sunnyslope-building/",
+          "checked_at": "2026-11-21T21:36:06.000Z",
+          "published_year": null,
+          "access": "direct_page",
+          "note": null
+        },
+        {
+          "title": "Adult probation location index",
+          "url": "https://superiorcourt.maricopa.gov/court-locations/",
+          "checked_at": "2026-11-21T21:36:06.000Z",
+          "published_year": null,
+          "access": "direct_page",
+          "note": null
+        },
+        {
+          "title": "Adult Probation department contacts",
+          "url": "https://superiorcourt.maricopa.gov/about/contact/",
+          "checked_at": "2026-11-21T21:36:06.000Z",
+          "published_year": null,
+          "access": "direct_page",
+          "note": null
+        }
+      ]
+    },
+    {
+      "id": "maricopa-probation-west-court-building",
+      "group": "adult-probation",
+      "name": "West Court Building / Adult Probation",
+      "agency": "Judicial Branch of Arizona in Maricopa County",
+      "jurisdiction": "Maricopa County adult probation; not juvenile or federal supervision",
+      "kind": "probation_office",
+      "address": "111 S 3rd Ave., 5th and 6th floors, Phoenix, AZ 85003",
+      "mailing_address": null,
+      "city": "Phoenix",
+      "state": "AZ",
+      "county": "Maricopa",
+      "phones": [
+        {
+          "number": "602-506-3871",
+          "label": "Published 5th floor reception phone",
+          "kind": "site",
+          "source_url": "https://superiorcourt.maricopa.gov/court-locations/west-court-building/"
+        },
+        {
+          "number": "602-506-3581",
+          "label": "Adult Probation department main line; not a direct office line",
+          "kind": "department_main",
+          "source_url": "https://superiorcourt.maricopa.gov/about/contact/"
+        }
+      ],
+      "published_hours": "Published building hours: Monday through Friday, 8 AM to 5 PM.",
+      "first_contact_note": "Use the published address only after confirming the caller's assigned reporting location and appointment details.",
+      "cautions": [
+        "Confirm the assigned office and reporting method with the supervising officer or department. Proximity does not establish an assignment.",
+        "Published building hours do not establish an appointment, reporting deadline or walk-in acceptance."
+      ],
+      "review_status": "source_checked_call_first",
+      "review_note": null,
+      "sources": [
+        {
+          "title": "West Court Building official location",
+          "url": "https://superiorcourt.maricopa.gov/court-locations/west-court-building/",
+          "checked_at": "2026-11-21T21:36:06.000Z",
+          "published_year": null,
+          "access": "direct_page",
+          "note": null
+        },
+        {
+          "title": "Adult probation location index",
+          "url": "https://superiorcourt.maricopa.gov/court-locations/",
+          "checked_at": "2026-11-21T21:36:06.000Z",
+          "published_year": null,
+          "access": "direct_page",
+          "note": null
+        },
+        {
+          "title": "Adult Probation department contacts",
+          "url": "https://superiorcourt.maricopa.gov/about/contact/",
+          "checked_at": "2026-11-21T21:36:06.000Z",
+          "published_year": null,
+          "access": "direct_page",
+          "note": null
+        }
+      ]
+    },
+    {
+      "id": "maricopa-probation-western-regional-center-wrc",
+      "group": "adult-probation",
+      "name": "Western Regional Center / Adult Probation",
+      "agency": "Judicial Branch of Arizona in Maricopa County",
+      "jurisdiction": "Maricopa County adult probation; not juvenile or federal supervision",
+      "kind": "probation_office",
+      "address": "6655 W Glendale Ave., Glendale, AZ 85301",
+      "mailing_address": null,
+      "city": "Glendale",
+      "state": "AZ",
+      "county": "Maricopa",
+      "phones": [
+        {
+          "number": "602-372-4700",
+          "label": "Published standard probation phone",
+          "kind": "site",
+          "source_url": "https://superiorcourt.maricopa.gov/court-locations/western-regional-center-wrc/"
+        },
+        {
+          "number": "602-506-3581",
+          "label": "Adult Probation department main line; not a direct office line",
+          "kind": "department_main",
+          "source_url": "https://superiorcourt.maricopa.gov/about/contact/"
+        }
+      ],
+      "published_hours": "Published building hours: Monday through Friday, 8 AM to 5 PM.",
+      "first_contact_note": "Use the published address only after confirming the caller's assigned reporting location and appointment details.",
+      "cautions": [
+        "Confirm the assigned office and reporting method with the supervising officer or department. Proximity does not establish an assignment.",
+        "Published building hours do not establish an appointment, reporting deadline or walk-in acceptance."
+      ],
+      "review_status": "source_checked_call_first",
+      "review_note": null,
+      "sources": [
+        {
+          "title": "Western Regional Center official location",
+          "url": "https://superiorcourt.maricopa.gov/court-locations/western-regional-center-wrc/",
+          "checked_at": "2026-11-21T21:36:06.000Z",
+          "published_year": null,
+          "access": "direct_page",
+          "note": null
+        },
+        {
+          "title": "Adult probation location index",
+          "url": "https://superiorcourt.maricopa.gov/court-locations/",
+          "checked_at": "2026-11-21T21:36:06.000Z",
+          "published_year": null,
+          "access": "direct_page",
+          "note": null
+        },
+        {
+          "title": "Adult Probation department contacts",
+          "url": "https://superiorcourt.maricopa.gov/about/contact/",
+          "checked_at": "2026-11-21T21:36:06.000Z",
+          "published_year": null,
+          "access": "direct_page",
+          "note": null
+        }
+      ]
+    },
+    {
+      "id": "adcrr-community-reentry-contact",
+      "group": "state-parole",
+      "name": "ADCRR Community Reentry assistance",
+      "agency": "Arizona Department of Corrections, Rehabilitation & Reentry",
+      "jurisdiction": "Arizona adult state parole / community supervision; assistance for Maricopa County callers",
+      "kind": "department_contact",
+      "address": null,
+      "mailing_address": null,
+      "city": "Phoenix",
+      "state": "AZ",
+      "county": "Maricopa",
+      "phones": [
+        {
+          "number": "602-771-5500",
+          "label": "Published Community Reentry assistance number",
+          "kind": "assistance",
+          "source_url": "https://corrections.az.gov/office-deputy-directors/deputy-director-oddo/assessment-reentry-and-community-supervision"
+        }
+      ],
+      "published_hours": null,
+      "first_contact_note": "Use the division assistance number to ask which community-supervision contact or office is appropriate. No physical reporting location is inferred from the agency footer.",
+      "cautions": [
+        "Adult state post-prison supervision is separate from Maricopa County probation and federal supervision.",
+        "Confirm the assigned reporting office, officer and instructions before traveling. No assignment or legal compliance can be inferred from this directory."
+      ],
+      "review_status": "source_checked_call_first",
+      "review_note": null,
+      "sources": [
+        {
+          "title": "Assessment, Reentry, and Community Supervision",
+          "url": "https://corrections.az.gov/office-deputy-directors/deputy-director-oddo/assessment-reentry-and-community-supervision",
+          "checked_at": "2026-11-21T21:36:06.000Z",
+          "published_year": null,
+          "access": "search_index",
+          "note": "Official page/document retrieved through public search index; direct requests returned HTTP 403. No telephone confirmation."
+        }
+      ]
+    },
+    {
+      "id": "adcrr-phoenix-main",
+      "group": "state-parole",
+      "name": "ADCRR Community Reentry Main Office / Phoenix",
+      "agency": "Arizona Department of Corrections, Rehabilitation & Reentry",
+      "jurisdiction": "Arizona adult state parole / community supervision; Maricopa County office",
+      "kind": "community_supervision_office",
+      "address": "801 South 16th Street, Suite 1, Phoenix, AZ 85034",
+      "mailing_address": null,
+      "city": "Phoenix",
+      "state": "AZ",
+      "county": "Maricopa",
+      "phones": [
+        {
+          "number": "602-771-5505",
+          "label": "Office phone in the 2025 ADCRR directory",
+          "kind": "site",
+          "source_url": "https://corrections.az.gov/sites/default/files/documents/policies/2025%20EOP%20Final.pdf"
+        },
+        {
+          "number": "602-771-5500",
+          "label": "Community Reentry assistance; confirm current office details",
+          "kind": "assistance",
+          "source_url": "https://corrections.az.gov/office-deputy-directors/deputy-director-oddo/assessment-reentry-and-community-supervision"
+        }
+      ],
+      "published_hours": null,
+      "first_contact_note": "The office address and direct number are published in a 2025 agency document. Call Community Reentry assistance to confirm current details and the caller's assigned office.",
+      "cautions": [
+        "Adult state post-prison supervision is separate from Maricopa County probation and federal supervision.",
+        "Confirm the assigned reporting office, officer and instructions before traveling. No assignment or legal compliance can be inferred from this directory.",
+        "2025 document information may have changed. No current reporting hours or walk-in policy were verified."
+      ],
+      "review_status": "source_checked_call_first",
+      "review_note": null,
+      "sources": [
+        {
+          "title": "ADCRR 2025 EOP public office directory",
+          "url": "https://corrections.az.gov/sites/default/files/documents/policies/2025%20EOP%20Final.pdf",
+          "checked_at": "2026-11-21T21:36:06.000Z",
+          "published_year": 2025,
+          "access": "search_index",
+          "note": "Official page/document retrieved through public search index; direct requests returned HTTP 403. No telephone confirmation."
+        },
+        {
+          "title": "Current Community Reentry division contact",
+          "url": "https://corrections.az.gov/office-deputy-directors/deputy-director-oddo/assessment-reentry-and-community-supervision",
+          "checked_at": "2026-11-21T21:36:06.000Z",
+          "published_year": null,
+          "access": "search_index",
+          "note": "Official page/document retrieved through public search index; direct requests returned HTTP 403. No telephone confirmation."
+        }
+      ]
+    },
+    {
+      "id": "adcrr-mesa-regional",
+      "group": "state-parole",
+      "name": "ADCRR Community Reentry Mesa Regional Office",
+      "agency": "Arizona Department of Corrections, Rehabilitation & Reentry",
+      "jurisdiction": "Arizona adult state parole / community supervision; Maricopa County office",
+      "kind": "community_supervision_office",
+      "address": "460 North Mesa Drive, #211, Mesa, AZ 85201",
+      "mailing_address": null,
+      "city": "Mesa",
+      "state": "AZ",
+      "county": "Maricopa",
+      "phones": [
+        {
+          "number": "480-387-5300",
+          "label": "Office phone in the 2025 ADCRR directory",
+          "kind": "site",
+          "source_url": "https://corrections.az.gov/sites/default/files/documents/policies/2025%20EOP%20Final.pdf"
+        },
+        {
+          "number": "602-771-5500",
+          "label": "Community Reentry assistance; confirm current office details",
+          "kind": "assistance",
+          "source_url": "https://corrections.az.gov/office-deputy-directors/deputy-director-oddo/assessment-reentry-and-community-supervision"
+        },
+        {
+          "number": "480-464-1712",
+          "label": "Different Mesa Regional number in Arizona agency directory; unresolved",
+          "kind": "alternate_needs_review",
+          "source_url": "https://az.gov/government/agency-directory/corrections-rehabilitation-reentry-department"
+        }
+      ],
+      "published_hours": null,
+      "first_contact_note": "The office address and direct number are published in a 2025 agency document. Call Community Reentry assistance to confirm current details and the caller's assigned office.",
+      "cautions": [
+        "Adult state post-prison supervision is separate from Maricopa County probation and federal supervision.",
+        "Confirm the assigned reporting office, officer and instructions before traveling. No assignment or legal compliance can be inferred from this directory.",
+        "2025 document information may have changed. No current reporting hours or walk-in policy were verified."
+      ],
+      "review_status": "review_required",
+      "review_note": "Official sources disagree: ADCRR's 2025 directory lists 480-387-5300, while the Arizona agency directory lists 480-464-1712. Confirm with Community Reentry assistance before activation or referral.",
+      "sources": [
+        {
+          "title": "ADCRR 2025 EOP public office directory",
+          "url": "https://corrections.az.gov/sites/default/files/documents/policies/2025%20EOP%20Final.pdf",
+          "checked_at": "2026-11-21T21:36:06.000Z",
+          "published_year": 2025,
+          "access": "search_index",
+          "note": "Official page/document retrieved through public search index; direct requests returned HTTP 403. No telephone confirmation."
+        },
+        {
+          "title": "Current Community Reentry division contact",
+          "url": "https://corrections.az.gov/office-deputy-directors/deputy-director-oddo/assessment-reentry-and-community-supervision",
+          "checked_at": "2026-11-21T21:36:06.000Z",
+          "published_year": null,
+          "access": "search_index",
+          "note": "Official page/document retrieved through public search index; direct requests returned HTTP 403. No telephone confirmation."
+        },
+        {
+          "title": "Arizona government ADCRR agency directory",
+          "url": "https://az.gov/government/agency-directory/corrections-rehabilitation-reentry-department",
+          "checked_at": "2026-11-21T21:36:06.000Z",
+          "published_year": null,
+          "access": "search_index",
+          "note": "Official page/document retrieved through public search index; direct requests returned HTTP 403. No telephone confirmation."
+        }
+      ]
+    }
+  ],
+  "default_enabled": false
+}

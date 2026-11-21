@@ -83,7 +83,7 @@ def main():
     dump.chmod(0o600)
     admin_url=f'postgresql://{ADMIN}:{keys["admin_password"]}@127.0.0.1:55472/{DB}'
     env={**os.environ,'DATABASE_URL':admin_url}
-    for script in ['import-211.mjs','import-meetings.mjs']:
+    for script in ['import-211.mjs','import-meetings.mjs','import-public-contacts.mjs']:
         run(['runuser','-u','ava-first-72','--','/usr/bin/node',str(release/'src/resources'/script)],env=env)
     sql(f"DO $$ BEGIN IF NOT EXISTS(SELECT FROM pg_roles WHERE rolname='ava_luna') THEN CREATE ROLE ava_luna LOGIN PASSWORD '{keys['reader_password']}'; END IF; END $$;\n"
         f"REVOKE ALL ON DATABASE {DB} FROM PUBLIC; GRANT CONNECT ON DATABASE {DB} TO ava_luna; REVOKE ALL ON SCHEMA public FROM PUBLIC;\n"

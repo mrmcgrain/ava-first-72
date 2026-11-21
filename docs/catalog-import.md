@@ -2,6 +2,8 @@
 
 The November 21 user request authorizes importing the entire downloaded 211 workbook and a meals-first rollout. Storing a listing does not enable it. Luna enforces the gates on the server before returning any provider records, including name or record-ID lookups.
 
+The later November 21 request separately enables official Averhealth, county adult probation and Arizona state community-supervision public contacts. This adds 16 enabled contacts and one held record in a separate schema, without activating other 211 categories or meetings. See [the public-contact runbook](public-contacts.md).
+
 ## 211 Arizona
 
 The source is `/mnt/dev/23/nextChapter/output/ava-211-arizona-resources.xlsx`, downloaded November 18. SHA-256 `44d2c5c05b96d0a0b4909ea97d88f1bc0c6b9a24bd773a5cfd33367012dd4f57` identifies the unchanged workbook.

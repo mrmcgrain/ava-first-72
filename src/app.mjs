@@ -36,7 +36,7 @@ export function createApp({ sessions, config, catalogKind, catalogSummary = null
     status: 'ok', project: 'ava-first-72', fictional: config.fictional !== false, voice_configured: Boolean(config.apiKey),
     release: config.releaseSha || 'local',
     catalog: catalogKind, catalog_summary: catalogSummary, scenario_time: config.scenarioTime,
-    capabilities,
+    capabilities: {...capabilities,public_contacts:capabilities.public_contacts && config.fictional === false},
     limits: { session_seconds: config.sessionTtlMs / 1000, unique_tool_calls: config.maxTools, responses: config.maxResponses },
   }));
   app.get('/api/knowledge', async (req, res) => {
@@ -46,6 +46,10 @@ export function createApp({ sessions, config, catalogKind, catalogSummary = null
   app.get('/api/knowledge/resources', async (req, res) => {
     if (!knowledge) throw new PublicError(503, 'knowledge_unavailable', 'Knowledge status is unavailable.');
     res.json(await knowledge.resources(req.query));
+  });
+  app.get('/api/knowledge/contacts', async (req, res) => {
+    if (!knowledge) throw new PublicError(503, 'knowledge_unavailable', 'Knowledge status is unavailable.');
+    res.json(await knowledge.contacts(req.query));
   });
   app.post('/api/voice/sessions', express.text({ type: 'application/sdp', limit: '64kb' }), async (req, res) => {
     let disconnected = false;

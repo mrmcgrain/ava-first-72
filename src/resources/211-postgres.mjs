@@ -4,6 +4,7 @@ import { assertIsolatedDatabase } from './prisma-catalog.mjs';
 import { importedCatalogSchema, catalogSummary } from './211-contracts.mjs';
 import { gateDefinitions, gateAssignments } from './211-policy.mjs';
 import { readMeetingInventory } from './knowledge-inventory.mjs';
+import { readContactInventory, contactAccess } from './public-contacts.mjs';
 
 export const importedCatalogPath = new URL('../../catalog/211-arizona.json', import.meta.url);
 
@@ -81,6 +82,9 @@ export async function load211PostgresCatalog(url) {
     const initial = await snapshot();
     const enabled = new Set(initial.gates.filter((g) => g.enabled).map((g) => g.key));
     const summary = { ...catalogSummary(initial), enabled_gates: [...enabled], enabled_resource_count: new Set(initial.resource_gates.filter((r) => enabled.has(r.gate_key)).map((r) => r.resource_id)).size };
-    return Object.freeze({ kind: 'postgres_211_arizona', fictional: false, summary, snapshot, meetingInventory: () => readMeetingInventory(pool), async close() { await pool.end(); } });
+    const contacts = await readContactInventory(pool);
+    summary.enabled_contact_count = contactAccess(contacts).length;
+    summary.enabled_listing_count = summary.enabled_resource_count + summary.enabled_contact_count;
+    return Object.freeze({ kind: 'postgres_211_arizona', fictional: false, summary, snapshot, meetingInventory: () => readMeetingInventory(pool), contactInventory: () => readContactInventory(pool), async close() { await pool.end(); } });
   } catch (error) { await pool.end(); throw error; }
 }
