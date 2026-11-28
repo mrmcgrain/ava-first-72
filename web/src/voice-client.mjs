@@ -5,8 +5,8 @@ const safeError = (reason) => reason?.name === 'NotAllowedError'
     : reason?.message || 'The voice test could not connect. Try again.';
 
 export class VoiceClient {
-  constructor({ onState, onError, onTranscript, onResult, onResearch, onAudioBlocked, audioElement, fetchImpl = globalThis.fetch.bind(globalThis), mediaDevices = globalThis.navigator?.mediaDevices, PeerConnection = globalThis.RTCPeerConnection, basePath = import.meta.env?.BASE_URL || '/' }) {
-    Object.assign(this, { onState, onError, onTranscript, onResult, onResearch, onAudioBlocked, audioElement, fetchImpl, mediaDevices, PeerConnection, basePath });
+  constructor({ onState, onError, onTranscript, onResult, onResearch, onAudioBlocked, audioElement, fetchImpl = globalThis.fetch.bind(globalThis), mediaDevices = globalThis.navigator?.mediaDevices, PeerConnection = globalThis.RTCPeerConnection, basePath = import.meta.env?.BASE_URL || '/', closeTimeoutMs = 5000 }) {
+    Object.assign(this, { onState, onError, onTranscript, onResult, onResearch, onAudioBlocked, audioElement, fetchImpl, mediaDevices, PeerConnection, basePath, closeTimeoutMs });
     this.active = null;
   }
 
@@ -34,6 +34,8 @@ export class VoiceClient {
     }
     run.seenTools.clear();
     run.seenTurns.clear();
+    run.liveCalls.clear();
+    run.captions.clear();
   }
 
   async endRemote(run) {
@@ -41,8 +43,8 @@ export class VoiceClient {
     run.ending = true;
     try {
       const result = await this.api(`/api/voice/sessions/${run.session.id}`, { method: 'DELETE', session: run.session, keepalive: true, signal: AbortSignal.timeout(6000) });
-      if (!result.provider_ended && !this.active) this.onError('The microphone is off. Remote shutdown was not confirmed; the voice service may take time to close.');
-    } catch { if (!this.active) this.onError('The microphone is off. Remote shutdown was not confirmed; the server will attempt cleanup at expiry.'); }
+      if (!result.provider_ended && !run.finalized && !this.active) this.onError('The microphone is off. Remote shutdown was not confirmed; the voice service may take time to close.');
+    } catch { if (!run.finalized && !this.active) this.onError('The microphone is off. Remote shutdown was not confirmed; the server will attempt cleanup at expiry.'); }
     run.session = null;
   }
 
@@ -52,16 +54,34 @@ export class VoiceClient {
     run.cancelled = true;
     this.active = null;
     run.abort.abort();
-    this.releaseMedia(run);
+    clearTimeout(run.expiryTimer);
+    clearTimeout(run.connectionTimer);
+    run.stream?.getTracks().forEach((track) => track.stop());
+    this.audioElement.pause?.();
+    this.audioElement.srcObject = null;
     this.onState(nextState);
     this.onResearch('');
     this.onResult(null);
-    await this.endRemote(run);
+    if (run.session?.protocol === 'live' && run.started && run.channel?.readyState === 'open' && !run.finalized) {
+      // Stop capture/playback immediately, retaining only the event transport
+      // long enough to receive Live's finalization acknowledgment.
+      run.closing = true;
+      let timer;
+      const closed = new Promise((resolve) => { run.resolveClosed = resolve; timer = setTimeout(resolve, this.closeTimeoutMs); });
+      try {
+        try { run.channel.send(JSON.stringify({ type: 'session.close' })); } catch { /* Server hangup still runs. */ }
+        await closed;
+        await this.endRemote(run);
+      } finally { clearTimeout(timer); run.closing = false; this.releaseMedia(run); }
+    } else {
+      this.releaseMedia(run);
+      await this.endRemote(run);
+    }
   }
 
   async start() {
     if (this.active) return;
-    const run = { cancelled: false, abort: new AbortController(), seenTools: new Set(), seenTurns: new Set(), responseActive: false, pendingTools: 0, continuation: false, responses: 0 };
+    const run = { cancelled: false, abort: new AbortController(), seenTools: new Set(), seenTurns: new Set(), responseActive: false, pendingTools: 0, continuation: false, responses: 0, liveCalls: new Map(), captions: new Map() };
     this.active = run;
     const current = () => this.active === run && !run.cancelled;
     this.onState('connecting');
@@ -89,15 +109,32 @@ export class VoiceClient {
       run.channel = run.peer.createDataChannel('oai-events');
       run.channel.addEventListener('open', () => {
         if (!current()) return;
+        if (run.session?.protocol === 'live') return; // Wait for session.started.
         clearTimeout(run.connectionTimer);
         this.onState('live');
         this.send(run, { type: 'response.create', response: { instructions: `Begin the Ava conversation. Say exactly: "${run.session.greeting}"` } });
       });
-      run.channel.addEventListener('message', (message) => { if (current()) this.handleMessage(run, message.data); });
+      run.channel.addEventListener('message', (message) => { if (current() || run.closing) this.handleMessage(run, message.data); });
       run.channel.addEventListener('close', () => { if (current()) this.stop('ended'); });
       const offer = await run.peer.createOffer();
       if (!current()) return;
       await run.peer.setLocalDescription(offer);
+      if (run.peer.iceGatheringState && run.peer.iceGatheringState !== 'complete') {
+        await new Promise((resolve, reject) => {
+          const done = (error) => {
+            clearTimeout(timer);
+            run.peer.removeEventListener('icegatheringstatechange', changed);
+            run.abort.signal.removeEventListener('abort', aborted);
+            error ? reject(error) : resolve();
+          };
+          const changed = () => { if (run.peer.iceGatheringState === 'complete') done(); };
+          const aborted = () => done(new Error('Connection cancelled.'));
+          const timer = setTimeout(() => done(new Error('The audio connection could not gather network candidates. Try again.')), 10_000);
+          run.peer.addEventListener('icegatheringstatechange', changed);
+          run.abort.signal.addEventListener('abort', aborted, { once: true });
+          if (run.abort.signal.aborted) aborted(); else changed();
+        });
+      }
       if (!current()) return;
       // Do not abort this fetch on Cancel. If setup completes late, end its remote call.
       // The server also cleans up when an aborted HTTP connection is detected.
@@ -128,6 +165,7 @@ export class VoiceClient {
   handleMessage(run, data) {
     let event;
     try { event = JSON.parse(data); } catch { return; }
+    if (run.session?.protocol === 'live' || run.closing) { this.handleLiveMessage(run, event); return; }
     if (event.type === 'response.created') {
       run.responseActive = true;
       run.responses += 1;
@@ -145,6 +183,59 @@ export class VoiceClient {
       this.continueResponse(run);
     } else if (event.type === 'error') {
       this.onError('The voice service reported a problem. End the test and try again if Ava stops responding.');
+    }
+  }
+
+  handleLiveMessage(run, event) {
+    if (event.type === 'session.closed') {
+      run.finalized = true;
+      run.resolveClosed?.();
+      if (this.active === run && !run.cancelled) this.stop();
+      return;
+    }
+    if (run.cancelled) return;
+    if (event.type === 'session.started') {
+      if (run.started) return;
+      run.started = true;
+      clearTimeout(run.connectionTimer);
+      this.onState('live');
+    } else if (['session.input_transcript.delta', 'session.output_transcript.delta'].includes(event.type)) {
+      if (typeof event.delta !== 'string' || !event.delta) return;
+      const eventKey = event.event_id || `${event.type}:${event.start_ms}:${event.end_ms}:${event.delta}`;
+      if (run.seenTurns.has(eventKey)) return;
+      run.seenTurns.add(eventKey);
+      const role = event.type === 'session.input_transcript.delta' ? 'You' : 'Ava';
+      let caption = run.captions.get(role);
+      if (!caption || event.start_ms - caption.end > 1500 || caption.text.length + event.delta.length > 4000) {
+        caption = { id: `live-${role}-${run.seenTurns.size}`, text: '', end: event.end_ms };
+        run.captions.set(role, caption);
+      }
+      caption.text += event.delta;
+      caption.end = event.end_ms;
+      this.onTranscript({ role, text: caption.text, id: caption.id });
+    } else if (event.type === 'response.event') {
+      const responseEvent = event.event;
+      if (responseEvent?.type === 'response.created') {
+        run.responseActive = true;
+        run.responses += 1;
+        if (run.responses > run.session.maxResponses) { this.onError('The response limit for this practice session has been reached.'); this.stop(); }
+      } else if (responseEvent?.type === 'response.output_item.done' && responseEvent.item?.type === 'function_call') {
+        run.liveCalls.set(responseEvent.item.call_id, responseEvent.item);
+      } else if (responseEvent?.type === 'response.completed') {
+        run.responseActive = false;
+        const calls = [...run.liveCalls.values()];
+        run.liveCalls.clear();
+        for (const call of calls) this.handleTool(run, call);
+        this.continueResponse(run);
+      } else if (['response.failed', 'response.incomplete'].includes(responseEvent?.type)) {
+        run.responseActive = false;
+        run.liveCalls.clear();
+        this.onResearch('');
+        this.onError('Ava’s research response could not finish. Please repeat the request or start a new conversation.');
+      }
+    } else if (event.type === 'error') {
+      this.onError('The voice service reported a problem. End the test and try again if Ava stops responding.');
+      this.stop('error');
     }
   }
 
@@ -170,13 +261,13 @@ export class VoiceClient {
         signal: AbortSignal.any([run.abort.signal, AbortSignal.timeout(call.name === 'luna_plan_journey' ? 45_000 : 10_000)]),
       });
     } catch {
-      result = { output: { status: 'error', fictional: true, primary: null, backup: null, candidates: [], sources: [], uncertainties: ['The resource lookup could not be completed. Do not invent a recommendation.'] } };
+      result = { output: { status: 'error', fictional: run.session?.fictional !== false, primary: null, backup: null, candidates: [], sources: [], uncertainties: ['The resource lookup could not be completed. Do not invent a recommendation.'] } };
     }
     run.pendingTools -= 1;
     if (this.active !== run || run.cancelled) return;
     this.onResult(result.output);
     this.onResearch(result.output.kind === 'transit_journey' ? result.output.status === 'planned' ? 'Luna calculated a journey. Arrival times are estimates.' : result.output.reason : result.output.status === 'error' ? 'Luna could not complete this lookup.' : result.output.status === 'no_match' ? 'No matching listing was found.' : result.output.fictional === false ? 'Luna found published listings or contacts. Call first to confirm the details.' : 'Luna returned the practice records.');
-    this.send(run, { type: 'conversation.item.create', item: { type: 'function_call_output', call_id: call.call_id, output: JSON.stringify(result.output) } });
+    this.send(run, { type: run.session.protocol === 'live' ? 'response.item.create' : 'conversation.item.create', item: { type: 'function_call_output', call_id: call.call_id, output: JSON.stringify(result.output) } });
     run.continuation = true;
     this.continueResponse(run);
   }

@@ -2,12 +2,15 @@ import assert from 'node:assert/strict';
 import test from 'node:test';
 import { VoiceClient } from '../web/src/voice-client.mjs';
 
-function setup({ mediaDevices, fetchImpl } = {}) {
+function setup({ mediaDevices, fetchImpl, protocol = 'realtime', autoStart = true } = {}) {
   const sent = []; const states = []; const errors = []; const transcripts = []; const results = [];
   const channels = []; const tracks = []; const requests = [];
   class Channel extends EventTarget {
     readyState = 'open';
-    send(value) { sent.push(JSON.parse(value)); }
+    send(value) {
+      const event = JSON.parse(value); sent.push(event);
+      if (event.type === 'session.close') this.emit({ type: 'session.closed', reason: 'close_requested' });
+    }
     close() { this.readyState = 'closed'; this.dispatchEvent(new Event('close')); }
     emit(event) { this.dispatchEvent(new MessageEvent('message', { data: JSON.stringify(event) })); }
   }
@@ -17,10 +20,13 @@ function setup({ mediaDevices, fetchImpl } = {}) {
     addTrack() {}
     async createOffer() { return { type: 'offer', sdp: 'v=0\r\nm=audio 9 test\r\n' }; }
     async setLocalDescription(offer) { this.localDescription = offer; }
-    async setRemoteDescription(answer) { assert.equal(answer.type, 'answer'); this.channel.dispatchEvent(new Event('open')); }
+    async setRemoteDescription(answer) {
+      assert.equal(answer.type, 'answer'); this.channel.dispatchEvent(new Event('open'));
+      if (protocol === 'live' && autoStart) this.channel.emit({ type: 'session.started', session: { model: 'gpt-live-1.1' } });
+    }
     close() { this.connectionState = 'closed'; this.onconnectionstatechange?.(); }
   }
-  const session = { id: 'guest-1', token: 'ephemeral-test-capability', answerSdp: 'v=0\r\n', greeting: 'What can I help you with today?', expiresAt: Date.now() + 300_000, maxResponses: 20 };
+  const session = { id: 'guest-1', token: 'ephemeral-test-capability', protocol, answerSdp: 'v=0\r\n', greeting: 'What can I help you with today?', expiresAt: Date.now() + 300_000, maxResponses: 20 };
   const defaultFetch = async (url, options) => {
     requests.push({ url, options });
     if (options.method === 'DELETE') return Response.json({ ended: true, provider_ended: true });
@@ -153,4 +159,59 @@ test('tool continuation waits when a new speech response is active', async (t) =
   assert.equal(s.sent.filter((e) => e.type === 'response.create').length, 1);
   s.channels[0].emit({ type: 'response.done', response: { output: [] } });
   assert.equal(s.sent.filter((e) => e.type === 'response.create').length, 2);
+});
+
+test('Live waits for startup and uses nested output-item tools even with empty lifecycle snapshots', async (t) => {
+  const s = setup({ protocol: 'live', autoStart: false }); t.after(() => s.client.stop());
+  await s.client.start();
+  assert.deepEqual(s.states, ['connecting']);
+  assert.equal(s.sent.length, 0);
+  const channel = s.channels[0];
+  channel.emit({ type: 'session.started' });
+  assert.equal(s.states.at(-1), 'live');
+  assert.equal(s.sent.length, 0); // Startup greeting is server-configured, not response.create.
+  const emit = (event) => channel.emit({ type: 'response.event', delegation_id: 'delegation-1', event });
+  emit({ type: 'response.created', response: { id: 'response-1', output: [] } });
+  emit({ type: 'response.function_call_arguments.done', ...toolCall });
+  assert.equal(s.requests.filter((r) => r.url.endsWith('/tools')).length, 0);
+  emit({ type: 'response.output_item.done', item: toolCall });
+  emit({ type: 'response.completed', response: { output: [] } });
+  await tick();
+  const result = s.sent.find((e) => e.type === 'response.item.create');
+  assert.equal(result.item.call_id, toolCall.call_id);
+  assert.equal(JSON.parse(result.item.output).sources[0].source_id, 'fixture-meal-a-v1');
+  assert.equal(s.sent.at(-1).type, 'response.create');
+  emit({ type: 'response.output_item.done', item: toolCall });
+  emit({ type: 'response.completed', response: { output: [] } });
+  await tick();
+  assert.equal(s.requests.filter((r) => r.url.endsWith('/tools')).length, 1);
+  await s.client.stop();
+  assert(s.sent.some((e) => e.type === 'session.close'));
+  assert(s.tracks.every((track) => track.stopped));
+  assert.equal(s.channels[0].readyState, 'closed');
+  assert.equal(s.results.at(-1), null);
+});
+
+test('Live captions accumulate both speakers independently and deduplicate delivered fragments', async (t) => {
+  const s = setup({ protocol: 'live' }); t.after(() => s.client.stop());
+  await s.client.start();
+  const channel = s.channels[0];
+  channel.emit({ type: 'session.input_transcript.delta', event_id: 'in-1', delta: 'I need', start_ms: 100, end_ms: 300 });
+  channel.emit({ type: 'session.output_transcript.delta', event_id: 'out-1', delta: 'Sure.', start_ms: 300, end_ms: 400 });
+  const fragment = { type: 'session.input_transcript.delta', event_id: 'in-2', delta: ' a meal.', start_ms: 350, end_ms: 800 };
+  channel.emit(fragment); channel.emit(fragment);
+  assert.equal(s.transcripts.length, 3);
+  assert.equal(s.transcripts[0].id, s.transcripts[2].id);
+  assert.equal(s.transcripts[2].text, 'I need a meal.');
+  assert.equal(s.transcripts[1].role, 'Ava');
+});
+
+test('Live backend failure never executes partial function items or fabricates a result', async (t) => {
+  const s = setup({ protocol: 'live' }); t.after(() => s.client.stop());
+  await s.client.start();
+  s.channels[0].emit({ type: 'response.event', event: { type: 'response.output_item.done', item: toolCall } });
+  s.channels[0].emit({ type: 'response.event', event: { type: 'response.failed' } });
+  await tick();
+  assert.equal(s.requests.filter((r) => r.url.endsWith('/tools')).length, 0);
+  assert(s.errors.some((error) => error.includes('could not finish')));
 });

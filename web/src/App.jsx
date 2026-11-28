@@ -79,7 +79,9 @@ export default function App() {
       audioElement: audioRef.current,
       onState: (next) => { setStatus(next); if (['connecting', 'ended', 'error'].includes(next)) setTurns([]); if (next !== 'live') setAudioBlocked(false); },
       onError: setError,
-      onTranscript: (turn) => setTurns((previous) => [...previous, turn].slice(-60)),
+      onTranscript: (turn) => setTurns((previous) => (previous.some((entry) => entry.id === turn.id)
+        ? previous.map((entry) => entry.id === turn.id ? turn : entry)
+        : [...previous, turn]).slice(-60)),
       onResult: setResult,
       onResearch: setResearch,
       onAudioBlocked: setAudioBlocked,

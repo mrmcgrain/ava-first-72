@@ -1,0 +1,76 @@
+{
+  "checked_at": "2026-11-27T20:04:22-07:00",
+  "requested_change": "Replace original mini Realtime default with current GPT-Live",
+  "models": {
+    "voice": "gpt-live-1.1",
+    "backend": "gpt-6-sol",
+    "voice_name": "marin"
+  },
+  "access": {
+    "models_list_contains_both_live_versions": true,
+    "backend_model_available": true,
+    "existing_authorized_key_reused": true
+  },
+  "automated_checks": {
+    "focused_before_final_close_change": {
+      "passed": 32,
+      "failed": 0,
+      "skipped": 0
+    },
+    "local_full_suite": {
+      "total": 83,
+      "passed": 79,
+      "failed": 0,
+      "skipped": 4,
+      "skip_reason": "Optional PostgreSQL integration URLs not configured"
+    },
+    "focused_after_final_close_change": {
+      "passed": 18,
+      "failed": 0,
+      "skipped": 0
+    },
+    "javascript_syntax": true,
+    "production_browser_build": true,
+    "deployment_shell_syntax": true
+  },
+  "local_provider_browser": {
+    "transport": "real WebRTC",
+    "input": "fictional typed user messages with silent synthetic microphone",
+    "voice_model_reported": "gpt-live-1.1",
+    "backend_model_reported": "gpt-6-sol",
+    "provider_errors": [],
+    "actual_tool_calls": 3,
+    "backend_completed_responses": 5,
+    "primary": "demo-meal-a",
+    "source_ids": [
+      "fixture-meal-a-v1",
+      "fixture-meal-b-v1"
+    ],
+    "spoken_facts_observed": [
+      "fictional practice disclosure",
+      "Practice Table A",
+      "12:30 intake cutoff on test clock",
+      "no photo ID required",
+      "meal supply unknown",
+      "travel not calculated"
+    ],
+    "received_audio_rtp_bytes": 279680,
+    "end": {
+      "provider_hangup_confirmed": true,
+      "session_closed_event_observed": false,
+      "peer_closed": true,
+      "track_ended": true,
+      "transcript_and_findings_cleared": true,
+      "local_storage_entries": 0,
+      "session_storage_entries": 0
+    },
+    "note": "Extended graceful close to five seconds after this run; hosted verification will check the final client."
+  },
+  "hosted": {
+    "status": "pending checked-build deployment"
+  },
+  "limits": [
+    "No human microphone, audible quality or natural interruption acceptance claimed",
+    "No provider intake, availability or referral suitability verification"
+  ]
+}

@@ -1,5 +1,7 @@
 # Browser voice and Luna lookup
 
+November 27 voice update: the default is now `gpt-live-1.1` with `gpt-6-sol` for delegated reasoning and the existing Luna tools. See the [current GPT-Live protocol and operations guide](../live-voice.md). The Realtime event flow described below remains available only through explicit `OPENAI_VOICE_API=realtime` rollback. Resource gates, source policies and guest cleanup still apply to both paths.
+
 November 21 catalog update: the production lookup now uses real, dated 211 Arizona records behind a meals-only gate. It returns call-first leads without asserting eligibility or opening status. Meeting rows are staged and disabled. Synthetic screening and the fixed test clock below remain fixture-mode behavior. See [catalog operations](../catalog-import.md).
 
 ## Implemented behavior
@@ -29,7 +31,7 @@ Only `response.done` triggers completed function execution. Waiting for the pare
 
 - `src/server.mjs` binds to `127.0.0.1:3072`, loads the selected catalog, creates Luna and voice services, and closes active remote calls on shutdown.
 - `src/config.mjs` reads `OPENAI_API_KEY` or the authorized `OPENAI_API_KEY_FILE`, `PORT`, `OPENAI_REALTIME_MODEL`, `CATALOG_BACKEND`, optional `DATABASE_URL`, optional `AVA_DEV_ORIGIN`, trusted HTTPS `AVA_PUBLIC_ORIGIN` and full-commit `AVA_RELEASE_SHA`.
-- Default voice model: `gpt-realtime-2.1-mini`; output voice: `marin`; transcription model: `gpt-4o-mini-transcribe`; server VAD with interruption support.
+- Default voice model: `gpt-live-1.1`; output voice: `marin`; delegated backend: `gpt-6-sol`. Live provides transcript deltas and full-duplex conversation. Explicit Realtime rollback defaults to `gpt-realtime-2.1` with `gpt-4o-mini-transcribe` and server VAD.
 - Model output limit: 1,000 tokens including audio. Prompt requests at most 70 spoken words per turn. Default session duration: 300 seconds; maximum two concurrent sessions; four creation attempts per fifteen minutes; eight unique tools and twenty browser-observed model responses per session.
 - `fixtures/resources.json` contains one meals category and two authored fictional providers, reviewed for this synthetic scenario only.
 - `prisma/schema.prisma` contains only Category, Resource and ResourceCategory. `src/resources/prisma-catalog.mjs` validates a separate Ava database name and catalog metadata. No caller/history schema exists.

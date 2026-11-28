@@ -5,6 +5,15 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { readConfig } from '../src/config.mjs';
 
+test('Live is the default even with a leftover mini setting; Realtime rollback is explicit', () => {
+  const config = readConfig({ OPENAI_REALTIME_MODEL: 'gpt-realtime-2.1-mini' });
+  assert.equal(config.voiceApi, 'live');
+  assert.equal(config.model, 'gpt-live-1.1');
+  assert.equal(config.backendModel, 'gpt-6-sol');
+  assert.equal(readConfig({ OPENAI_VOICE_API: 'realtime' }).model, 'gpt-realtime-2.1');
+  assert.throws(() => readConfig({ OPENAI_VOICE_API: 'unknown' }), /OPENAI_VOICE_API/);
+});
+
 test('external credential is read without modifying its file or importing unrelated settings', async (t) => {
   const dir = await mkdtemp(join(tmpdir(), 'ava-credential-test-'));
   t.after(() => rm(dir, { recursive: true, force: true }));

@@ -2,6 +2,9 @@
 
 ## Unreleased
 
+### Changed
+- 2026-11-27: Switched Ava’s default voice connection to GPT-Live `gpt-live-1.1` with `gpt-6-sol` for delegated Luna tools, separate conversation/backend prompts, streaming captions, constrained frontend events and Live shutdown. Kept explicit full Realtime rollback and existing resource/transit gates.
+
 ### Added
 
 - 2026-11-21: Added optional private OpenTripPlanner/Valley Metro bus journeys through Ava, including session-scoped location confirmation, current resource-gate checks, walking limits and specific entrances, fresh GTFS updates with scheduled fallback, source-backed route cards and deterministic comparison against caller-confirmed intake deadlines with a ten-minute buffer. Added pinned regional graph build tooling, a prepared isolated routing service, public-landmark geocoding limits and 12 transit regression tests.

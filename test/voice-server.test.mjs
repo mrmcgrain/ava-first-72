@@ -10,7 +10,7 @@ import { createSessionService } from '../src/voice/sessions.mjs';
 const offer = 'v=0\r\no=fictional\r\nm=audio 9 UDP/TLS/RTP/SAVPF 111\r\n';
 const args = { needs: ['food'], origin: { description: 'Civic Space Park', confidence: 'caller_reported' }, constraints: { age: 35, has_photo_id: false } };
 const event = { name: 'luna_search_resources', call_id: 'call-meal-1', arguments: JSON.stringify(args) };
-const config = { apiKey: 'server-only-test-placeholder', model: 'gpt-realtime-2.1-mini', scenarioTime: '2026-11-20T11:00:00-07:00', sessionTtlMs: 300000, maxTools: 8, maxResponses: 20 };
+const config = { apiKey: 'server-only-test-placeholder', model: 'gpt-realtime-2.1', scenarioTime: '2026-11-20T11:00:00-07:00', sessionTtlMs: 300000, maxTools: 8, maxResponses: 20 };
 
 async function setup(overrides = {}) {
   const requests = [];

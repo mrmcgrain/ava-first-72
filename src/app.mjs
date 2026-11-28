@@ -35,6 +35,7 @@ export function createApp({ sessions, config, catalogKind, catalogSummary = null
   app.get('/api/health', (req, res) => res.json({
     status: 'ok', project: 'ava-first-72', fictional: config.fictional !== false, voice_configured: Boolean(config.apiKey),
     release: config.releaseSha || 'local',
+    voice: { api: config.voiceApi || 'realtime', model: config.model, backend_model: config.voiceApi === 'live' ? config.backendModel : null },
     catalog: catalogKind, catalog_summary: catalogSummary, scenario_time: config.scenarioTime,
     capabilities: {...capabilities,public_contacts:capabilities.public_contacts && config.fictional === false,routing:Boolean(config.transitEnabled) && config.fictional === false},
     limits: { session_seconds: config.sessionTtlMs / 1000, unique_tool_calls: config.maxTools, responses: config.maxResponses },

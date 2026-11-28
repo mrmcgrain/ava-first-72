@@ -23,7 +23,7 @@ import { randomBytes } from 'node:crypto';
 import { spawnSync } from 'node:child_process';
 const key = parseEnv(readFileSync(process.argv[2], 'utf8')).OPENAI_API_KEY?.trim();
 if (!key || !/^[A-Za-z0-9_-]+$/.test(key)) throw new Error('Authorized OpenAI key is missing or malformed.');
-writeFileSync('/etc/ava-first-72/runtime.env', `OPENAI_API_KEY=${key}\nPORT=3072\nCATALOG_BACKEND=fixture\nAVA_PUBLIC_ORIGIN=https://receptionist.nullcorp.dev\nOPENAI_REALTIME_MODEL=gpt-realtime-2.1-mini\n`, { mode: 0o600 });
+writeFileSync('/etc/ava-first-72/runtime.env', `OPENAI_API_KEY=${key}\nPORT=3072\nCATALOG_BACKEND=fixture\nAVA_PUBLIC_ORIGIN=https://receptionist.nullcorp.dev\nOPENAI_VOICE_API=live\nOPENAI_LIVE_MODEL=gpt-live-1.1\nOPENAI_BACKEND_MODEL=gpt-6-sol\n`, { mode: 0o600 });
 chmodSync('/etc/ava-first-72/runtime.env', 0o600);
 if (!existsSync('/etc/ava-first-72/testing.htpasswd')) {
   const password = randomBytes(24).toString('base64url');

@@ -11,6 +11,8 @@ export function readConfig(env = process.env) {
   }
   const port = Number(env.PORT || 3072);
   if (!Number.isInteger(port) || port < 1 || port > 65535) throw new Error('PORT must be a valid local port.');
+  const voiceApi = env.OPENAI_VOICE_API || 'live';
+  if (!['live', 'realtime'].includes(voiceApi)) throw new Error('OPENAI_VOICE_API must be live or realtime.');
   const catalogBackend = env.CATALOG_BACKEND || 'fixture';
   if (!['fixture', 'postgres', '211-postgres'].includes(catalogBackend)) throw new Error('CATALOG_BACKEND must be fixture, postgres or 211-postgres.');
   let publicOrigin = '';
@@ -34,7 +36,9 @@ export function readConfig(env = process.env) {
   return {
     apiKey,
     port,
-    model: env.OPENAI_REALTIME_MODEL || 'gpt-realtime-2.1-mini',
+    voiceApi,
+    model: voiceApi === 'live' ? env.OPENAI_LIVE_MODEL || 'gpt-live-1.1' : env.OPENAI_REALTIME_MODEL || 'gpt-realtime-2.1',
+    backendModel: env.OPENAI_BACKEND_MODEL || 'gpt-6-sol',
     catalogBackend,
     databaseUrl: env.DATABASE_URL,
     fictional: catalogBackend !== '211-postgres',

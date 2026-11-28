@@ -1,0 +1,73 @@
+import { PublicError } from './realtime.mjs';
+import { searchTool } from './tools.mjs';
+import { journeyTool } from '../routing/contracts.mjs';
+import { GREETING } from './prompt.mjs';
+import { buildLiveInstructions, buildLiveBackendInstructions } from './live-prompt.mjs';
+
+const SESSIONS_URL = 'https://api.openai.com/v1/live/sessions';
+const validId = (id) => typeof id === 'string' && /^[A-Za-z0-9_-]{1,256}$/.test(id);
+
+export function liveSessionConfig({ model = 'gpt-live-1.1', backendModel = 'gpt-6-sol', scenarioTime, fictional = true, transitEnabled = false }, safetyId) {
+  const options = { fictional, transitEnabled };
+  return {
+    model,
+    store: false,
+    safety_identifier: safetyId,
+    instructions: buildLiveInstructions(options),
+    input: [{ type: 'message', role: 'developer', content: [{ type: 'input_text', text: `Speak first. Say exactly: "${GREETING}" Then listen to the caller.` }] }],
+    audio: { output: { voice: 'marin' } },
+    client: { data_channel: { allowed_client_events: ['response.item.create', 'response.create', 'session.close'] } },
+    delegation: {
+      type: 'responses',
+      responses: {
+        model: backendModel,
+        instructions: buildLiveBackendInstructions(scenarioTime, options),
+        tools: [searchTool, ...(!fictional && transitEnabled ? [journeyTool] : [])].map((tool) => ({ ...tool, strict: false })),
+        tool_choice: 'auto',
+        parallel_tool_calls: false,
+        max_output_tokens: 3000,
+        reasoning: { effort: 'low' },
+      },
+    },
+  };
+}
+
+export function createLiveProvider({ apiKey, fetchImpl = fetch, setupTimeoutMs = 20_000, ...config }) {
+  return Object.freeze({
+    async open(sdp, safetyId) {
+      if (!apiKey) throw new PublicError(503, 'voice_not_configured', 'OpenAI voice is not configured on this server.');
+      let response;
+      try {
+        response = await fetchImpl(SESSIONS_URL, {
+          method: 'POST',
+          headers: { Authorization: `Bearer ${apiKey}`, 'Content-Type': 'application/json' },
+          body: JSON.stringify({ session: liveSessionConfig(config, safetyId), transport: { type: 'webrtc', sdp } }),
+          signal: AbortSignal.timeout(setupTimeoutMs),
+        });
+      } catch { throw new PublicError(502, 'provider_unreachable', 'The voice service could not be reached. Try again.'); }
+      if (!response.ok) {
+        await response.body?.cancel().catch(() => {});
+        throw new PublicError(502, 'provider_rejected', 'The voice service could not start this test. Check server configuration or API access.');
+      }
+      let result;
+      try { result = await response.json(); } catch { /* Expose no upstream body. */ }
+      const callId = result?.session?.id;
+      const answerSdp = result?.transport?.sdp;
+      if (!validId(callId) || result?.transport?.type !== 'webrtc' || typeof answerSdp !== 'string' || !answerSdp.startsWith('v=0') || answerSdp.length > 65536) {
+        if (validId(callId)) await this.hangup(callId);
+        throw new PublicError(502, 'invalid_provider_response', 'The voice service returned an incomplete connection.');
+      }
+      return { answerSdp, callId, protocol: 'live' };
+    },
+    async hangup(callId) {
+      if (!validId(callId)) return false;
+      try {
+        const response = await fetchImpl(`${SESSIONS_URL}/${encodeURIComponent(callId)}/hangup`, {
+          method: 'POST', headers: { Authorization: `Bearer ${apiKey}` }, signal: AbortSignal.timeout(5000),
+        });
+        await response.body?.cancel().catch(() => {});
+        return response.ok || response.status === 404;
+      } catch { return false; }
+    },
+  });
+}

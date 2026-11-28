@@ -3,6 +3,7 @@ import { createApp } from './app.mjs';
 import { createLuna } from './luna/search.mjs';
 import { loadFixtureCatalog } from './resources/catalog.mjs';
 import { createRealtimeProvider } from './voice/realtime.mjs';
+import { createLiveProvider } from './voice/live.mjs';
 import { createSessionService } from './voice/sessions.mjs';
 import { createKnowledgeService } from './knowledge.mjs';
 import { readFile } from 'node:fs/promises';
@@ -25,7 +26,7 @@ if (config.transitEnabled) {
   journeyPlanner = createJourneyPlanner({ luna, manifest, engineUrl: config.transitUrl, feeds, geocoder: createGeocoder({bounds:manifest.bounds,endpoint:config.geocoderUrl}) });
   feedBridge = await startTransitFeedBridge(feeds);
 }
-const provider = createRealtimeProvider(config);
+const provider = config.voiceApi === 'live' ? createLiveProvider(config) : createRealtimeProvider(config);
 const sessions = createSessionService({ ...config, provider, luna, journeyPlanner });
 const knowledge = createKnowledgeService({ catalog, config });
 const app = createApp({ sessions, config, catalogKind: catalog.kind, catalogSummary: catalog.summary, knowledge });

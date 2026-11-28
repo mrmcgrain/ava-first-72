@@ -46,7 +46,7 @@ export function createSessionService({ provider, luna, journeyPlanner, transitEn
         entry.timer = setTimeout(() => { discard(entry).catch(() => {}); }, sessionTtlMs);
         entry.timer.unref?.();
         sessions.set(id, entry);
-        return { id, token, answerSdp: connection.answerSdp, greeting: GREETING, expiresAt, maxResponses };
+        return { id, token, answerSdp: connection.answerSdp, protocol: connection.protocol || 'realtime', fictional, greeting: GREETING, expiresAt, maxResponses };
       } finally { starting -= 1; }
     },
 
