@@ -73,7 +73,7 @@ jobs:
     timeout-minutes: 10
     environment:
       name: testing
-      url: https://receptionist.nullcorp.dev/ava-first-72/
+      url: https://projects.nullcorp.dev/ava-first-72/
     env:
       VPS_HOST: ${{ secrets.VPS_HOST }}
       VPS_USER: ${{ secrets.VPS_USER }}
@@ -101,7 +101,7 @@ jobs:
         run: |
           set -euo pipefail
           code=$(curl --silent --show-error --max-time 20 -o /dev/null -w '%{http_code}' \
-            https://receptionist.nullcorp.dev/ava-first-72/api/health)
+            https://projects.nullcorp.dev/ava-first-72/api/health)
           test "$code" = 401
       - name: Remove deployment key
         if: always()

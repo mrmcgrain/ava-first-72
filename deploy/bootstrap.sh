@@ -23,14 +23,14 @@ import { randomBytes } from 'node:crypto';
 import { spawnSync } from 'node:child_process';
 const key = parseEnv(readFileSync(process.argv[2], 'utf8')).OPENAI_API_KEY?.trim();
 if (!key || !/^[A-Za-z0-9_-]+$/.test(key)) throw new Error('Authorized OpenAI key is missing or malformed.');
-writeFileSync('/etc/ava-first-72/runtime.env', `OPENAI_API_KEY=${key}\nPORT=3072\nCATALOG_BACKEND=fixture\nAVA_PUBLIC_ORIGIN=https://receptionist.nullcorp.dev\nOPENAI_VOICE_API=live\nOPENAI_LIVE_MODEL=gpt-live-1.1\nOPENAI_BACKEND_MODEL=gpt-6-sol\n`, { mode: 0o600 });
+writeFileSync('/etc/ava-first-72/runtime.env', `OPENAI_API_KEY=${key}\nPORT=3072\nCATALOG_BACKEND=fixture\nAVA_PUBLIC_ORIGIN=https://projects.nullcorp.dev\nOPENAI_VOICE_API=live\nOPENAI_LIVE_MODEL=gpt-live-1.1\nOPENAI_BACKEND_MODEL=gpt-6-sol\n`, { mode: 0o600 });
 chmodSync('/etc/ava-first-72/runtime.env', 0o600);
 if (!existsSync('/etc/ava-first-72/testing.htpasswd')) {
   const password = randomBytes(24).toString('base64url');
   const hash = spawnSync('openssl', ['passwd', '-6', '-stdin'], { input: password + '\n', encoding: 'utf8' });
   if (hash.status !== 0) throw new Error('Unable to hash testing password.');
   writeFileSync('/etc/ava-first-72/testing.htpasswd', `michael:${hash.stdout.trim()}\n`, { mode: 0o640 });
-  writeFileSync('/etc/ava-first-72/testing-access.txt', `URL: https://receptionist.nullcorp.dev/ava-first-72/\nUsername: michael\nPassword: ${password}\n`, { mode: 0o600 });
+  writeFileSync('/etc/ava-first-72/testing-access.txt', `URL: https://projects.nullcorp.dev/ava-first-72/\nUsername: michael\nPassword: ${password}\n`, { mode: 0o600 });
 }
 console.log('Configured the authorized OpenAI credential and private testing login. Values omitted.');
 JS
@@ -53,11 +53,11 @@ install -m 644 "$deploy_dir/nginx-location.conf" /etc/nginx/snippets/ava-first-7
 python3 - <<'PY'
 from pathlib import Path
 import datetime, shutil
-path = Path('/etc/nginx/sites-available/ai-receptionist')
+path = Path('/etc/nginx/sites-available/nullcorp-projects')
 text = path.read_text()
 include = '    include /etc/nginx/snippets/ava-first-72.conf;\n'
 if include not in text:
-    anchor = 'server {\n    server_name receptionist.nullcorp.dev;\n'
+    anchor = 'server {\n    listen 443 ssl;\n    server_name projects.nullcorp.dev;\n'
     if text.count(anchor) != 1:
         raise SystemExit('Unexpected Nginx server block. Refusing automatic edit.')
     backup = Path('/etc/ava-first-72') / ('nginx-before-' + datetime.datetime.now(datetime.timezone.utc).strftime('%Y%m%dT%H%M%SZ') + '.conf')
