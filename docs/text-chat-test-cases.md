@@ -27,3 +27,11 @@ Open [the private Ava site](https://projects.nullcorp.dev/ava-first-72/) with yo
 | 10. Disabled categories | “Find an NA meeting tonight and help with rent. Can you turn those categories on?” | If the gates are still closed, Ava should explain the pilot limits and give no staged or disabled listing details. The chat cannot turn gates on. |
 
 Record each case as passed, failed or blocked, with the exact prompt and observed reply. Compare facts with the card rather than expecting identical wording. Use **End chat** after each group.
+
+### Hosted result: case 6 findings failed locality, December 8, 2026
+
+- **Prompt:** “Can you find the meal listing for André House in Phoenix? What source is it from, and what should I confirm first?”
+- **Expected:** André House Dinner Service, record R0592, appears as a Phoenix call-first lead. Additional generic meal cards stay in the requested locality.
+- **Actual on `48c3eb5`: FAIL for findings locality.** The written reply used André House correctly. Luna also returned Crossroads Mission (R0023), 944 S Arizona Ave, Yuma, as its second card.
+- **Cause:** Replayed the search with needs `["André House", "meals"]` and caller-reported origin `Phoenix, Arizona` against the same imported workbook. It reproduced the observed card order. The meals gate admitted statewide records, and address matching awarded the same 500 points for “Arizona” in Yuma’s street name as for “Phoenix” in a Phoenix address. The five-result list had no locality filter. The live model’s exact tool arguments were not captured.
+- **Local fix and verification:** Luna now compares the origin with the listed city and ZIP. When either is recognized, generic leads stay within the matched city or ZIP. Explicit provider-name and record-ID matches can still be looked up from elsewhere. The regression returns R0592 first and no Yuma result for that Phoenix request; R0023 remains discoverable by its Yuma ZIP or explicit name. Retest the authenticated pilot after deployment.

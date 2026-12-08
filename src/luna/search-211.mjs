@@ -4,6 +4,12 @@ const contains = (text, phrase) => Boolean(phrase) && ` ${text} `.includes(` ${p
 const ignored = new Set(['i','a','an','the','need','needs','help','with','for','to','in','near','me','my','please','some','at','and','of','can','get','find','would','like','am','im','today']);
 const tokens = (s) => normalize(s).split(' ').filter((w) => w && !ignored.has(w));
 
+function addressLocality(address) {
+  // Imported addresses end in City, County, AZ, ZIP (optionally ZIP+4).
+  const match = String(address || '').match(/,\s*([^,]+),\s*[^,]+,\s*AZ,?\s+(\d{5})(?:-\d{4})?\s*$/i);
+  return match ? { city: normalize(match[1]), zip: match[2] } : {};
+}
+
 export async function search211({ snapshot, request, routePlanner, at }) {
   const exportsById = new Map(snapshot.exports.map((e) => [e.id, e]));
   const memberships = new Map(snapshot.resources.map((r) => [r.id, []]));
@@ -17,7 +23,13 @@ export async function search211({ snapshot, request, routePlanner, at }) {
     const gates = matched.filter((g) => enabled.has(g.key)).map((g) => g.key);
     return { need, normalized, words: tokens(need), gates, blocked: matched.length > 0 && gates.length === 0, categories: [...new Set(matched.filter((g) => enabled.has(g.key)).flatMap((g) => g.exports))] };
   });
-  const location = tokens(request.origin.description).filter((t) => t.length > 2 && !['unknown', 'reported', 'location', 'street', 'avenue', 'road'].includes(t));
+  const localities = new Map(snapshot.resources.map((record) => [record.id, addressLocality(record.address)]));
+  const origin = request.origin.confidence === 'caller_reported' ? normalize(request.origin.description) : '';
+  const originZip = origin.split(' ').find((word) => /^\d{5}$/.test(word));
+  const originCities = [...new Set([...localities.values()].map(({ city }) => city))]
+    .filter((city) => contains(origin, city))
+    .sort((a, b) => b.length - a.length);
+  const originCity = originCities[0];
   const matchedNeeds = new Set();
   const ranked = [];
   for (const record of snapshot.resources) {
@@ -25,6 +37,9 @@ export async function search211({ snapshot, request, routePlanner, at }) {
     const groups = [...new Set(memberships.get(record.id).map((m) => m.export_id))];
     const name = normalize(record.name);
     const content = normalize([record.name, record.description, record.eligibility_text, record.intake_text].join(' '));
+    const { city, zip } = localities.get(record.id);
+    const zipMatches = Boolean(originZip && originZip === zip);
+    const cityMatches = Boolean(originCity && originCity === city);
     let score = 0;
     for (const search of searches) {
       if (search.blocked) continue;
@@ -33,6 +48,9 @@ export async function search211({ snapshot, request, routePlanner, at }) {
       const textMatch = search.gates.length > 0 && search.words.length > 0 && search.words.every((w) => contains(content, w));
       const nameLookup = search.words.length > 1 && contains(name, search.normalized);
       if (!exactId && !categoryMatch && !textMatch && !nameLookup) continue;
+      // An explicitly named provider can be looked up from elsewhere. Generic
+      // leads should stay within the recognized city or ZIP, without backfill.
+      if ((originCity || originZip) && !cityMatches && !zipMatches && !exactId && !nameLookup) continue;
       matchedNeeds.add(search.need);
       score += exactId ? 100000 : 0;
       score += nameLookup ? 10000 : 0;
@@ -40,11 +58,8 @@ export async function search211({ snapshot, request, routePlanner, at }) {
       score += search.words.reduce((sum, word) => sum + (contains(name, word) ? 40 : 0) + (contains(content, word) ? 8 : 0), 0);
     }
     if (!score) continue;
-    const address = normalize(record.address);
-    const zip = location.find((w) => /^\d{5}$/.test(w) && contains(address, w));
-    const locationWords = location.filter((w) => contains(address, w));
-    const locationScore = zip ? 4000 : locationWords.length * 500;
-    ranked.push({ record, groups, score: score + locationScore, locationMatch: zip ? 'address_zip_text' : locationWords.length ? 'address_text' : 'unconfirmed' });
+    const locationScore = zipMatches ? 4000 : cityMatches ? 500 : 0;
+    ranked.push({ record, groups, score: score + locationScore, locationMatch: zipMatches ? 'address_zip_text' : cityMatches ? 'address_text' : 'unconfirmed' });
   }
   ranked.sort((a,b) => b.score - a.score || a.record.id.localeCompare(b.record.id));
   // Keep each voice tool result bounded while searching every imported row.
@@ -64,7 +79,7 @@ export async function search211({ snapshot, request, routePlanner, at }) {
     enabled_gates: [...enabled],
     gated_needs: searches.filter((s) => s.blocked || !matchedNeeds.has(s.need)).map((s) => s.need),
     unmatched_needs: request.needs.filter((need) => !matchedNeeds.has(need)),
-    search_summary: { catalog_resources: snapshot.resources.length, enabled_resources: allowed.size, matching_resources: ranked.length, returned_resources: candidates.length, limit: 5, ranking: 'Enabled service gates first, then need/category and keyword relevance, with matching address text preferred. No distance or service-area calculation.' },
+    search_summary: { catalog_resources: snapshot.resources.length, enabled_resources: allowed.size, matching_resources: ranked.length, returned_resources: candidates.length, limit: 5, ranking: 'Enabled service gates first. Generic leads match the recognized caller-reported city or ZIP when available. Explicit provider matches may be outside that locality. No distance or service-area calculation.' },
     sources: candidates.map((c) => ({ record_id: c.id, source_id: c.source.id, ...c.source, review_status: c.review_status, reviewed_at: null })),
     candidates, excluded: [], primary: null, backup: null,
     call_first: callable[0] ? { record_id: callable[0].id, source_id: callable[0].source.id, basis: 'Imported listing to contact for confirmation. Eligibility, availability and travel are unverified.' } : null,
@@ -75,7 +90,7 @@ export async function search211({ snapshot, request, routePlanner, at }) {
     uncertainties: [
       `These are real 211 Arizona listings downloaded ${snapshot.downloaded_at}, not provider-verified referrals. Call first to confirm.`,
       'Published hours are quoted text. Open-now status, eligibility and current availability have not been verified.',
-      'Location ranking uses address text only. Service area and travel feasibility are unverified.',
+      'Location matching uses the listed city and ZIP. Service area and travel feasibility are unverified.',
       `Only these service gates are enabled: ${[...enabled].join(', ') || 'none'}. Other stored services are unavailable through Luna until their gate is enabled. Mixed-service listings may only be discussed for the enabled service scope.`,
       snapshot.coverage, routing.reason,
       ...(!candidates.length ? ['No matching listing was found in the downloaded guides. This is not a search of the complete live 211 directory.'] : []),

@@ -56,6 +56,26 @@ test('each downloaded export can be searched when explicitly enabled',async()=>{
   }
 });
 
+test('Phoenix meal lookup does not treat Arizona Avenue in Yuma as a local address', async () => {
+  const luna = service(['meals']);
+  const search = (needs, description) => luna.searchResources({
+    ...input(needs), origin: { description, confidence: 'caller_reported' },
+  });
+  const phoenix = await search(['André House', 'meals'], 'Phoenix, Arizona');
+  assert.equal(phoenix.candidates[0].id, 'R0592');
+  assert(phoenix.candidates.every((candidate) => candidate.address.includes(', Phoenix,')));
+  assert(!phoenix.sources.some((source) => source.record_id === 'R0023'));
+  assert.notEqual(phoenix.alternate_call_first?.record_id, 'R0023');
+
+  const yumaZip = await search(['meals'], '85364');
+  assert(yumaZip.candidates.some((candidate) => candidate.id === 'R0023'));
+  assert(yumaZip.candidates.every((candidate) => candidate.screening.location_match === 'address_zip_text'));
+
+  const namedOutsideCity = await search(['Crossroads Mission'], 'Phoenix, Arizona');
+  const crossroads = namedOutsideCity.candidates.find((candidate) => candidate.id === 'R0023');
+  assert.equal(crossroads?.screening.location_match, 'unconfirmed');
+});
+
 test('real-catalog voice configuration uses source attribution, live time and gate rules',()=>{
   const config=readConfig({CATALOG_BACKEND:'211-postgres'});
   assert.equal(config.fictional,false);assert.equal(config.scenarioTime,null);
