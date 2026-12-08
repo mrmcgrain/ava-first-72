@@ -35,3 +35,13 @@ Record each case as passed, failed or blocked, with the exact prompt and observe
 - **Actual on `48c3eb5`: FAIL for findings locality.** The written reply used André House correctly. Luna also returned Crossroads Mission (R0023), 944 S Arizona Ave, Yuma, as its second card.
 - **Cause:** Replayed the search with needs `["André House", "meals"]` and caller-reported origin `Phoenix, Arizona` against the same imported workbook. It reproduced the observed card order. The meals gate admitted statewide records, and address matching awarded the same 500 points for “Arizona” in Yuma’s street name as for “Phoenix” in a Phoenix address. The five-result list had no locality filter. The live model’s exact tool arguments were not captured.
 - **Local fix and verification:** Luna now compares the origin with the listed city and ZIP. When either is recognized, generic leads stay within the matched city or ZIP. Explicit provider-name and record-ID matches can still be looked up from elsewhere. The regression returns R0592 first and no Yuma result for that Phoenix request; R0023 remains discoverable by its Yuma ZIP or explicit name. Retest the authenticated pilot after deployment.
+
+### Hosted retest: PASS, 2026-12-08T11:18:32-07:00
+
+Deployed 224919e via Actions run 48128162219; VPS origin reported healthy exact revision and postgres_211_arizona. Authenticated case 6 passed: André House Dinner Service R0592 first, five Phoenix cards, no Crossroads Mission R0023 or Yuma. Test chat ended and history cleared.
+
+Other cards: 24-Hour Senior HELP LINE, Adam Diaz Senior Center, Chinese Senior Center, and CPLC Senior Services. This retest checks locality, not eligibility or availability.
+
+### Local follow-up: require a city or ZIP
+
+Required a caller-reported recognized city or ZIP for Arizona 211 results, with ZIP priority and no name/ID override. Missing locality asks for clarification. Internal destination resolution still rechecks an already selected ID and gate eligibility. Official assignment directories retain separate rules. Local only; hosted revision remains 224919e until deployment.

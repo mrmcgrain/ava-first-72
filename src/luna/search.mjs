@@ -38,8 +38,14 @@ export function createLuna({ catalog, scenarioTime = '2026-11-20T11:00:00-07:00'
     async resolveJourneyDestination(id) {
       // Reapply the current gates and review holds instead of trusting a model
       // address or an earlier snapshot. Fictional destinations never route.
-      const result = await this.searchResources({ needs: [id], origin: { description: 'unknown', confidence: 'unknown' }, constraints: {} });
-      return result.fictional === false ? result.candidates.find((record) => record.id === id) || null : null;
+      const request = searchRequestSchema.parse({ needs: [id], origin: { description: 'unknown', confidence: 'unknown' }, constraints: {} });
+      const snapshot = await catalog.snapshot();
+      if (snapshot.fictional !== false) return null;
+      const result = await search211({ snapshot, request, routePlanner, at: now(), destinationLookup: true });
+      const resource = result.candidates.find((record) => record.id === id);
+      if (resource || !catalog.contactInventory) return resource || null;
+      const inventory = await catalog.contactInventory().catch(() => ({status:'unavailable',records:[],gates:[]}));
+      return searchPublicContacts(inventory, request).candidates.find((record) => record.id === id) || null;
     },
     /** @param {import('./contracts.mjs').ResourceSearchRequest} input */
     async searchResources(input) {

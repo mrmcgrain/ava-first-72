@@ -9,7 +9,7 @@ import { readConfig } from '../src/config.mjs';
 import { createSessionService } from '../src/voice/sessions.mjs';
 
 const data = await read211File();
-const input = (needs) => ({needs,origin:{description:'Phoenix 85003',confidence:'caller_reported'},constraints:{age:35,has_photo_id:false}});
+const input = (needs) => ({needs,origin:{description:'Phoenix',confidence:'caller_reported'},constraints:{age:35,has_photo_id:false}});
 function service(enabled=[]) {
   const snapshot={...data,gates:gateDefinitions.map((g)=>({...g,enabled:enabled.includes(g.key)})),resource_gates:gateAssignments(data)};
   return createLuna({catalog:{snapshot:async()=>structuredClone(snapshot)},scenarioTime:null,now:()=> '2026-11-21T19:00:00.000Z'});
@@ -72,8 +72,10 @@ test('Phoenix meal lookup does not treat Arizona Avenue in Yuma as a local addre
   assert(yumaZip.candidates.every((candidate) => candidate.screening.location_match === 'address_zip_text'));
 
   const namedOutsideCity = await search(['Crossroads Mission'], 'Phoenix, Arizona');
-  const crossroads = namedOutsideCity.candidates.find((candidate) => candidate.id === 'R0023');
-  assert.equal(crossroads?.screening.location_match, 'unconfirmed');
+  assert.deepEqual(namedOutsideCity.candidates, []);
+  assert.deepEqual((await search(['R0023'], 'Phoenix')).candidates, []);
+  assert.deepEqual((await search(['André House'], 'unknown')).candidates, []);
+  assert.equal((await luna.resolveJourneyDestination('R0592'))?.id, 'R0592');
 });
 
 test('real-catalog voice configuration uses source attribution, live time and gate rules',()=>{

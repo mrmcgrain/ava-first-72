@@ -10,7 +10,7 @@ function addressLocality(address) {
   return match ? { city: normalize(match[1]), zip: match[2] } : {};
 }
 
-export async function search211({ snapshot, request, routePlanner, at }) {
+export async function search211({ snapshot, request, routePlanner, at, destinationLookup = false }) {
   const exportsById = new Map(snapshot.exports.map((e) => [e.id, e]));
   const memberships = new Map(snapshot.resources.map((r) => [r.id, []]));
   for (const m of snapshot.memberships) memberships.get(m.resource_id).push(m);
@@ -48,9 +48,7 @@ export async function search211({ snapshot, request, routePlanner, at }) {
       const textMatch = search.gates.length > 0 && search.words.length > 0 && search.words.every((w) => contains(content, w));
       const nameLookup = search.words.length > 1 && contains(name, search.normalized);
       if (!exactId && !categoryMatch && !textMatch && !nameLookup) continue;
-      // An explicitly named provider can be looked up from elsewhere. Generic
-      // leads should stay within the recognized city or ZIP, without backfill.
-      if ((originCity || originZip) && !cityMatches && !zipMatches && !exactId && !nameLookup) continue;
+      if (destinationLookup ? !exactId : !(originZip ? zipMatches : cityMatches)) continue;
       matchedNeeds.add(search.need);
       score += exactId ? 100000 : 0;
       score += nameLookup ? 10000 : 0;
@@ -79,7 +77,7 @@ export async function search211({ snapshot, request, routePlanner, at }) {
     enabled_gates: [...enabled],
     gated_needs: searches.filter((s) => s.blocked || !matchedNeeds.has(s.need)).map((s) => s.need),
     unmatched_needs: request.needs.filter((need) => !matchedNeeds.has(need)),
-    search_summary: { catalog_resources: snapshot.resources.length, enabled_resources: allowed.size, matching_resources: ranked.length, returned_resources: candidates.length, limit: 5, ranking: 'Enabled service gates first. Generic leads match the recognized caller-reported city or ZIP when available. Explicit provider matches may be outside that locality. No distance or service-area calculation.' },
+    search_summary: { catalog_resources: snapshot.resources.length, enabled_resources: allowed.size, matching_resources: ranked.length, returned_resources: candidates.length, limit: 5, ranking: 'Enabled service gates first. Results stay within the caller-reported ZIP or recognized city. A ZIP takes priority when supplied. No distance or service-area calculation.' },
     sources: candidates.map((c) => ({ record_id: c.id, source_id: c.source.id, ...c.source, review_status: c.review_status, reviewed_at: null })),
     candidates, excluded: [], primary: null, backup: null,
     call_first: callable[0] ? { record_id: callable[0].id, source_id: callable[0].source.id, basis: 'Imported listing to contact for confirmation. Eligibility, availability and travel are unverified.' } : null,
@@ -88,6 +86,7 @@ export async function search211({ snapshot, request, routePlanner, at }) {
     verification: candidates.map((c) => ({ record_id: c.id, phone: c.contact.phone, fictional: false, facts_to_confirm: c.unknowns })),
     directory_searches: [],
     uncertainties: [
+      ...(!destinationLookup && !originCity && !originZip ? ['Ask the caller for their city or five-digit ZIP before returning 211 listings.'] : []),
       `These are real 211 Arizona listings downloaded ${snapshot.downloaded_at}, not provider-verified referrals. Call first to confirm.`,
       'Published hours are quoted text. Open-now status, eligibility and current availability have not been verified.',
       'Location matching uses the listed city and ZIP. Service area and travel feasibility are unverified.',
