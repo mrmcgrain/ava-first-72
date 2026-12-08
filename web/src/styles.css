@@ -9,3 +9,20 @@
 
 .public-contacts .knowledge-warning{background:#f6ecd9;border:1px solid #d7ba80;border-radius:8px;padding:12px;color:#77501e}.contact-filters input:focus-visible,.contact-filters select:focus-visible{outline:2px solid #678060;outline-offset:3px}
 .contact-enabled-flag{display:block;color:#386043;font-weight:600;font-size:.75rem;margin-top:5px}
+
+.text-actions { display: flex; align-items: center; flex-wrap: wrap; gap: .65rem; }
+.mode-options { margin: 0 0 1rem; }
+.mode-options [aria-pressed="true"] { border-color: currentColor; font-weight: 700; }
+.text-chat form { display: grid; gap: .55rem; }
+.text-chat textarea {
+  width: 100%;
+  resize: vertical;
+  padding: .7rem;
+  font: inherit;
+  color: inherit;
+  background: transparent;
+  border: 1px solid currentColor;
+  border-radius: .55rem;
+}
+.text-transcript { max-height: 22rem; overflow-y: auto; }
+.text-transcript .turn p { white-space: pre-wrap; overflow-wrap: anywhere; }

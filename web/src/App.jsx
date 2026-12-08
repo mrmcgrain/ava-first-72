@@ -2,6 +2,7 @@ import React, { useEffect, useRef, useState } from 'react';
 import { VoiceClient } from './voice-client.mjs';
 import KnowledgeScope from './KnowledgeScope.jsx';
 import TransitJourney from './TransitJourney.jsx';
+import TextChat from './TextChat.jsx';
 
 function MicIcon() {
   return <svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="9" y="2" width="6" height="12" rx="3" stroke="currentColor" strokeWidth="1.7"/><path d="M5 10v2a7 7 0 0 0 14 0v-2M12 19v3m-4 0h8" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round"/></svg>;
@@ -55,6 +56,7 @@ function ResourceResult({ result }) {
 }
 
 export default function App() {
+  const [mode, setMode] = useState('voice');
   const [status, setStatus] = useState('idle');
   const [error, setError] = useState('');
   const [turns, setTurns] = useState([]);
@@ -113,7 +115,12 @@ export default function App() {
       <div className="demo-banner"><strong>{realListings ? 'Gated resource pilot' : 'Fictional demonstration'}</strong><span>{realListings ? `${summary?.resource_count || 0} 211 listings stored. ${enabledCount} listings and contacts in enabled services. Published details and any assigned location need confirmation. Use an invented caller for testing.` : 'Use an invented caller and needs. Every provider and contact here is fictional. No real referral or route is available yet.'}</span></div>
       <div className="workspace">
         <section className="conversation" aria-labelledby="conversation-title">
-          <div className="section-top"><h2 id="conversation-title">Talk with Ava</h2><span className="guest">Guest session</span></div>
+          <div className="section-top"><h2 id="conversation-title">{mode === 'text' ? 'Chat with Ava' : 'Talk with Ava'}</h2><span className="guest">Guest session</span></div>
+          <div className="text-actions mode-options" role="group" aria-label="Conversation mode">
+            <button className="audio-button" aria-pressed={mode === 'voice'} onClick={() => { if (mode === 'text') { setMode('voice'); setResult(null); setError(''); } }}>Voice</button>
+            <button className="audio-button" aria-pressed={mode === 'text'} disabled={active} onClick={() => { if (mode === 'voice') { setMode('text'); setResult(null); } }}>Text chat</button>
+          </div>
+          {mode === 'text' ? <TextChat configured={health?.text_configured} onResult={setResult}/> : <>
           <div className={`voice-stage ${status === 'live' ? 'is-live' : ''}`}><div className="ava-orb" aria-hidden="true">a</div><p className="voice-state" role="status"><span className="state-dot"/>{labels[status]}</p><p className="voice-description">{realListings ? 'Ask for a meal or public UA, probation or parole contact and share your city or ZIP. Luna checks the enabled service gates.' : <>Start with a fictional meal need near Civic Space Park.<br/>For this test, it is 11:00 AM in Phoenix on November 20.</>}</p>
             <button className={active ? 'call-button end' : 'call-button'} onClick={() => active ? clientRef.current.stop() : clientRef.current.start()} disabled={!active && !health?.voice_configured}><MicIcon/>{status === 'connecting' ? 'Cancel connection' : status === 'live' ? 'End conversation' : 'Start microphone'}</button>
             {health && !health.voice_configured && <p className="small">The server needs the authorized OpenAI credential before voice can start.</p>}
@@ -122,7 +129,9 @@ export default function App() {
           {error && <p className="error" role="alert">{error}</p>}
           {research && <p className="research" role="status">{research}</p>}
           <div className="transcript" role="log" aria-label="Temporary conversation transcript" aria-live="polite">{turns.length ? turns.map((turn) => <div className="turn" key={turn.id}><span>{turn.role}</span><p>{turn.text}</p></div>) : <p className="transcript-empty">Your conversation will appear here while the microphone is connected.</p>}</div>
-          <p className="privacy">No account needed. This app keeps no saved conversation or plan. Audio is processed by OpenAI, and API usage is billable. Sessions end after five minutes.{health?.capabilities?.routing && ' For route lookups, use a public landmark or intersection. Supplied locations go to OpenStreetMap geocoding. Journey calculation runs on our private server.'}</p>
+          </>}
+          {mode === 'text' && error && !health && <p className="error" role="alert">{error}</p>}
+          <p className="privacy">No account needed. This app keeps no saved conversation or plan. {mode === 'text' ? 'Messages are' : 'Audio is'} processed by OpenAI, and API usage is billable. Sessions end after five minutes.{health?.capabilities?.routing && ' For route lookups, use a public landmark or intersection. Supplied locations go to OpenStreetMap geocoding. Journey calculation runs on our private server.'}</p>
           <audio ref={audioRef} autoPlay />
         </section>
         <section className="findings" aria-labelledby="findings-title"><div className="section-top"><div><p className="eyebrow">Behind the conversation</p><h2 id="findings-title">Luna's findings</h2></div><span className="record-count">{realListings ? `${enabledCount} listings enabled` : 'Reviewed fixtures'}</span></div><ResourceResult result={result}/></section>

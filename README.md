@@ -25,6 +25,8 @@ Open [Ava on localhost](http://localhost:3072). The user authorized reuse of the
 
 Microphone permission requires localhost or HTTPS. Click **Start microphone**, use an invented caller, and end the conversation with the same button. The app clears the temporary transcript and findings on end. Five-minute session limits and bounded tool calls apply. OpenAI processes audio and context in the cloud; usage is billable. App guest mode does not establish the provider's retention policy.
 
+For a silent walkthrough on a build with text chat, open **Conversation → Text chat**, type a message, and select **Send** or press Enter. Ava replies in writing and Luna's sourced results appear beside the chat. Follow-up questions stay in the same temporary guest session. **End chat** clears the transcript and findings. Text chat uses the existing server credential and backend model, plus the same resource gates and optional transit planner. Messages and tool context go to OpenAI. No browser microphone permission is required.
+
 Suggested test caller:
 
 > I need a meal today. I'm 35, near Civic Space Park. I have no car or photo ID, and I can walk about twenty minutes.

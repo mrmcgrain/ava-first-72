@@ -33,7 +33,7 @@ export function createApp({ sessions, config, catalogKind, catalogSummary = null
     next();
   });
   app.get('/api/health', (req, res) => res.json({
-    status: 'ok', project: 'ava-first-72', fictional: config.fictional !== false, voice_configured: Boolean(config.apiKey),
+    status: 'ok', project: 'ava-first-72', fictional: config.fictional !== false, voice_configured: Boolean(config.apiKey), text_configured: Boolean(config.apiKey),
     release: config.releaseSha || 'local',
     voice: { api: config.voiceApi || 'realtime', model: config.model, backend_model: config.voiceApi === 'live' ? config.backendModel : null },
     catalog: catalogKind, catalog_summary: catalogSummary, scenario_time: config.scenarioTime,
@@ -61,10 +61,19 @@ export function createApp({ sessions, config, catalogKind, catalogSummary = null
   });
   // Keep Authorization available for the private VPS HTTP Basic login.
   const token = (req) => req.get('x-ava-session-token') || req.get('authorization')?.match(/^Bearer ([A-Za-z0-9_-]+)$/)?.[1] || '';
+  app.post('/api/text/sessions', async (req, res) => {
+    const session = await sessions.startText();
+    if (res.destroyed) { await sessions.end(session.id, session.token).catch(() => {}); return; }
+    res.status(201).json(session);
+  });
+  app.post('/api/text/sessions/:id/messages', express.json({ limit: '12kb' }), async (req, res) => {
+    res.json(await sessions.sendText(req.params.id, token(req), req.body?.message));
+  });
+  app.delete('/api/text/sessions/:id', async (req, res) => res.json(await sessions.end(req.params.id, token(req), 'text')));
   app.post('/api/voice/sessions/:id/tools', express.json({ limit: '12kb' }), async (req, res) => {
     res.json(await sessions.execute(req.params.id, token(req), req.body));
   });
-  app.delete('/api/voice/sessions/:id', async (req, res) => res.json(await sessions.end(req.params.id, token(req))));
+  app.delete('/api/voice/sessions/:id', async (req, res) => res.json(await sessions.end(req.params.id, token(req), 'voice')));
   app.use('/api', (req, res) => res.status(404).json({ error: 'This feature is not enabled in the first slice.', code: 'not_available' }));
   app.use(express.static(fileURLToPath(new URL('../web/dist', import.meta.url))));
   app.use((req, res) => res.status(404).send('Build the browser client with npm run build, then open the root URL.'));

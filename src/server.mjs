@@ -4,6 +4,7 @@ import { createLuna } from './luna/search.mjs';
 import { loadFixtureCatalog } from './resources/catalog.mjs';
 import { createRealtimeProvider } from './voice/realtime.mjs';
 import { createLiveProvider } from './voice/live.mjs';
+import { createTextProvider } from './voice/text.mjs';
 import { createSessionService } from './voice/sessions.mjs';
 import { createKnowledgeService } from './knowledge.mjs';
 import { readFile } from 'node:fs/promises';
@@ -27,7 +28,8 @@ if (config.transitEnabled) {
   feedBridge = await startTransitFeedBridge(feeds);
 }
 const provider = config.voiceApi === 'live' ? createLiveProvider(config) : createRealtimeProvider(config);
-const sessions = createSessionService({ ...config, provider, luna, journeyPlanner });
+const textProvider = config.apiKey && createTextProvider(config);
+const sessions = createSessionService({ ...config, provider, textProvider, luna, journeyPlanner });
 const knowledge = createKnowledgeService({ catalog, config });
 const app = createApp({ sessions, config, catalogKind: catalog.kind, catalogSummary: catalog.summary, knowledge });
 const server = app.listen(config.port, '127.0.0.1', () => {
