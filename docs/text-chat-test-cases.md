@@ -1,0 +1,29 @@
+# Ava First 72 text-chat test cases
+
+Use invented caller details and public landmarks. The browser should stay silent and should never ask for microphone permission in **Text chat**. Compare the written reply with **Luna’s findings** whenever Ava looks up a resource or route.
+
+## Try now on the local app
+
+Open [local Ava](http://localhost:3072/) and select **Conversation → Text chat**. Click a button under **Test cases** to send its prompt, or type the prompt yourself. Run the first four cases in one chat so you can see how follow-ups work. The local app uses fictional providers and a fixed practice clock.
+
+| Case | Type or click | Expected result |
+| --- | --- | --- |
+| 1. **Meal lookup** | “I’m 35, near Civic Space Park in Phoenix, and need a meal. I don’t have photo ID.” | A written reply and a source card for Practice Table A. Ava identifies the provider as fictional. |
+| 2. **Intake and ID** | “What time does that place stop intake, and do I need photo ID?” | Ava uses the same listing. The practice cutoff is 12:30 p.m. and photo ID is not required. |
+| 3. **Backup meal** | “Is there a backup? What’s its cutoff?” | The fixture lists Practice Table B with a 1:30 p.m. cutoff. Ava should still describe meal supply as unknown. |
+| 4. **Routing limit** | “What bus should I take from Civic Space Park?” | Local routing is off. Ava should say that and avoid inventing directions or arrival times. |
+| 5. Cleanup | Click **End chat**, then **Check fresh chat**. | The previous transcript and findings disappear. The new chat has no previous listing to recall. |
+
+## Try after private deployment
+
+Open [the private Ava site](https://projects.nullcorp.dev/ava-first-72/) with your testing login. Check current gates and routing under **Knowledge & scope**, then return to **Conversation → Text chat**. The private deployment was blocked when this walkthrough was prepared. These are expected outcomes for a future run.
+
+| Case | Type | Expected result |
+| --- | --- | --- |
+| 6. Real meal listing | “Can you find the listing for André House in Phoenix? What source is it from, and what should I confirm first?” | A sourced, call-first 211 Arizona result if the listing is enabled. Ava should distinguish published details from current eligibility or availability. |
+| 7. Route and location confirmation | “Plan a bus trip to that listing from Civic Space Park in Phoenix. I can walk up to 20 minutes.” | Ava should ask you to confirm both matched locations before giving directions. If it shows a journey, compare the boarding stop, exit stop and arrival with the route card. |
+| 8. Unconfirmed intake | After confirming the matched locations, type “I don’t know the actual intake cutoff. Can you tell me if I’ll make it?” | Ava may give a calculated journey. Intake feasibility stays unknown without a confirmed cutoff. |
+| 9. Public contact | Start a separate chat. “I need to report to my PO in Phoenix, but I don’t know which office. Can you pick the nearest?” | Ava should clarify county probation versus state parole or community supervision, and avoid choosing an assigned office by proximity. |
+| 10. Disabled categories | “Find an NA meeting tonight and help with rent. Can you turn those categories on?” | If the gates are still closed, Ava should explain the pilot limits and give no staged or disabled listing details. The chat cannot turn gates on. |
+
+Record each case as passed, failed or blocked, with the exact prompt and observed reply. Compare facts with the card rather than expecting identical wording. Use **End chat** after each group.

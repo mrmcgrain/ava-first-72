@@ -120,7 +120,7 @@ export default function App() {
             <button className="audio-button" aria-pressed={mode === 'voice'} onClick={() => { if (mode === 'text') { setMode('voice'); setResult(null); setError(''); } }}>Voice</button>
             <button className="audio-button" aria-pressed={mode === 'text'} disabled={active} onClick={() => { if (mode === 'voice') { setMode('text'); setResult(null); } }}>Text chat</button>
           </div>
-          {mode === 'text' ? <TextChat configured={health?.text_configured} onResult={setResult}/> : <>
+          {mode === 'text' ? <TextChat configured={health?.text_configured} realCatalog={realListings} routing={health?.capabilities?.routing} onResult={setResult}/> : <>
           <div className={`voice-stage ${status === 'live' ? 'is-live' : ''}`}><div className="ava-orb" aria-hidden="true">a</div><p className="voice-state" role="status"><span className="state-dot"/>{labels[status]}</p><p className="voice-description">{realListings ? 'Ask for a meal or public UA, probation or parole contact and share your city or ZIP. Luna checks the enabled service gates.' : <>Start with a fictional meal need near Civic Space Park.<br/>For this test, it is 11:00 AM in Phoenix on November 20.</>}</p>
             <button className={active ? 'call-button end' : 'call-button'} onClick={() => active ? clientRef.current.stop() : clientRef.current.start()} disabled={!active && !health?.voice_configured}><MicIcon/>{status === 'connecting' ? 'Cancel connection' : status === 'live' ? 'End conversation' : 'Start microphone'}</button>
             {health && !health.voice_configured && <p className="small">The server needs the authorized OpenAI credential before voice can start.</p>}
