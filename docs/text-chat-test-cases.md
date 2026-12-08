@@ -16,7 +16,7 @@ Open [local Ava](http://localhost:3072/) and select **Conversation → Text chat
 
 ## Try after private deployment
 
-Open [the private Ava site](https://projects.nullcorp.dev/ava-first-72/) with your testing login. Check current gates and routing under **Knowledge & scope**, then return to **Conversation → Text chat**. The private deployment was blocked when this walkthrough was prepared. These are expected outcomes for a future run.
+Open [the private Ava site](https://projects.nullcorp.dev/ava-first-72/) with your testing login. Check current gates and routing under **Knowledge & scope**, then return to **Conversation → Text chat**. Use the hosted pilot for tests against its Arizona 211 catalog. The table gives expected behavior; observed results are recorded below.
 
 | Case | Type | Expected result |
 | --- | --- | --- |
@@ -42,6 +42,31 @@ Deployed 224919e via Actions run 48128162219; VPS origin reported healthy exact 
 
 Other cards: 24-Hour Senior HELP LINE, Adam Diaz Senior Center, Chinese Senior Center, and CPLC Senior Services. This retest checks locality, not eligibility or availability.
 
-### Local follow-up: require a city or ZIP
+### City or ZIP requirement
 
-Required a caller-reported recognized city or ZIP for Arizona 211 results, with ZIP priority and no name/ID override. Missing locality asks for clarification. Internal destination resolution still rechecks an already selected ID and gate eligibility. Official assignment directories retain separate rules. Local only; hosted revision remains 224919e until deployment.
+Required a caller-reported recognized city or ZIP for Arizona 211 results, with ZIP priority and no name/ID override. Missing locality asks for clarification. Internal destination resolution still rechecks an already selected ID and gate eligibility. Official assignment directories retain separate rules. Deployed to the hosted pilot at `8358ce7`; see the retests below.
+
+### Hosted city-or-ZIP retest, 2026-12-08T11:22:00-07:00
+
+Hosted PASS on 8358ce7 (Actions 48128897521). VPS origin reported healthy exact revision and postgres_211_arizona. Authenticated missing-location prompt “I need a meal. Can you find a place for me?” elicited a city or five-digit ZIP question and no findings cards. Built-in André House lookup returned R0592 first, five Phoenix addresses and no Crossroads Mission or Yuma. Both chats ended; history cleared.
+
+### Hosted ZIP-only retests, 2026-12-08T11:22:53-07:00
+
+**PASS.** Used separate authenticated text chats at the hosted pilot. Both ended with history cleared.
+
+| Exact prompt | Returned Arizona 211 records, in order | ZIP check |
+| --- | --- | --- |
+| I need a meal. Can you find meal listings in ZIP code 85007? | R0404 Phoenix Dining Room at the Key Campus; R0592 Andre House Dinner Service; R0421 Senior Opportunities West Senior Center; R0481 Justa Center - Phoenix | All four Phoenix addresses start with ZIP 85007. |
+| I need a meal. Can you find meal listings in ZIP code 85364? | R0023 Crossroads Mission; R0359 Senior Nutrition Congregate Meal Program | Both addresses are in Yuma ZIP 85364. Zero Phoenix records. |
+
+### Conflicting city and ZIP retest, 2026-12-08T11:23:59-07:00
+
+Conflicting Phoenix, AZ 85364: direct Luna search on 8358ce7 with imported Arizona 211 and meals gate PASS. Exactly R0023 and R0359, both Yuma ZIP 85364; zero Phoenix cards. Hosted authenticated chat BLOCKED by guest session limit before a reply; model interpretation unverified.
+
+Hosted prompt: “I need a meal. My city is Phoenix, but my ZIP code is 85364. Can you find meal listings for me?” Direct input used caller-reported origin “Phoenix, AZ 85364” and need “meals”. Both records reported address_zip_text.
+
+**Hosted retry at 2026-12-08T11:25:19-07:00: Authenticated Phoenix + 85364 retry BLOCKED again by guest session limit before reply or cards. Code permits four session starts per rolling 15 minutes, independent of completed chats. Direct ZIP precedence pass remains separate.**
+
+### Hosted conflict retest after counter reset, 2026-12-08T11:27:11-07:00
+
+Hosted conflict retest PASS for Phoenix exclusion after restarting unchanged 8358ce7 via Actions 48128897521 to clear the in-memory counter. Limits were not changed. With Phoenix and 85364, Ava asked which was current and rendered no listings. Follow-up “85364 is my current ZIP. Please use 85364 to find meal listings.” returned R0023 and R0359 only, both Yuma ZIP 85364; zero Phoenix cards. Chat ended and history cleared. Automatic prioritization in the first conversational turn was not observed.
