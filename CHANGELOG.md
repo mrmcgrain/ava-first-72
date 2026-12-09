@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Added Terros University Health Center and seven more verified metro Phoenix outpatient and residential locations.
+
 - Added Monte Vista Gardens with its phone-confirmed intake address and nine more provider-reviewed metro Phoenix treatment sites.
 
 - Added fourteen provider-reviewed metro Phoenix treatment sites and distinguished inpatient detox from ambulatory withdrawal management.

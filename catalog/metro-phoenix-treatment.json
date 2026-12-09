@@ -582,5 +582,151 @@
       "https://scottsdaleprovidence.com/outpatient"
     ],
     "checked_at": "2026-12-09"
+  },
+  {
+    "id": "treatment-metro-terros-university",
+    "name": "Terros Health University Health Center",
+    "address": "262 E University Dr, Mesa, Maricopa, AZ, 85201",
+    "phone": "602-685-6000",
+    "levels": [
+      "outpatient"
+    ],
+    "description": "Terros lists substance-use treatment and individual and group counseling at its University Health Center clinic.",
+    "intake": "Call the Terros patient line and ask for substance-use services and intake at University Health Center.",
+    "provider_url": "https://terroshealth.org/facility-location/university-health-center/",
+    "directory": "Provider",
+    "directory_url": "https://terroshealth.org/facility-location/university-health-center/",
+    "additional_sources": [],
+    "checked_at": "2026-12-09"
+  },
+  {
+    "id": "treatment-metro-crossroads-flower",
+    "name": "Crossroads Flower Campus",
+    "address": "1632 E Flower St, Phoenix, Maricopa, AZ, 85016",
+    "phone": "602-263-5242",
+    "levels": [
+      "residential"
+    ],
+    "description": "Residential substance-use treatment for men.",
+    "intake": "Call Crossroads to confirm placement and the intake location. The central admissions office is separate from this campus.",
+    "provider_url": "https://thecrossroadsinc.org/locations/flower-center/",
+    "directory": "SAMHSA",
+    "directory_url": "https://www.samhsa.gov/data/sites/default/files/reports/rpt57009/National_Directory_SU_facilities_2025.pdf",
+    "additional_sources": [
+      "https://thecrossroadsinc.org/admissions/",
+      "https://thecrossroadsinc.org/locations/"
+    ],
+    "checked_at": "2026-12-09",
+    "intake_address": "2002 E Osborn Rd, Phoenix, Maricopa, AZ, 85016"
+  },
+  {
+    "id": "treatment-metro-crossroads-west",
+    "name": "Crossroads West Campus",
+    "address": "7523 N 35th Ave, Phoenix, Maricopa, AZ, 85051",
+    "phone": "602-263-5242",
+    "levels": [
+      "residential"
+    ],
+    "description": "Residential substance-use treatment for men.",
+    "intake": "Call Crossroads to confirm placement and the intake location. The central admissions office is separate from this campus.",
+    "provider_url": "https://thecrossroadsinc.org/locations/west-center/",
+    "directory": "SAMHSA",
+    "directory_url": "https://www.samhsa.gov/data/sites/default/files/reports/rpt57009/National_Directory_SU_facilities_2025.pdf",
+    "additional_sources": [
+      "https://thecrossroadsinc.org/admissions/",
+      "https://thecrossroadsinc.org/locations/"
+    ],
+    "checked_at": "2026-12-09",
+    "intake_address": "2002 E Osborn Rd, Phoenix, Maricopa, AZ, 85016"
+  },
+  {
+    "id": "treatment-metro-crossroads-midtown",
+    "name": "Crossroads Midtown Campus",
+    "address": "3702 N 13th Ave, Phoenix, Maricopa, AZ, 85013",
+    "phone": "602-263-5242",
+    "levels": [
+      "residential"
+    ],
+    "description": "Residential substance-use treatment for men.",
+    "intake": "Call Crossroads to confirm placement and the intake location. The central admissions office is separate from this campus.",
+    "provider_url": "https://thecrossroadsinc.org/locations/midtown-center/",
+    "directory": "SAMHSA",
+    "directory_url": "https://www.samhsa.gov/data/sites/default/files/reports/rpt57009/National_Directory_SU_facilities_2025.pdf",
+    "additional_sources": [
+      "https://thecrossroadsinc.org/admissions/",
+      "https://thecrossroadsinc.org/locations/"
+    ],
+    "checked_at": "2026-12-09",
+    "intake_address": "2002 E Osborn Rd, Phoenix, Maricopa, AZ, 85016"
+  },
+  {
+    "id": "treatment-metro-crossroads-extension",
+    "name": "Crossroads Extension Campus for Women",
+    "address": "244 N Extension Rd, Mesa, Maricopa, AZ, 85201",
+    "phone": "602-263-5242",
+    "levels": [
+      "residential"
+    ],
+    "description": "Residential substance-use treatment for women.",
+    "intake": "Call Crossroads to confirm placement and the intake location. The central admissions office is in Phoenix.",
+    "provider_url": "https://thecrossroadsinc.org/locations/extension-campus-for-women/",
+    "directory": "SAMHSA",
+    "directory_url": "https://www.samhsa.gov/data/sites/default/files/reports/rpt57009/National_Directory_SU_facilities_2025.pdf",
+    "additional_sources": [
+      "https://thecrossroadsinc.org/admissions/",
+      "https://thecrossroadsinc.org/locations/"
+    ],
+    "checked_at": "2026-12-09",
+    "intake_address": "2002 E Osborn Rd, Phoenix, Maricopa, AZ, 85016"
+  },
+  {
+    "id": "treatment-metro-crossroads-arcadia",
+    "name": "Crossroads Arcadia Campus",
+    "address": "5116 E Thomas Rd, Phoenix, Maricopa, AZ, 85018",
+    "phone": "602-263-5242",
+    "levels": [
+      "outpatient"
+    ],
+    "description": "Community day treatment and intensive outpatient substance-use care.",
+    "intake": "Call Crossroads admissions to confirm the Arcadia outpatient intake location and arrangements.",
+    "provider_url": "https://thecrossroadsinc.org/locations/arcadia-center/",
+    "directory": "SAMHSA",
+    "directory_url": "https://www.samhsa.gov/data/sites/default/files/reports/rpt57009/National_Directory_SU_facilities_2025.pdf",
+    "additional_sources": [
+      "https://thecrossroadsinc.org/admissions/"
+    ],
+    "checked_at": "2026-12-09"
+  },
+  {
+    "id": "treatment-metro-ctc-scottsdale",
+    "name": "Scottsdale Comprehensive Treatment Center",
+    "address": "617 N Scottsdale Rd, Suite D, Scottsdale, Maricopa, AZ, 85257",
+    "phone": "877-615-0363",
+    "levels": [
+      "outpatient"
+    ],
+    "description": "Outpatient opioid use disorder treatment for adults, including medication and counseling.",
+    "intake": "Call the published admissions line to confirm the intake schedule and program fit.",
+    "provider_url": "https://www.ctcprograms.com/location/scottsdale-comprehensive-treatment-center/",
+    "directory": "SAMHSA",
+    "directory_url": "https://www.samhsa.gov/data/sites/default/files/reports/rpt57009/National_Directory_SU_facilities_2025.pdf",
+    "additional_sources": [],
+    "checked_at": "2026-12-09"
+  },
+  {
+    "id": "treatment-metro-its-mesa",
+    "name": "Intensive Treatment Systems, Mesa Clinic",
+    "address": "340 W University Dr, Suite 19, Mesa, Maricopa, AZ, 85201",
+    "phone": "855-245-6350",
+    "levels": [
+      "outpatient"
+    ],
+    "description": "Outpatient addiction treatment at the Mesa Clinic.",
+    "intake": "Call the central line to ask about Mesa intake and medication hours.",
+    "provider_url": "https://itsofaz.com/mesa-clinic/",
+    "directory": "Provider",
+    "directory_url": "https://itsofaz.com/mesa-clinic/",
+    "additional_sources": [],
+    "checked_at": "2026-12-09"
   }
 ]

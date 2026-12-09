@@ -58,3 +58,18 @@ The catalog operator telephoned Terros and reported that **3222 N 37th St, Phoen
 | Scottsdale Providence | Residential and outpatient care | [Admissions](https://scottsdaleprovidence.com/contact), [residential](https://scottsdaleprovidence.com/inpatient), [outpatient](https://scottsdaleprovidence.com/outpatient), SAMHSA |
 
 Terros University Health Center was reviewed and held because its public location page did not show a site-specific outpatient substance-use service. Separate Copper Springs outpatient locations remain unreviewed for site-specific intake. This is an additional verified batch, and remaining directory records still require individual review.
+
+## University Health Center and additional outpatient and residential sites
+
+Terros's public University Health Center page explicitly lists substance-use treatment under the Mesa clinic's own Services section. It also lists counseling, the site at 262 E University Dr, Mesa, AZ 85201, and the patient line, 602-685-6000. The listing covers clinic-based outpatient services. It leaves unconfirmed details such as program intensity, detox, medication availability and walk-in intake to the provider. [University Health Center](https://terroshealth.org/facility-location/university-health-center/)
+
+| Site | Published level | Provider source |
+| --- | --- | --- |
+| Terros University Health Center, Mesa | Outpatient substance-use treatment | [Site services](https://terroshealth.org/facility-location/university-health-center/) |
+| Crossroads Flower, West and Midtown campuses, Phoenix | Residential for men | [Flower](https://thecrossroadsinc.org/locations/flower-center/), [West](https://thecrossroadsinc.org/locations/west-center/), [Midtown](https://thecrossroadsinc.org/locations/midtown-center/), SAMHSA |
+| Crossroads Extension Campus for Women, Mesa | Residential | [Extension](https://thecrossroadsinc.org/locations/extension-campus-for-women/), SAMHSA |
+| Crossroads Arcadia, Phoenix | Community day treatment and IOP | [Arcadia](https://thecrossroadsinc.org/locations/arcadia-center/), SAMHSA |
+| Scottsdale Comprehensive Treatment Center | Outpatient opioid treatment | [Scottsdale CTC](https://www.ctcprograms.com/location/scottsdale-comprehensive-treatment-center/), SAMHSA |
+| Intensive Treatment Systems Mesa Clinic | Outpatient addiction treatment | [Mesa Clinic](https://itsofaz.com/mesa-clinic/) |
+
+Crossroads residential records use the provider's separate central admissions office for directions after confirmation. Arcadia's current provider page identifies IOP. The provider publishes suite 125 on the Meadows Scottsdale location page and suite 145 in the parent company's location list, so the site was held pending confirmation. Terros Javelina advertises a probation-linked program and needs separate intake-scope verification. Additional directory records remain unreviewed.
