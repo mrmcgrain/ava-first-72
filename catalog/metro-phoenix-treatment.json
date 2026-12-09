@@ -818,5 +818,59 @@
       "https://itsofaz.com/blog/opioid-use-disorder-clinic-arizona/"
     ],
     "checked_at": "2026-12-09"
+  },
+  {
+    "id": "treatment-metro-recovia-deer-valley",
+    "name": "Recovia Deer Valley",
+    "address": "19636 N 27th Ave, Suite 106, Phoenix, Maricopa, AZ, 85027",
+    "phone": "623-234-4130",
+    "levels": [
+      "outpatient"
+    ],
+    "description": "Outpatient substance-use treatment.",
+    "intake": "Call the listed Recovia office to discuss assessment and intake.",
+    "provider_url": "https://www.recovia.com/location/deer-valley/",
+    "directory": "Provider",
+    "directory_url": "https://www.recovia.com/locations/",
+    "additional_sources": [
+      "https://www.recovia.com/substance-use/"
+    ],
+    "checked_at": "2026-12-09"
+  },
+  {
+    "id": "treatment-metro-recovia-i17-northern",
+    "name": "Recovia I-17 & Northern",
+    "address": "2411 W Northern Ave, Suite 201, Phoenix, Maricopa, AZ, 85021",
+    "phone": "602-441-1750",
+    "levels": [
+      "outpatient"
+    ],
+    "description": "Outpatient substance-use treatment.",
+    "intake": "Call the listed Recovia office to discuss assessment and intake.",
+    "provider_url": "https://www.recovia.com/location/i17-northern/",
+    "directory": "Provider",
+    "directory_url": "https://www.recovia.com/locations/",
+    "additional_sources": [
+      "https://www.recovia.com/substance-use/"
+    ],
+    "checked_at": "2026-12-09"
+  },
+  {
+    "id": "treatment-metro-recovia-midtown",
+    "name": "Recovia Midtown",
+    "address": "337 E Coronado Rd, Suite 201, Phoenix, Maricopa, AZ, 85004",
+    "phone": "602-441-1750",
+    "levels": [
+      "outpatient"
+    ],
+    "description": "Outpatient substance-use treatment.",
+    "intake": "Call the listed Recovia office to discuss assessment and intake.",
+    "provider_url": "https://www.recovia.com/location/midtown/",
+    "directory": "Provider",
+    "directory_url": "https://www.recovia.com/locations/",
+    "additional_sources": [
+      "https://www.recovia.com/substance-use/"
+    ],
+    "checked_at": "2026-12-09"
   }
 ]

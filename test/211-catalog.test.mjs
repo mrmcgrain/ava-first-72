@@ -184,12 +184,15 @@ test('reviewed treatment directory distinguishes detox, outpatient and residenti
     ['Awakening Recovery Center', 'Tempe', 'awakening-tempe'],
     ['Recovia Tempe', 'Tempe', 'recovia-tempe'],
     ['Recovia Mesa Baywood', 'Mesa', 'recovia-mesa-baywood'],
+    ['Recovia Deer Valley', 'Phoenix', 'recovia-deer-valley'],
+    ['Recovia I-17 & Northern', 'Phoenix', 'recovia-i17-northern'],
+    ['Recovia Midtown', 'Phoenix', 'recovia-midtown'],
     ['Intensive Treatment Systems Central Clinic', 'Phoenix', 'its-central'],
     ['Intensive Treatment Systems North Clinic', 'Phoenix', 'its-north'],
   ]) {
     const match = (await lookup(name, city)).find((row) => row.id === `treatment-metro-${id}`);
     assert.deepEqual(match?.provider_review.levels, ['outpatient'], name);
   }
-  assert.equal(resourceAccess(snapshot).allowed.size, 55);
+  assert.equal(resourceAccess(snapshot).allowed.size, 58);
   assert.equal(snapshot.imported_summary.resource_count, 712);
 });

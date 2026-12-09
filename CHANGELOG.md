@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Added Recovia Deer Valley, I-17 & Northern and Midtown to the metro Phoenix outpatient substance-use directory.
+
 - Added five provider-verified outpatient locations in Tempe, Mesa and Phoenix. Documented the Meadows Scottsdale suite conflict and Terros Javelina’s published probation referral pathway.
 
 - Added Terros University Health Center and seven more verified metro Phoenix outpatient and residential locations.

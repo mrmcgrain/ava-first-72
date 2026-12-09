@@ -91,3 +91,22 @@ Terros lists substance-use treatment and medication-assisted treatment at 222 E 
 | Intensive Treatment Systems Central and North, Phoenix | Outpatient opioid treatment | [Central clinic](https://itsofaz.com/central-clinic/), [North clinic](https://itsofaz.com/north-clinic/), [AHCCCS report](https://www.azahcccs.gov/shared/Downloads/Reporting/2026/AnnualSubstanceUseTreatmentReport-SFY2025.pdf#page=42) |
 
 The Pathway Program remains under review. Its Tempe program and contact pages give different ZIP codes for the same street address and suite. [Program](https://thepathwayprogram.com/arizona-drug-treatment-programs/) · [Contact](https://thepathwayprogram.com/contact-the-pathway-progam-substance-abuse-treatment-center/)
+
+## Three additional Recovia locations
+
+Recovia's current directory confirms outpatient substance-use service, address and contact for these Phoenix clinics. The clinic pages agree with the directory addresses. All three are included in the catalog.
+
+| Location | Published address | Published office phone |
+| --- | --- | --- |
+| [Recovia Deer Valley](https://www.recovia.com/location/deer-valley/) | 19636 N 27th Ave, Suite 106, Phoenix, AZ 85027 | 623-234-4130 |
+| [Recovia I-17 & Northern](https://www.recovia.com/location/i17-northern/) | 2411 W Northern Ave, Suite 201, Phoenix, AZ 85021 | 602-441-1750 |
+| [Recovia Midtown](https://www.recovia.com/location/midtown/) | 337 E Coronado Rd, Suite 201, Phoenix, AZ 85004 | 602-441-1750 |
+
+[Recovia locations and office phones](https://www.recovia.com/locations/) · [Outpatient substance-use program](https://www.recovia.com/substance-use/)
+
+Two more sites have published service and contact information, with unresolved suite conflicts.
+
+- Recovia Estrella lists Suite 250 at 9250 W Thomas Rd in its address heading and directory. AHCCCS also lists Suite 250. The clinic's arrival directions say Suite 201. [Clinic page](https://www.recovia.com/location/estrella/) · [AHCCCS report](https://www.azahcccs.gov/shared/Downloads/Reporting/2026/AnnualSubstanceUseTreatmentReport-SFY2025.pdf#page=55)
+- Intensive Treatment Systems Thunderbird in Glendale publishes Suite 300 at 13820 N 51st Ave. SAMHSA's opioid treatment directory lists Suite 400 and the same clinic phone, 602-938-2301. [Clinic page](https://itsofaz.com/thunderbird-clinic/) · [SAMHSA directory](https://www.samhsa.gov/find-help/locators/opioid-treatment-program-directory?order=value_3&page=1&sort=asc&state=All)
+
+Intensive Treatment Systems San Tan Valley has a matching clinic address in the provider and AHCCCS sources, at 36375 N Gantzel Rd, Suite 101, San Tan Valley, AZ 85140. Its clinic page publishes centralized intake at 855-245-6350 and a walk-in or appointment option. It is a Pinal County candidate to consider when extending the current Maricopa County supplement. [San Tan clinic](https://itsofaz.com/san-tan-clinic/) · [AHCCCS report](https://www.azahcccs.gov/shared/Downloads/Reporting/2026/AnnualSubstanceUseTreatmentReport-SFY2025.pdf#page=42)
