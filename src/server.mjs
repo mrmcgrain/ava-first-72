@@ -30,8 +30,9 @@ if (config.transitEnabled) {
 const provider = config.voiceApi === 'live' ? createLiveProvider(config) : createRealtimeProvider(config);
 const textProvider = config.apiKey && createTextProvider(config);
 const sessions = createSessionService({ ...config, provider, textProvider, luna, journeyPlanner });
+const phoneSessions = config.twilioVoice && createSessionService({ ...config, textProvider, luna, journeyPlanner });
 const knowledge = createKnowledgeService({ catalog, config });
-const app = createApp({ sessions, config, catalogKind: catalog.kind, catalogSummary: catalog.summary, knowledge });
+const app = createApp({ sessions, config, catalogKind: catalog.kind, catalogSummary: catalog.summary, knowledge, phoneSessions });
 const server = app.listen(config.port, '127.0.0.1', () => {
   console.log(`Ava First 72: http://localhost:${config.port}. Catalog: ${catalog.kind}.`);
   console.log(`Guest mode. Voice ${config.apiKey ? 'configured' : 'not configured'}. Transit ${config.transitEnabled ? 'configured' : 'disabled'}. Saving unavailable.`);
@@ -42,6 +43,7 @@ async function shutdown() {
   closing = true;
   server.close();
   await sessions.close();
+  await phoneSessions?.close();
   await feedBridge?.close();
   await catalog.close();
 }

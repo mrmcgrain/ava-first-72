@@ -1,5 +1,6 @@
 import { readFileSync } from 'node:fs';
 import { parseEnv } from 'node:util';
+import { readTwilioVoiceConfig } from './phone/twilio.mjs';
 
 export function readConfig(env = process.env) {
   let apiKey = env.OPENAI_API_KEY?.trim() || '';
@@ -49,6 +50,7 @@ export function readConfig(env = process.env) {
     maxResponses: 20,
     devOrigin: env.AVA_DEV_ORIGIN || '',
     publicOrigin,
+    twilioVoice: readTwilioVoiceConfig(env, publicOrigin, apiKey),
     releaseSha,
     transitEnabled,
     transitUrl: engine.origin,

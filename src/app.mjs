@@ -2,8 +2,9 @@ import express from 'express';
 import { fileURLToPath } from 'node:url';
 import { PublicError } from './voice/realtime.mjs';
 import { capabilities } from './scope.mjs';
+import { createTwilioVoice, TWILIO_VOICE_PATH } from './phone/twilio.mjs';
 
-export function createApp({ sessions, config, catalogKind, catalogSummary = null, knowledge }) {
+export function createApp({ sessions, config, catalogKind, catalogSummary = null, knowledge, phoneSessions }) {
   const app = express();
   app.disable('x-powered-by');
   app.use((req, res, next) => {
@@ -32,6 +33,9 @@ export function createApp({ sessions, config, catalogKind, catalogSummary = null
     }
     next();
   });
+  if (config.twilioVoice && phoneSessions) {
+    app.post(TWILIO_VOICE_PATH, express.urlencoded({ extended: false, limit: '12kb', parameterLimit: 64 }), createTwilioVoice({ sessions: phoneSessions, config }));
+  }
   app.get('/api/health', (req, res) => res.json({
     status: 'ok', project: 'ava-first-72', fictional: config.fictional !== false, voice_configured: Boolean(config.apiKey), text_configured: Boolean(config.apiKey),
     release: config.releaseSha || 'local',

@@ -47,3 +47,14 @@ For a replacement VPS, copy `deploy/` using administrator SSH and run `bootstrap
 ## Scope
 
 This remains a private browser test with existing session limits and unavailable routing. The live resource mode uses real downloaded 211 listings, a current timestamp and a meals-only gate; all leads need provider confirmation. The fixed November 20 clock and two synthetic records apply only when explicitly using the fixture backend. Saved plans, phone lines, SMS and user-account identity are outside this increment. Physical microphone quality and audible acceptance still need a human test on the device you will use away from home.
+
+## Twilio Voice pilot
+
+Deploy the checked release before configuring Twilio. The phone handler is disabled by default. It uses Twilio speech recognition and text-to-speech with Ava's existing text conversation service and Luna tools. Phone sessions use separate guest-session limits. Webhook retries do not trigger a second resource lookup.
+
+1. Add `AVA_TWILIO_ACCOUNT_SID`, `AVA_TWILIO_AUTH_TOKEN`, `AVA_TWILIO_NUMBER` (E.164), and `AVA_TWILIO_VOICE_ENABLED=1` to a root-managed systemd environment file loaded by Ava. Keep authentication values outside Git. Use a test number first. The configured public origin and existing model access are required.
+2. Install `deploy/nginx-twilio-voice.conf` as a separate snippet on the VPS. Include it inside the projects HTTPS server block, run `nginx -t`, reload Nginx and restart Ava. It exposes just the exact Twilio path. Requests must have a valid Twilio signature and match the configured account and destination. Verify that an unsigned POST returns 403 and that the browser health endpoint still requires the private sign-in.
+3. On the approved test number, set the inbound voice webhook to POST to `https://projects.nullcorp.dev/ava-first-72/api/twilio/voice`. Use the same URL with `?status` appended for the call status callback. Test an audible greeting, a Phoenix meal lookup, follow-up, and hangup from a phone. Check Twilio's call record for errors.
+4. Keep the Acme Plumbing SIP trunk configured for rollback. After the pilot passes and the cutover is ready, set `AVA_TWILIO_NUMBER` to `+16028848655`, restart and check Ava, then change this number's voice configuration to the verified webhook and test it. To restore, reassign the number to the Acme Plumbing trunk.
+
+Automatic SMS is a separate pending integration. Until the A2P campaign is approved and the consent, send and status callbacks are implemented, use the existing manual copy flow.
