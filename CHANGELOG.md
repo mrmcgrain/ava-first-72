@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Show live AA and NA availability separately from imported meeting inventory and 211 service status in the private demo.
+
 - Added official Phoenix, East Valley and West Valley NA service-area coverage to the daily snapshot and private meeting search.
 
 - Automated the daily private Phoenix AA and NA refresh with validation before publication and last-good snapshot retention.

@@ -14,7 +14,7 @@ const catalogCases = [
   { label: 'Plan a bus trip', prompt: 'Plan a bus trip to that listing from Civic Space Park in Phoenix. I can walk up to 20 minutes.', needsHistory: true, needsRouting: true },
   { label: 'Unknown intake cutoff', prompt: 'I don’t know the actual intake cutoff. Can you tell me if I’ll make it?', needsHistory: true, needsRouting: true },
   { label: 'Public contact', prompt: 'I need to report to my PO in Phoenix, but I don’t know which office. Can you pick the nearest?' },
-  { label: 'Disabled categories', prompt: 'Find an NA meeting tonight and help with rent. Can you turn those categories on?' },
+  { label: 'AA or NA meeting', prompt: 'Find an AA or NA meeting in Phoenix tonight.', needsMeetingSearch: true },
 ];
 
 const freshChatCase = {
@@ -38,7 +38,7 @@ async function post(path, options) {
   return data;
 }
 
-export default function TextChat({ configured, realCatalog, routing, onResult }) {
+export default function TextChat({ configured, realCatalog, meetingSearch, routing, onResult }) {
   const cases = realCatalog ? catalogTests : practiceTests;
   const [turns, setTurns] = useState([]);
   const [draft, setDraft] = useState('');
@@ -125,7 +125,7 @@ export default function TextChat({ configured, realCatalog, routing, onResult })
       <p>Click a case to send it. Use the same chat for follow-ups, then select End chat before checking a fresh chat.</p>
       {realCatalog && routing && <p>For the bus test, confirm the matched locations in your own reply before checking intake.</p>}
       <div className="text-actions">
-        {cases.filter((test) => routing || !test.needsRouting).map((test) =>
+        {cases.filter((test) => (routing || !test.needsRouting) && (meetingSearch || !test.needsMeetingSearch)).map((test) =>
           <button className="audio-button" key={test.label} type="button"
             disabled={!configured || !!pendingMessage || (test.needsHistory && !turns.length) || (test === freshChatCase && !!turns.length)}
             onClick={() => send(test.prompt)}>{test.label}</button>)}
