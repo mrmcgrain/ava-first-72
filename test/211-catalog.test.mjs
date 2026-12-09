@@ -192,12 +192,16 @@ test('reviewed treatment directory distinguishes detox, outpatient and residenti
     ['Community Medical Services Tempe on Rural', 'Tempe', 'cms-tempe-rural'],
     ['Community Medical Services Phoenix 7th Avenue', 'Phoenix', 'cms-phoenix-7th'],
     ['Sunlight Medical Services', 'Glendale', 'sunlight-glendale'],
+    ['Valle del Sol South Phoenix', 'Phoenix', 'valle-del-sol-south-phoenix'],
+    ['Valle del Sol East Valley', 'Mesa', 'valle-del-sol-east-valley'],
+    ['Southwest Behavioral Health Services 7th Avenue', 'Phoenix', 'sbh-7th-avenue'],
+    ['AriseVida Care', 'Phoenix', 'arisevida-phoenix'],
     ['Intensive Treatment Systems Central Clinic', 'Phoenix', 'its-central'],
     ['Intensive Treatment Systems North Clinic', 'Phoenix', 'its-north'],
   ]) {
     const match = (await lookup(name, city)).find((row) => row.id === `treatment-metro-${id}`);
     assert.deepEqual(match?.provider_review.levels, ['outpatient'], name);
   }
-  assert.equal(resourceAccess(snapshot).allowed.size, 63);
+  assert.equal(resourceAccess(snapshot).allowed.size, 67);
   assert.equal(snapshot.imported_summary.resource_count, 712);
 });

@@ -954,5 +954,77 @@
       "https://carf.org/provider/sunlight-medical-services-pllc-dba-sunlight-medical-services-322132/"
     ],
     "checked_at": "2026-12-09"
+  },
+  {
+    "id": "treatment-metro-valle-del-sol-south-phoenix",
+    "name": "Valle del Sol South Phoenix",
+    "address": "1209 S 1st Ave, Phoenix, Maricopa, AZ, 85003",
+    "phone": "602-258-6797",
+    "levels": [
+      "outpatient"
+    ],
+    "description": "Outpatient opioid treatment program.",
+    "intake": "Call the main line to confirm intake at the South Phoenix clinic.",
+    "provider_url": "https://www.valledelsol.com/locations/south-phoenix/",
+    "directory": "Provider",
+    "directory_url": "https://www.valledelsol.com/locations/south-phoenix/",
+    "additional_sources": [
+      "https://www.valledelsol.com/mental-health-services/opioid-treatment-programs/"
+    ],
+    "checked_at": "2026-12-09"
+  },
+  {
+    "id": "treatment-metro-valle-del-sol-east-valley",
+    "name": "Valle del Sol East Valley",
+    "address": "334 W 10th Pl, Suite 100, Mesa, Maricopa, AZ, 85201",
+    "phone": "602-258-6797",
+    "levels": [
+      "outpatient"
+    ],
+    "description": "Outpatient opioid treatment program.",
+    "intake": "Call the main line to confirm intake at the East Valley clinic.",
+    "provider_url": "https://www.valledelsol.com/locations/east-valley/",
+    "directory": "Provider",
+    "directory_url": "https://www.valledelsol.com/locations/east-valley/",
+    "additional_sources": [
+      "https://www.valledelsol.com/mental-health-services/opioid-treatment-programs/"
+    ],
+    "checked_at": "2026-12-09"
+  },
+  {
+    "id": "treatment-metro-sbh-7th-avenue",
+    "name": "Southwest Behavioral & Health Services 7th Avenue",
+    "address": "1424 S 7th Ave, Building C, Phoenix, Maricopa, AZ, 85007",
+    "phone": "602-258-3600",
+    "levels": [
+      "outpatient"
+    ],
+    "description": "Outpatient opioid treatment program.",
+    "intake": "Call the South 7th Avenue clinic to confirm assessment, intake and dosing hours.",
+    "provider_url": "https://www.sbhservices.org/location/7th-avenue-outpatientopioid-treatment-program/",
+    "directory": "Provider",
+    "directory_url": "https://www.sbhservices.org/location/7th-avenue-outpatientopioid-treatment-program/",
+    "additional_sources": [
+      "https://www.samhsa.gov/find-help/locators/opioid-treatment-program-directory?order=value_4&page=13&sort=desc&state=All"
+    ],
+    "checked_at": "2026-12-09"
+  },
+  {
+    "id": "treatment-metro-arisevida-phoenix",
+    "name": "AriseVida Care",
+    "address": "4040 E McDowell Rd, Suite 107, Phoenix, Maricopa, AZ, 85008",
+    "phone": "602-899-1229",
+    "levels": [
+      "outpatient"
+    ],
+    "description": "Outpatient opioid treatment program.",
+    "intake": "Call the provider’s admissions number to confirm intake arrangements and hours.",
+    "provider_url": "https://arisevida.com/opioid-addiction",
+    "directory": "Provider",
+    "directory_url": "https://arisevida.com/opioid-addiction",
+    "additional_sources": [
+      "https://www.samhsa.gov/find-help/locators/opioid-treatment-program-directory?order=value_4&page=13&sort=desc&state=All"
+    ],
+    "checked_at": "2026-12-09"
   }
 ]

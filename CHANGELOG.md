@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Added four verified outpatient opioid treatment locations in Phoenix and Mesa.
+
 - Added five verified outpatient opioid treatment locations in Glendale, Peoria, Tempe and Phoenix.
 
 - Added Recovia Deer Valley, I-17 & Northern and Midtown to the metro Phoenix outpatient substance-use directory.

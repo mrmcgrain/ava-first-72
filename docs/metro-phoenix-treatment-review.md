@@ -129,3 +129,16 @@ Both locations remain outside the searchable catalog pending intake confirmation
 | [Sunlight Medical Services](https://sunlight-ms.com/contact-sunlight-medical-services/) | 5750 W Thunderbird Rd, Suite F-640, Glendale, AZ 85306 | 855-920-1104 for intake |
 
 Use the Community Medical Services clinic pages for the published patient-facing suite numbers. SAMHSA's certified footprint includes additional suites at Glendale and Tempe. Sunlight's provider intake number agrees with the SAMHSA national treatment directory, and CARF confirms outpatient opioid treatment. Community Medical Services lists its South Central Phoenix location as coming soon. [SAMHSA opioid treatment directory](https://www.samhsa.gov/find-help/locators/opioid-treatment-program-directory?order=value_4&page=12&sort=desc&state=All) · [SAMHSA Sunlight listing](https://www.samhsa.gov/data/sites/default/files/reports/rpt57009/National_Directory_SU_facilities_2025.pdf#page=51) · [CARF Sunlight listing](https://carf.org/provider/sunlight-medical-services-pllc-dba-sunlight-medical-services-322132/) · [Coming soon](https://communitymedicalservices.org/location-category/coming-soon/)
+
+## Four further outpatient opioid treatment locations
+
+The following clinic and program pages publish the treatment type, site and a contact to use before travel. All four are included in the catalog.
+
+| Site | Published address | Published contact |
+| --- | --- | --- |
+| [Valle del Sol South Phoenix](https://www.valledelsol.com/locations/south-phoenix/) | 1209 S 1st Ave, Phoenix, AZ 85003 | 602-258-6797, provider's main number |
+| [Valle del Sol East Valley](https://www.valledelsol.com/locations/east-valley/) | 334 W 10th Pl, Suite 100, Mesa, AZ 85201 | 602-258-6797, provider's main number |
+| [Southwest Behavioral & Health Services 7th Avenue](https://www.sbhservices.org/location/7th-avenue-outpatientopioid-treatment-program/) | 1424 S 7th Ave, Building C, Phoenix, AZ 85007 | 602-258-3600, clinic |
+| [AriseVida Care](https://arisevida.com/opioid-addiction) | 4040 E McDowell Rd, Suite 107, Phoenix, AZ 85008 | 602-899-1229, provider's published admissions contact |
+
+Valle del Sol explicitly identifies both clinics in its opioid treatment program. Southwest Behavioral's South 7th Avenue site is separate from the newly added Community Medical Services North 7th Avenue site. Southwest Behavioral's Saturday dosing entry and clinic schedule differ, so the review makes no Saturday intake claim. AriseVida's patient-facing admissions contact differs from its certification number, and its provider pages display different hours. Keep the admissions number and leave hours for direct confirmation. [Valle del Sol program](https://www.valledelsol.com/mental-health-services/opioid-treatment-programs/) · [SAMHSA opioid treatment directory](https://www.samhsa.gov/find-help/locators/opioid-treatment-program-directory?order=value_4&page=13&sort=desc&state=All) · [AriseVida home page](https://arisevida.com/)
