@@ -2,12 +2,13 @@ import { createHmac, timingSafeEqual } from 'node:crypto';
 
 export const TWILIO_VOICE_PATH = '/api/twilio/voice';
 const externalPrefix = '/ava-first-72';
+const speakingVoice = 'Google.en-US-Chirp3-HD-Aoede';
 const end = '<Hangup/>';
-const expired = '<Say>This call has ended. Please call again if you still need help.</Say>' + end;
 const escape = (value) => value.replace(/[<>&"']/g, (character) => ({
   '<': '&lt;', '>': '&gt;', '&': '&amp;', '"': '&quot;', "'": '&apos;',
 })[character]);
-const say = (text) => `<Say>${escape(text)}</Say>`;
+const say = (text) => `<Say voice="${speakingVoice}" language="en-US">${escape(text)}</Say>`;
+const expired = say('This call has ended. Please call again if you still need help.') + end;
 
 export function readTwilioVoiceConfig(env, publicOrigin, apiKey) {
   if (env.AVA_TWILIO_VOICE_ENABLED !== '1') return null;
@@ -94,7 +95,7 @@ export function createTwilioVoice({ sessions, config }) {
           const timer = setTimeout(() => finish(call), Math.max(0, session.expiresAt - Date.now()));
           timer.unref();
           const catalogNotice = session.fictional ? 'This is a practice call. The resources are fictional. ' : '';
-          return gather(call, `${catalogNotice}Hi, I’m Ava First 72. I can help you look up local resources. An AI service processes what you say. What do you need help finding?`);
+          return gather(call, `${catalogNotice}Hi, this is Ava First 72. I’m an AI assistant for finding local resources. What can I help you find today?`);
         } catch {
           finish(call);
           return say('Ava is unavailable right now. Please try again later.') + end;

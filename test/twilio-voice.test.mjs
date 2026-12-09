@@ -60,12 +60,14 @@ test('signed Twilio inbound calls reach the existing Ava session before the numb
   assert.match(start.headers.get('content-type'), /xml/);
   const greeting = await start.text();
   assert.match(greeting, /practice call.*Ava First 72/);
+  assert.match(greeting, /<Say voice="Google\.en-US-Chirp3-HD-Aoede" language="en-US">/);
   assert.match(greeting, /action="https:\/\/ava\.example\/ava-first-72\/api\/twilio\/voice\?turn=1"/);
   assert.equal(await (await request()).text(), greeting);
   const turn = { SpeechResult: 'Find a meal in Phoenix' };
   assert.match(await (await request('?turn=1', turn)).text(), /\?wait=1/);
   const answer = await (await request('?wait=1')).text();
   assert.ok(answer.includes(findingName));
+  assert.match(answer, /<Say voice="Google\.en-US-Chirp3-HD-Aoede" language="en-US">/);
   assert.match(answer, /&amp; call first/);
   assert.match(answer, /\?turn=2/);
   assert.equal(await (await request('?wait=1')).text(), answer);
