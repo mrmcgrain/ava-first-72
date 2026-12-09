@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Prepared the 211 substance-use gate with nine provider-reviewed records, current contact details, and record-level exclusions.
+
 - Show live AA and NA availability separately from imported meeting inventory and 211 service status in the private demo.
 
 - Added official Phoenix, East Valley and West Valley NA service-area coverage to the daily snapshot and private meeting search.

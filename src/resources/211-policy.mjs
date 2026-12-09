@@ -1,3 +1,5 @@
+import substanceUseReviews from '../../catalog/211-substance-use-reviewed.json' with { type: 'json' };
+
 export const gateDefinitions = [
   { key: 'meals', label: 'Meals', exports: ['E04'], aliases: ['meals','meal','food','hot food','hot meal','hungry','hunger','soup kitchen','breakfast','lunch','dinner'] },
   { key: 'housing', label: 'Housing Resources', exports: ['E01'], aliases: ['housing','shelter','shelters','homeless','homelessness','place to sleep','somewhere to stay'] },
@@ -5,7 +7,7 @@ export const gateDefinitions = [
   { key: 'utilities', label: 'Utility Assistance', exports: ['E03'], aliases: ['utilities','utility','utility assistance','electric bill','electricity','water bill','gas bill'] },
   { key: 'food', label: 'Food Resources', exports: ['E04'], aliases: ['food','food bank','groceries','pantry','food delivery','wic'] },
   { key: 'mental-health', label: 'Mental Health Resources', exports: ['E05'], aliases: ['mental health','counseling','counselling','therapy','emotional support'] },
-  { key: 'substance-use', label: 'Substance Use Resources', exports: ['E06'], aliases: ['substance use','substance abuse','recovery','addiction','detox','sobriety','alcohol','drug treatment','meetings','aa','na','12 step'] },
+  { key: 'substance-use', label: 'Substance Use Resources', exports: ['E06'], aliases: ['substance use','substance abuse','recovery','addiction','detox','sobriety','alcohol','drug treatment','alcohol treatment','rehab','opioid','opioids','fentanyl','tobacco','nicotine','quit smoking','substance use treatment'] },
   { key: 'transportation', label: 'Transportation', exports: ['E07'], aliases: ['transportation','transport','bus','bus pass','bus passes','ride','rides','transit'] },
   { key: 'heat-relief', label: 'Heat Relief', exports: ['E08'], aliases: ['heat relief','cooling','cooling center','heat','hydration'] },
 ];
@@ -30,8 +32,16 @@ export function resourceAccess(snapshot) {
   const allowed = new Map();
   for (const row of snapshot.resource_gates || []) {
     if (!enabled.has(row.gate_key)) continue;
+    if (row.gate_key === 'substance-use' && !Object.hasOwn(substanceUseReviews, row.resource_id)) continue;
     if (!allowed.has(row.resource_id)) allowed.set(row.resource_id, new Set());
     allowed.get(row.resource_id).add(row.gate_key);
   }
   return { enabled, allowed };
+}
+
+// This overlay leaves the original 211 import available for provenance and audit.
+export function review211Resource(record, serviceScope) {
+  const review = serviceScope?.has('substance-use') && Object.hasOwn(substanceUseReviews, record.id)
+    ? substanceUseReviews[record.id] : null;
+  return review ? { ...record, ...review } : record;
 }

@@ -1,5 +1,5 @@
 import { z } from 'zod';
-import { resourceAccess } from './resources/211-policy.mjs';
+import { resourceAccess, review211Resource } from './resources/211-policy.mjs';
 import { catalogSummary } from './resources/211-contracts.mjs';
 import { scopeFeatures } from './scope.mjs';
 import { PublicError } from './voice/realtime.mjs';
@@ -32,11 +32,12 @@ function gatesFor(snapshot, access) {
   if (snapshot.fictional) return snapshot.categories.map((c) => ({ key: c.key, label: c.label, enabled: true, stored: snapshot.resources.filter((r) => r.categories.includes(c.key)).length, available: [...access.allowed.values()].filter((keys) => keys.has(c.key)).length }));
   return snapshot.gates.map((gate) => {
     const ids = new Set(snapshot.resource_gates.filter((row) => row.gate_key === gate.key).map((row) => row.resource_id));
-    return { key: gate.key, label: gate.label, enabled: access.enabled.has(gate.key), stored: ids.size, available: access.enabled.has(gate.key) ? ids.size : 0 };
+    return { key: gate.key, label: gate.label, enabled: access.enabled.has(gate.key), stored: ids.size, available: [...ids].filter((id) => access.allowed.get(id)?.has(gate.key)).length };
   }).sort((a,b) => Number(b.enabled) - Number(a.enabled) || a.label.localeCompare(b.label));
 }
 
 function displayResource(record, snapshot, access) {
+  record = review211Resource(record, access.allowed.get(record.id));
   const services = [...access.allowed.get(record.id)];
   if (snapshot.fictional) return {
     id: record.id, name: record.name, address: record.address, description: 'Synthetic practice record. Do not call or travel to this site.',
@@ -51,7 +52,7 @@ function displayResource(record, snapshot, access) {
     id: record.id, name: record.name, address: record.address, description: record.description,
     eligibility: record.eligibility_text, intake: record.intake_text, hours: record.hours_text,
     phone: record.contact.phone, website: record.contact.website, fictional: false, services,
-    source: { name: '211 Arizona', date: snapshot.downloaded_at, groups: snapshot.exports.filter((e) => exportIds.has(e.id)).map((e) => e.label) },
+    source: { name: '211 Arizona', date: snapshot.downloaded_at, groups: snapshot.exports.filter((e) => exportIds.has(e.id)).map((e) => e.label), provider: record.provider_review },
     review_status: record.review_status,
   };
 }
@@ -141,7 +142,8 @@ export function createKnowledgeService({ catalog, config, now = () => new Date()
       const resourceRows = snapshot.resources.filter((record) => {
         if (!access.allowed.has(record.id)) return false;
         if (gate && !access.allowed.get(record.id).has(gate)) return false;
-        const haystack = normalize([record.id,record.name,record.address,record.description].join(' '));
+        const reviewed = review211Resource(record, access.allowed.get(record.id));
+        const haystack = normalize([reviewed.id,reviewed.name,reviewed.address,reviewed.description,reviewed.provider_review?.locality].join(' '));
         return words.every((word) => haystack.includes(word));
       }).map((record) => displayResource(record,snapshot,access));
       const allowedContacts = contactAccess(contacts);

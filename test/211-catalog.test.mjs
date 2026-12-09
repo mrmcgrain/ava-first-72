@@ -111,3 +111,27 @@ test('PostgreSQL import round-trips every field, is idempotent, and preserves ga
   const invalid=structuredClone(data);invalid.memberships.pop();await assert.rejects(()=>import211Catalog(pool,invalid));
   assert.equal((await catalog.snapshot()).resources.length,712);
 });
+
+test('substance-use gate exposes only reviewed facts and matches specialty and verified service area', async () => {
+  const luna = service(['substance-use']);
+  const search = (need, description = 'Phoenix') => luna.searchResources({
+    ...input([need]), origin: { description, confidence: 'caller_reported' },
+  });
+  const general = await search('substance use');
+  assert.deepEqual(general.candidates.map((r) => r.id).sort(), ['R0626', 'R0630']);
+  const cplc = general.candidates.find((r) => r.id === 'R0630');
+  assert.match(cplc.description, /Outpatient/);
+  assert.equal(cplc.hours_text, null);
+  assert(cplc.source.provider.url.startsWith('https://'));
+  assert.equal((await search('R0628')).status, 'no_match');
+  assert.equal(await luna.resolveJourneyDestination('R0628'), null);
+  assert.equal((await luna.resolveJourneyDestination('R0634')).address, null);
+  const opioid = await search('opioid treatment', '85364');
+  assert(opioid.candidates.some((r) => r.id === 'R0634' && r.contact.phone === '888-688-4222'));
+  assert(!opioid.candidates.some((r) => r.id === 'R0635'));
+  assert.deepEqual((await search('opioid treatment', '90210')).candidates, []);
+  assert((await search('pregnant and substance use', 'Mesa')).candidates.some((r) => r.id === 'R0633'));
+  assert(!(await search('pregnant and substance use', 'Tucson')).candidates.some((r) => r.id === 'R0633'));
+  assert((await search('tobacco', 'Winslow')).candidates.some((r) => r.id === 'R0632'));
+  assert.equal((await service().searchResources(input(['substance use']))).candidates.length, 0);
+});

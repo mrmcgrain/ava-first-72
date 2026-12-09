@@ -1,4 +1,4 @@
-import { gateDefinitions, resourceAccess } from '../resources/211-policy.mjs';
+import { gateDefinitions, resourceAccess, review211Resource } from '../resources/211-policy.mjs';
 const normalize = (s = '') => String(s || '').normalize('NFKD').toLowerCase().replace(/[^\p{L}\p{N}]+/gu, ' ').trim();
 const contains = (text, phrase) => Boolean(phrase) && ` ${text} `.includes(` ${phrase} `);
 const ignored = new Set(['i','a','an','the','need','needs','help','with','for','to','in','near','me','my','please','some','at','and','of','can','get','find','would','like','am','im','today']);
@@ -6,9 +6,16 @@ const tokens = (s) => normalize(s).split(' ').filter((w) => w && !ignored.has(w)
 
 function addressLocality(address) {
   // Imported addresses end in City, County, AZ, ZIP (optionally ZIP+4).
-  const match = String(address || '').match(/,\s*([^,]+),\s*[^,]+,\s*AZ,?\s+(\d{5})(?:-\d{4})?\s*$/i);
-  return match ? { city: normalize(match[1]), zip: match[2] } : {};
+  const match = String(address || '').match(/,\s*([^,]+),\s*([^,]+),\s*AZ,?\s+(\d{5})(?:-\d{4})?\s*$/i);
+  return match ? { city: normalize(match[1]), county: normalize(match[2]), zip: match[3] } : {};
 }
+
+const topics = {
+  tobacco: /\b(tobacco|nicotine|smok(?:e|ing|ers)|vaping|vape)\b/,
+  opioid: /\b(opioids?|opiates?|fentanyl|heroin|naloxone|oarline)\b/,
+  family: /\b(pregnan\w*|postpartum|newborn|shift)\b/,
+  support: /\b(hopi|native|prevention|peer|wellness|sobriety|community support)\b/,
+};
 
 export async function search211({ snapshot, request, routePlanner, at, destinationLookup = false }) {
   const exportsById = new Map(snapshot.exports.map((e) => [e.id, e]));
@@ -30,14 +37,18 @@ export async function search211({ snapshot, request, routePlanner, at, destinati
     .filter((city) => contains(origin, city))
     .sort((a, b) => b.length - a.length);
   const originCity = originCities[0];
+  const originCounties = new Set([...localities.values()].filter(({ city, zip }) =>
+    originZip ? zip === originZip : originCity && city === originCity).map(({ county }) => county));
   const matchedNeeds = new Set();
   const ranked = [];
-  for (const record of snapshot.resources) {
-    if (!allowed.has(record.id)) continue;
+  for (const original of snapshot.resources) {
+    if (!allowed.has(original.id)) continue;
+    const record = review211Resource(original, allowed.get(original.id));
+    const review = record.provider_review;
     const groups = [...new Set(memberships.get(record.id).map((m) => m.export_id))];
     const name = normalize(record.name);
     const content = normalize([record.name, record.description, record.eligibility_text, record.intake_text].join(' '));
-    const { city, zip } = localities.get(record.id);
+    const { city, zip } = addressLocality(record.address);
     const zipMatches = Boolean(originZip && originZip === zip);
     const cityMatches = Boolean(originCity && originCity === city);
     let score = 0;
@@ -48,7 +59,14 @@ export async function search211({ snapshot, request, routePlanner, at, destinati
       const textMatch = search.gates.length > 0 && search.words.length > 0 && search.words.every((w) => contains(content, w));
       const nameLookup = search.words.length > 1 && contains(name, search.normalized);
       if (!exactId && !categoryMatch && !textMatch && !nameLookup) continue;
-      if (destinationLookup ? !exactId : !(originZip ? zipMatches : cityMatches)) continue;
+      if (review && !destinationLookup && !exactId && !nameLookup && review.topic !== 'general'
+        && !topics[review.topic]?.test(search.normalized)) continue;
+      const reviewedCoverage = review && (
+        (review.scope === 'statewide' && (originCities.length > 0 || originCounties.size > 0)) ||
+        (review.scope === 'county' && originCounties.has(normalize(review.locality))) ||
+        (review.scope === 'local' && review.locality && (originZip ? localities.get(record.id).zip === originZip : originCity === normalize(review.locality)))
+      );
+      if (destinationLookup ? !exactId : !(reviewedCoverage || (originZip ? zipMatches : cityMatches))) continue;
       matchedNeeds.add(search.need);
       score += exactId ? 100000 : 0;
       score += nameLookup ? 10000 : 0;
@@ -64,7 +82,7 @@ export async function search211({ snapshot, request, routePlanner, at, destinati
   const candidates = ranked.slice(0, 5).map(({ record, groups, locationMatch }) => {
     const refs = memberships.get(record.id).map((m) => ({ ...m, url: exportsById.get(m.export_id).url, label: exportsById.get(m.export_id).label, downloaded_at: exportsById.get(m.export_id).downloaded_at }));
     const first = refs.find((m) => m.export_id === record.first_export_id);
-    return { ...record, record_id: record.id, categories: groups, enabled_service_scope: [...allowed.get(record.id)], source: { id: `211-arizona:${record.id}`, kind: '211_arizona_export', locator: first.url, downloaded_at: snapshot.downloaded_at, workbook_sha256: snapshot.workbook_sha256, references: refs }, screening: { status: 'call_first_unverified', eligibility_status: 'unverified', intake_status: 'unknown', reachability: 'unknown', location_match: locationMatch, questions: [] }, unknowns: ['Current hours and intake cutoff need confirmation.', 'Eligibility, required documents and service area need confirmation.', 'Current capacity, funding and availability are unknown.'] };
+    return { ...record, record_id: record.id, categories: groups, enabled_service_scope: [...allowed.get(record.id)], source: { id: `211-arizona:${record.id}`, kind: '211_arizona_export', locator: first.url, downloaded_at: snapshot.downloaded_at, workbook_sha256: snapshot.workbook_sha256, references: refs, ...(record.provider_review ? { provider: record.provider_review } : {}) }, screening: { status: 'call_first_unverified', eligibility_status: 'unverified', intake_status: 'unknown', reachability: 'unknown', location_match: locationMatch, questions: [] }, unknowns: ['Current hours and intake cutoff need confirmation.', 'Eligibility, required documents and service area need confirmation.', 'Current capacity, funding and availability are unknown.'] };
   });
   const routing = await routePlanner.route({ origin: request.origin, destinations: candidates.map((c) => ({ resource_id: c.id, address: c.address })), departAt: at, modes: request.constraints.mobility, constraints: request.constraints });
   const callable = candidates.filter((c) => c.contact.phone);
@@ -87,7 +105,7 @@ export async function search211({ snapshot, request, routePlanner, at, destinati
     directory_searches: [],
     uncertainties: [
       ...(!destinationLookup && !originCity && !originZip ? ['Ask the caller for their city or five-digit ZIP before returning 211 listings.'] : []),
-      `These are real 211 Arizona listings downloaded ${snapshot.downloaded_at}, not provider-verified referrals. Call first to confirm.`,
+      `The 211 listings were downloaded ${snapshot.downloaded_at}. A provider source is included where the listing details were reviewed. Confirm service fit and availability directly.`,
       'Published hours are quoted text. Open-now status, eligibility and current availability have not been verified.',
       'Location matching uses the listed city and ZIP. Service area and travel feasibility are unverified.',
       `Only these service gates are enabled: ${[...enabled].join(', ') || 'none'}. Other stored services are unavailable through Luna until their gate is enabled. Mixed-service listings may only be discussed for the enabled service scope.`,

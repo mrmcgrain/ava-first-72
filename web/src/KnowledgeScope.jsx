@@ -52,7 +52,7 @@ function EnabledListings({ snapshot, refreshId }) {
             <div><dt>Intake</dt><dd>{record.intake || 'Not supplied'}</dd></div>
             <div><dt>Phone</dt><dd>{record.phone || 'Not supplied'}</dd></div>
             {webUrl(record.website) && <div><dt>Website</dt><dd><a href={webUrl(record.website)} target="_blank" rel="noopener noreferrer">{record.website}</a></dd></div>}
-            <div><dt>Source</dt><dd>{record.source.name} · {date(record.source.date)}<br/>{record.source.groups.join(', ')}</dd></div>
+            <div><dt>Source</dt><dd>{record.source.name} · {date(record.source.date)}<br/>{record.source.groups.join(', ')}{record.source.provider && <><br/><a href={record.source.provider.url} target="_blank" rel="noopener noreferrer">Provider source</a> · Checked {record.source.provider.checked_at}</>}</dd></div>
           </dl>
           <p className="knowledge-record-caution">{record.fictional ? 'Do not call or travel to fictional sites.' : 'Published details need confirmation. This listing does not confirm current opening, eligibility or availability.'}</p>
         </div>
