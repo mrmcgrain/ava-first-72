@@ -406,5 +406,181 @@
     "directory_url": "https://www.samhsa.gov/data/sites/default/files/reports/rpt57009/National_Directory_SU_facilities_2025.pdf#page=64",
     "additional_sources": [],
     "checked_at": "2026-12-09"
+  },
+  {
+    "id": "treatment-metro-terros-monte-vista",
+    "name": "Terros Health Monte Vista Gardens",
+    "address": "3222 N 37th St, Phoenix, Maricopa, AZ, 85018",
+    "phone": "602-808-2826",
+    "levels": [
+      "residential"
+    ],
+    "description": "Specialized residential treatment for adult men with serious mental illness and a co-occurring substance-use disorder.",
+    "intake": "Call the Monte Vista Gardens referral line to confirm eligibility, intake arrangements and arrival instructions before traveling.",
+    "provider_url": "https://terroshealth.org/facility-location/monte-vista-gardens/",
+    "directory": "Provider",
+    "directory_url": "https://terroshealth.org/facility-location/monte-vista-gardens/",
+    "additional_sources": [
+      "https://terroshealth.org/programs-services/monte-vista-gardens-residential-treatment-program/"
+    ],
+    "checked_at": "2026-12-09",
+    "intake_address": "3222 N 37th St, Phoenix, Maricopa, AZ, 85018",
+    "intake_confirmation": "Terros phone confirmation on 2026-12-09, reported by the catalog operator."
+  },
+  {
+    "id": "treatment-metro-copper-avondale",
+    "name": "Copper Springs, Avondale",
+    "address": "10550 W McDowell Rd, Avondale, Maricopa, AZ, 85392",
+    "phone": "480-565-3035",
+    "levels": [
+      "detox"
+    ],
+    "description": "Hospital-based medically supervised inpatient drug and alcohol withdrawal management.",
+    "intake": "Call Copper Springs in Avondale for assessment and current intake instructions.",
+    "provider_url": "https://www.coppersprings.com/locations",
+    "directory": "SAMHSA",
+    "directory_url": "https://www.samhsa.gov/data/sites/default/files/reports/rpt57009/National_Directory_SU_facilities_2025.pdf",
+    "additional_sources": [
+      "https://www.coppersprings.com/substance-abuse-treatment/detox"
+    ],
+    "checked_at": "2026-12-09",
+    "detox_setting": "inpatient"
+  },
+  {
+    "id": "treatment-metro-copper-gilbert",
+    "name": "Copper Springs East, Gilbert",
+    "address": "3755 S Rome St, Gilbert, Maricopa, AZ, 85297",
+    "phone": "480-667-5500",
+    "levels": [
+      "detox"
+    ],
+    "description": "Hospital-based medically supervised inpatient drug and alcohol withdrawal management.",
+    "intake": "Call Copper Springs East for assessment and current intake instructions.",
+    "provider_url": "https://www.coppersprings.com/locations/gilbert-az",
+    "directory": "SAMHSA",
+    "directory_url": "https://www.samhsa.gov/data/sites/default/files/reports/rpt57009/National_Directory_SU_facilities_2025.pdf",
+    "additional_sources": [
+      "https://www.coppersprings.com/substance-abuse-treatment/detox"
+    ],
+    "checked_at": "2026-12-09",
+    "detox_setting": "inpatient"
+  },
+  {
+    "id": "treatment-metro-terros-olive",
+    "name": "Terros Health Olive Health Center",
+    "address": "6153 W Olive Ave, Glendale, Maricopa, AZ, 85302",
+    "phone": "602-685-6000",
+    "levels": [
+      "outpatient"
+    ],
+    "description": "Outpatient substance-use services at Olive Health Center.",
+    "intake": "Call the Terros new-patient line for intake and the current program options at Olive.",
+    "provider_url": "https://terroshealth.org/facility-location/olive-health-center/",
+    "directory": "SAMHSA",
+    "directory_url": "https://www.samhsa.gov/data/sites/default/files/reports/rpt57009/National_Directory_SU_facilities_2025.pdf",
+    "additional_sources": [],
+    "checked_at": "2026-12-09"
+  },
+  {
+    "id": "treatment-metro-terros-stapley",
+    "name": "Terros Health Stapley Health Center",
+    "address": "1111 S Stapley Dr, Mesa, Maricopa, AZ, 85204",
+    "phone": "602-685-6000",
+    "levels": [
+      "outpatient"
+    ],
+    "description": "Outpatient substance-use services at Stapley Health Center.",
+    "intake": "Call the Terros new-patient line to confirm available services and intake at Stapley.",
+    "provider_url": "https://terroshealth.org/facility-location/stapley-health-center/",
+    "directory": "Provider",
+    "directory_url": "https://terroshealth.org/facility-location/stapley-health-center/",
+    "additional_sources": [],
+    "checked_at": "2026-12-09"
+  },
+  {
+    "id": "treatment-metro-terros-desert-cove",
+    "name": "Terros Health Desert Cove Health Center",
+    "address": "10844 N 23rd Ave, Suite 200, Phoenix, Maricopa, AZ, 85029",
+    "phone": "602-353-2340",
+    "levels": [
+      "outpatient"
+    ],
+    "description": "Outpatient substance-use services at Desert Cove Health Center.",
+    "intake": "Call the health center to confirm intake and program fit.",
+    "provider_url": "https://terroshealth.org/facility-location/desert-cove-health-center/",
+    "directory": "Provider",
+    "directory_url": "https://terroshealth.org/facility-location/desert-cove-health-center/",
+    "additional_sources": [],
+    "checked_at": "2026-12-09"
+  },
+  {
+    "id": "treatment-metro-cms-mesa-main",
+    "name": "Community Medical Services, Mesa Main",
+    "address": "2940 E Main St, Mesa, Maricopa, AZ, 85213",
+    "phone": "480-977-1500",
+    "levels": [
+      "outpatient"
+    ],
+    "description": "Outpatient opioid treatment at the Mesa Main clinic.",
+    "intake": "Call the clinic for intake and medication hours.",
+    "provider_url": "https://communitymedicalservices.org/locations/addiction-treatment-mesa-arizona-on-main/",
+    "directory": "SAMHSA",
+    "directory_url": "https://www.samhsa.gov/data/sites/default/files/reports/rpt57009/National_Directory_SU_facilities_2025.pdf",
+    "additional_sources": [],
+    "checked_at": "2026-12-09"
+  },
+  {
+    "id": "treatment-metro-cms-mesa-arbor",
+    "name": "Community Medical Services, Mesa Arbor",
+    "address": "6116 E Arbor Ave, Building 1, Mesa, Maricopa, AZ, 85206",
+    "phone": "480-499-4599",
+    "levels": [
+      "outpatient"
+    ],
+    "description": "Outpatient opioid treatment at the Mesa Arbor clinic.",
+    "intake": "Call the clinic for intake and medication hours.",
+    "provider_url": "https://communitymedicalservices.org/locations/addiction-treatment-mesa-arizona/",
+    "directory": "SAMHSA",
+    "directory_url": "https://www.samhsa.gov/data/sites/default/files/reports/rpt57009/National_Directory_SU_facilities_2025.pdf",
+    "additional_sources": [],
+    "checked_at": "2026-12-09"
+  },
+  {
+    "id": "treatment-metro-recovia-gilbert",
+    "name": "Recovia Gilbert Mercy",
+    "address": "1760 E Pecos Rd, Suite 432, Gilbert, Maricopa, AZ, 85295",
+    "phone": "480-712-4600",
+    "levels": [
+      "outpatient"
+    ],
+    "description": "Outpatient treatment for substance use and related conditions at the Gilbert Mercy clinic.",
+    "intake": "Call Recovia to confirm the available substance-use program and intake.",
+    "provider_url": "https://www.recovia.com/location/gilbert-mercy/",
+    "directory": "SAMHSA",
+    "directory_url": "https://www.samhsa.gov/data/sites/default/files/reports/rpt57009/National_Directory_SU_facilities_2025.pdf",
+    "additional_sources": [
+      "https://www.recovia.com/substance-use/"
+    ],
+    "checked_at": "2026-12-09"
+  },
+  {
+    "id": "treatment-metro-scottsdale-providence",
+    "name": "Scottsdale Providence Recovery Center",
+    "address": "8889 E Via Linda Blvd, Scottsdale, Maricopa, AZ, 85258",
+    "phone": "866-954-3103",
+    "levels": [
+      "outpatient",
+      "residential"
+    ],
+    "description": "Residential and outpatient treatment for substance use and co-occurring conditions.",
+    "intake": "Call admissions to confirm the appropriate program, location and intake directions.",
+    "provider_url": "https://scottsdaleprovidence.com/contact",
+    "directory": "SAMHSA",
+    "directory_url": "https://www.samhsa.gov/data/sites/default/files/reports/rpt57009/National_Directory_SU_facilities_2025.pdf",
+    "additional_sources": [
+      "https://scottsdaleprovidence.com/inpatient",
+      "https://scottsdaleprovidence.com/outpatient"
+    ],
+    "checked_at": "2026-12-09"
   }
 ]

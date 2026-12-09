@@ -41,3 +41,20 @@ Fourteen additional sites passed a current provider-source check. Where a curren
 CBI lists Central City on an inpatient services page. Its site-specific CARF listing identifies ambulatory withdrawal management. Ava reports that verified ambulatory classification and the CBI Access to Care number, and asks the caller to confirm placement before travel. Central City is excluded from explicit inpatient detox searches. At East Valley, the CBI inpatient listing and CARF agree on 560 S Bellview and the inpatient setting.
 
 Terros Monte Vista Gardens was held because its public provider page did not give an intake address. Valley Hope's Chandler and Tempe entries were left out following the provider's closure announcement. Other candidates remain unreviewed. The spreadsheet and shell PDF download were unavailable. The public PDF excerpts, provider resources and applicable accreditor pages supported this review.
+
+## Monte Vista Gardens and additional sites
+
+The catalog operator telephoned Terros and reported that **3222 N 37th St, Phoenix, AZ 85018** is the confirmed intake address for Monte Vista Gardens. Terros's public program and location pages confirm the specialized residential service and referral phone, 602-808-2826. The public pages do not publish the intake street address. The catalog identifies the telephone confirmation as operator-reported and tells callers to confirm their arrangements before travel. [Terros location page](https://terroshealth.org/facility-location/monte-vista-gardens/) · [Terros program](https://terroshealth.org/programs-services/monte-vista-gardens-residential-treatment-program/)
+
+| Site | Confirmed service | Provider source |
+| --- | --- | --- |
+| Copper Springs, Avondale | Inpatient withdrawal management | [Avondale location](https://www.coppersprings.com/locations), [detox](https://www.coppersprings.com/substance-abuse-treatment/detox), SAMHSA |
+| Copper Springs East, Gilbert | Inpatient withdrawal management | [Gilbert location](https://www.coppersprings.com/locations/gilbert-az), [detox](https://www.coppersprings.com/substance-abuse-treatment/detox), SAMHSA |
+| Terros Olive Health Center, Glendale | Outpatient substance-use services | [Olive](https://terroshealth.org/facility-location/olive-health-center/), SAMHSA |
+| Terros Stapley Health Center, Mesa | Outpatient substance-use services | [Stapley](https://terroshealth.org/facility-location/stapley-health-center/) |
+| Terros Desert Cove Health Center, Phoenix | Outpatient substance-use services | [Desert Cove](https://terroshealth.org/facility-location/desert-cove-health-center/) |
+| Community Medical Services Mesa Main and Mesa Arbor | Outpatient opioid treatment | [Mesa Main](https://communitymedicalservices.org/locations/addiction-treatment-mesa-arizona-on-main/), [Mesa Arbor](https://communitymedicalservices.org/locations/addiction-treatment-mesa-arizona/), SAMHSA |
+| Recovia Gilbert Mercy | Outpatient substance-use treatment | [Gilbert Mercy](https://www.recovia.com/location/gilbert-mercy/), [service](https://www.recovia.com/substance-use/), SAMHSA |
+| Scottsdale Providence | Residential and outpatient care | [Admissions](https://scottsdaleprovidence.com/contact), [residential](https://scottsdaleprovidence.com/inpatient), [outpatient](https://scottsdaleprovidence.com/outpatient), SAMHSA |
+
+Terros University Health Center was reviewed and held because its public location page did not show a site-specific outpatient substance-use service. Separate Copper Springs outpatient locations remain unreviewed for site-specific intake. This is an additional verified batch, and remaining directory records still require individual review.

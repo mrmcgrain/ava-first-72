@@ -163,8 +163,16 @@ test('reviewed treatment directory distinguishes detox, outpatient and residenti
   assert.equal(ambulatory[0].contact.phone, '877-931-9142');
   assert.match((await luna.resolveJourneyDestination('treatment-metro-nac-patina')).address, /Building B/);
   assert.deepEqual(await lookup('detox', 'Tucson'), []);
+  const monte = (await lookup('Monte Vista Gardens', 'Phoenix'))[0];
+  assert.equal(monte.id, 'treatment-metro-terros-monte-vista');
+  assert.match(monte.address, /^3222 N 37th St/);
+  assert.match(monte.source.provider.intake_confirmation, /Terros phone confirmation/);
+  assert.equal((await luna.resolveJourneyDestination(monte.id)).address, monte.address);
+  for (const [city, id] of [['Avondale', 'treatment-metro-copper-avondale'], ['Gilbert', 'treatment-metro-copper-gilbert']]) {
+    assert((await lookup('inpatient detox', city)).some((row) => row.id === id));
+  }
   const closed = includeTreatmentDirectory({ ...data, gates: [], resource_gates: membership });
   assert.equal(closed.resources.length, data.resources.length);
-  assert.equal(resourceAccess(snapshot).allowed.size, 32);
+  assert.equal(resourceAccess(snapshot).allowed.size, 42);
   assert.equal(snapshot.imported_summary.resource_count, 712);
 });

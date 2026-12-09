@@ -14,7 +14,7 @@ const listings = z.array(z.object({
   levels: z.array(z.enum(['detox', 'outpatient', 'residential'])).min(1),
   description: text, intake: text, provider_url: secureUrl, directory: z.enum(['AHCCCS', 'SAMHSA', 'CARF', 'Provider']),
   directory_url: secureUrl, additional_sources: z.array(secureUrl), checked_at: z.iso.date(),
-  intake_address: text.optional(), detox_setting: z.enum(['inpatient', 'ambulatory']).optional(),
+  intake_address: text.optional(), intake_confirmation: text.optional(), detox_setting: z.enum(['inpatient', 'ambulatory']).optional(),
 }).strict()).refine((rows) => new Set(rows.map((row) => row.id)).size === rows.length).parse(data);
 
 const exportId = (directory) => `treatment-${directory.toLowerCase()}`;
@@ -33,7 +33,7 @@ export function includeTreatmentDirectory(snapshot) {
     provider_review: {
       url: record.provider_url, checked_at: record.checked_at, scope: 'local', topic: 'general',
       directory: record.directory, directory_url: record.directory_url, additional_sources: record.additional_sources,
-      levels: record.levels, intake_address: record.intake_address, detox_setting: record.detox_setting,
+      levels: record.levels, intake_address: record.intake_address, intake_confirmation: record.intake_confirmation, detox_setting: record.detox_setting,
     },
   }));
   const treatmentExports = [...new Set(listings.map((row) => row.directory))].map((agency) => ({

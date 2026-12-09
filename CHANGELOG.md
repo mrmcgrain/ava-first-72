@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Added Monte Vista Gardens with its phone-confirmed intake address and nine more provider-reviewed metro Phoenix treatment sites.
+
 - Added fourteen provider-reviewed metro Phoenix treatment sites and distinguished inpatient detox from ambulatory withdrawal management.
 
 - Added nine provider-verified AHCCCS and SAMHSA metro Phoenix treatment sites, with level-of-care filtering and a separate verified intake address where applicable.
