@@ -111,6 +111,7 @@ export function createJourneyPlanner({ luna, manifest, engineUrl, feeds, fetchIm
       base.local_date = `${p.year}-${p.month}-${p.day}`;
       if (serviceDay < manifest.feed_start_date || serviceDay > manifest.feed_end_date) return { ...base, status: 'unavailable', reason: 'The loaded transit schedule does not cover today. It must be refreshed before giving directions.' };
       base.resource = { id: resource.id, name: resource.name, address: resource.address, phone: resource.contact?.phone, intake_instructions: resource.intake_text || null, source: resource.source, confirmation_required: true };
+      if (resource.kind === 'recovery_meeting') base.meeting = { starts_at: resource.starts_at, source: resource.source };
       if (/enter\s+(?:through|at|on)|entrance\s+(?:at|on|is)/i.test(resource.intake_text || '') && !args.destination_entrance) return { ...base, status:'needs_clarification', reason:'The listing has specific entrance instructions. Confirm that physical entrance address or cross streets and pass destination_entrance before planning. Do not route to a different side of the site.' };
       if (!context.locations) context.locations = new Map();
       let origin, destination;
@@ -154,15 +155,25 @@ export function createJourneyPlanner({ luna, manifest, engineUrl, feeds, fetchIm
           if (plan.itineraries.some((i) => i.legs?.some((l) => l.transitLeg && l.realTime))) throw new Error('Unable to obtain a verified scheduled fallback.');
         }
       } catch { return { ...base, status: 'unavailable', reason: 'The journey engine could not calculate a trip. No bus number, boarding step or arrival estimate is available.' }; }
-      const itineraries = plan.itineraries.map((raw) => normalizeItinerary(raw, { departAt, maxWalkMinutes:args.max_walk_minutes ?? 20, bounds:manifest.bounds, updates, alertsFresh:Boolean(alerts), cutoff:args.intake_cutoff })).filter(Boolean)
+      const itineraries = plan.itineraries.map((raw) => normalizeItinerary(raw, { departAt, maxWalkMinutes:args.max_walk_minutes ?? 20, bounds:manifest.bounds, updates, alertsFresh:Boolean(alerts), cutoff:base.meeting ? null : args.intake_cutoff })).filter(Boolean)
         .sort((a,b) => Number(b.intake.recommended_for_cutoff) - Number(a.intake.recommended_for_cutoff) || new Date(a.arrival_at)-new Date(b.arrival_at)).slice(0,3);
+      if (base.meeting) {
+        for (const trip of itineraries) {
+          const margin = (Date.parse(base.meeting.starts_at) - Date.parse(trip.arrival_at)) / 60_000;
+          trip.meeting_arrival = {
+            status: margin <= 0 ? 'at_or_after_start' : margin < ARRIVAL_BUFFER_MINUTES ? 'too_tight' : 'before_start',
+            margin_minutes: Math.floor(margin), buffer_minutes: ARRIVAL_BUFFER_MINUTES,
+          };
+          delete trip.intake;
+        }
+      }
       return {
         ...base, status: itineraries.length ? 'planned' : 'no_route', calculation_id: randomUUID(), itineraries,
         reason: itineraries.length ? 'Calculated from the loaded walking network and Valley Metro schedule, with fresh matching live updates when available.' : 'No itinerary passed this bounded search and the walking limit. This does not prove no transit option exists.',
         live_updates: { trip_updates: updates ? 'fresh_feed' : 'unavailable', service_alerts: alerts ? 'fresh_feed' : 'unavailable', checked_at: iso(now()) },
         sources: { schedule:manifest.schedule_source, schedule_archive:manifest.schedule_archive, feed_version:manifest.feed_version, valid_through:manifest.feed_end_date, graph_sha256:manifest.graph_sha256, streets:manifest.osm_source },
         warnings: [
-          'Arrival times are estimates. Provider hours, intake, eligibility and capacity still need confirmation.',
+          base.meeting ? 'Confirm the published meeting time and entrance with the directory. Arrival times are estimates.' : 'Arrival times are estimates. Provider hours, intake, eligibility and capacity still need confirmation.',
           'The ten-minute buffer is a planning margin, not a guarantee against delays or queues.',
           'Street data does not confirm current construction, pedestrian access, heat conditions or wheelchair accessibility.',
           ...(!updates ? ['Live bus updates could not be verified. Times use the published timetable; delays and cancellations may be missing.'] : []),

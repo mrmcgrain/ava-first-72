@@ -3,6 +3,8 @@ import { unavailableRoutePlanner } from '../routing/provider.mjs';
 import { search211 } from './search-211.mjs';
 import { searchPublicContacts, combineContactResults } from './search-contacts.mjs';
 
+import { meetingIntent } from './search-meetings.mjs';
+
 const normalize = (value) => value.toLowerCase().replace(/[^\p{L}\p{N}]+/gu, ' ').trim();
 const phoenix = new Intl.DateTimeFormat('en-CA', { timeZone: 'America/Phoenix', year: 'numeric', month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit', hourCycle: 'h23', weekday: 'short' });
 
@@ -32,10 +34,11 @@ export function screenResource(record, constraints, at) {
   };
 }
 
-export function createLuna({ catalog, scenarioTime = '2026-11-20T11:00:00-07:00', routePlanner = unavailableRoutePlanner, now = () => new Date().toISOString() }) {
+export function createLuna({ catalog, meetingSearch, scenarioTime = '2026-11-20T11:00:00-07:00', routePlanner = unavailableRoutePlanner, now = () => new Date().toISOString() }) {
   if (scenarioTime !== null && !Number.isFinite(new Date(scenarioTime).getTime())) throw new Error('Invalid scenario clock.');
   return Object.freeze({
     async resolveJourneyDestination(id) {
+      if (id.startsWith('meeting:')) return meetingSearch?.resolve(id) || null;
       // Reapply the current gates and review holds instead of trusting a model
       // address or an earlier snapshot. Fictional destinations never route.
       const request = searchRequestSchema.parse({ needs: [id], origin: { description: 'unknown', confidence: 'unknown' }, constraints: {} });
@@ -50,6 +53,8 @@ export function createLuna({ catalog, scenarioTime = '2026-11-20T11:00:00-07:00'
     /** @param {import('./contracts.mjs').ResourceSearchRequest} input */
     async searchResources(input) {
       const request = searchRequestSchema.parse(input);
+      const meetings = meetingIntent(request.needs);
+      if (meetingSearch && meetings.size) return meetingSearch.search(request, meetings);
       const snapshot = await catalog.snapshot();
       if (snapshot.fictional === false) {
         const result = await search211({ snapshot, request, routePlanner, at: now() });

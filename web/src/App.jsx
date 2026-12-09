@@ -13,6 +13,18 @@ function MicIcon() {
 function ResourceResult({ result }) {
   if (!result) return <div className="empty"><span aria-hidden="true">↗</span><p>When you share a need, Luna will search the enabled resource categories.</p></div>;
   if (result.kind === 'transit_journey') return <TransitJourney result={result}/>;
+  if (result.kind === 'recovery_meetings') return <>
+    {result.reason && <p className="notice">{result.reason}</p>}
+    {result.candidates.map((record) => <article className="resource" key={record.id}>
+      <div className="resource-label">{record.fellowship} · {record.format === 'hybrid' ? 'Hybrid' : 'In person'}</div>
+      <h3>{record.name}</h3>
+      <p>{new Date(record.starts_at).toLocaleString('en-US', { timeZone: 'America/Phoenix', weekday: 'long', month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit' })} MST</p>
+      {record.venue && <p>{record.venue}</p>}<p>{record.address}</p>
+      {record.tags.length > 0 && <p>{record.tags.map((tag) => tag.replaceAll('_', ' ')).join(', ')}</p>}
+      <p><a href={record.source.url} target="_blank" rel="noopener noreferrer">{record.source.name}</a> · Confirm the schedule and entrance before leaving.</p>
+    </article>)}
+    {!result.candidates.length && result.directories.map((source) => <p key={source.url}><a href={source.url} target="_blank" rel="noopener noreferrer">{source.name}</a></p>)}
+  </>;
   if (result.fictional === false) return <>
     <p className="small">{result.catalog === '211-arizona-and-official-contacts' ? '211 Arizona and official public contacts.' : 'Downloaded 211 Arizona listings.'} Enabled: {result.enabled_gates?.join(', ') || 'none'}. Call first to confirm.</p>
     {result.clarifications?.map((question) => <p className="notice" key={question}>{question}</p>)}

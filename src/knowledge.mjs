@@ -82,19 +82,21 @@ export function createKnowledgeService({ catalog, config, now = () => new Date()
         available:contactsKnown ? allowedContacts.filter((r) => r.group === group.key).length : null,
       }));
       const gates = [...gatesFor(snapshot, access), ...contactGates];
+      const pilotSources = config.meetingSearch?.summary() || [];
       const sources = meetings.sources.map((row) => ({
         key: row.source_key, label: meetingLabels[row.source_key]?.[0] || row.source_name || row.source_key,
         program: meetingLabels[row.source_key]?.[1] || row.programs?.join(', ') || 'Recovery',
         stored: row.record_count, available: 0, status: row.status,
         fetched_at: row.fetched_at, last_attempt_at: row.last_attempt_at, rejected: row.rejected_count,
       }));
+      const pilotAvailable = pilotSources.reduce((sum, source) => sum + source.available, 0);
       const summary = snapshot.fictional
         ? { resource_count: snapshot.resources.length, enabled_resource_count: access.allowed.size, enabled_gates: [...access.enabled], downloaded_at: null }
         : { ...catalogSummary(snapshot), enabled_resource_count: access.allowed.size, enabled_gates: [...access.enabled] };
       return {
         checked_at: now(), instance: config.publicOrigin ? 'hosted' : 'local', fictional: snapshot.fictional,
         catalog_summary: summary, enabled_listing_count: catalog.contactInventory && !contactsKnown ? null : access.allowed.size + allowedContacts.length, gates,
-        meetings: { status: meetings.status, stored: meetings.status === 'available' ? sources.reduce((sum,s) => sum+s.stored,0) : null, available: 0, search_enabled: false, sources },
+        meetings: { status: meetings.status, stored: meetings.status === 'available' ? sources.reduce((sum,s) => sum+s.stored,0) : null, available: pilotAvailable, search_enabled: pilotAvailable > 0, sources, pilot_sources: pilotSources },
         public_contacts: {
           status: contacts.status, stored: contacts.status === 'available' ? contacts.records.length : null,
           available: contactsKnown ? allowedContacts.length : null, search_enabled: contactsKnown ? contactGates.some((g) => g.enabled) : null, scope: 'operator_review',

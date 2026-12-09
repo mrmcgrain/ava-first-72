@@ -43,7 +43,7 @@ export function createApp({ sessions, config, catalogKind, catalogSummary = null
     release: config.releaseSha || 'local',
     voice: { api: config.voiceApi || 'realtime', model: config.model, backend_model: config.voiceApi === 'live' ? config.backendModel : null },
     catalog: catalogKind, catalog_summary: catalogSummary, scenario_time: config.scenarioTime,
-    capabilities: {...capabilities,public_contacts:capabilities.public_contacts && config.fictional === false,routing:Boolean(config.transitEnabled) && config.fictional === false},
+    capabilities: {...capabilities,meeting_search:config.meetingSearch?.available() || false,public_contacts:capabilities.public_contacts && config.fictional === false,routing:Boolean(config.transitEnabled) && config.fictional === false},
     limits: { session_seconds: config.sessionTtlMs / 1000, unique_tool_calls: config.maxTools, responses: config.maxResponses },
   }));
   app.get('/api/knowledge', async (req, res) => {

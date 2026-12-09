@@ -1,6 +1,6 @@
 // Run with Node 24+ built-in TypeScript support and meeting-source-loader.mjs.
 // The existing meeting project and its dependencies are read-only references.
-import { mkdir, readFile, writeFile } from 'node:fs/promises';
+import { mkdir, readFile, rename, writeFile } from 'node:fs/promises';
 import { createHash } from 'node:crypto';
 import { resolve } from 'node:path';
 import { pathToFileURL } from 'node:url';
@@ -11,8 +11,9 @@ const { sourceRegistry } = await import(source('apps/api/src/sources/registry.ts
 const { createTimezoneResolver } = await import(source('apps/api/src/timezone.ts'));
 const { meetingInputSchema } = await import(source('packages/shared/src/index.ts'));
 const fillTimezone = createTimezoneResolver();
-const output = resolve(new URL('../catalog/meetings.json', import.meta.url).pathname);
-const selected = ['phoenix-aa','tucson-aa','arizona-na','arizona-cma','arizona-ma'];
+const pilot = process.argv.includes('--phoenix-pilot');
+const output = resolve(new URL(pilot ? '../catalog/phoenix-meetings.json' : '../catalog/meetings.json', import.meta.url).pathname);
+const selected = pilot ? ['phoenix-aa','arizona-na'] : ['phoenix-aa','tucson-aa','arizona-na','arizona-cma','arizona-ma'];
 const sources = await Promise.all(selected.map(async (key) => {
   const definition = sourceRegistry[key];
   const base = { key, name: definition.name, directory_url: definition.url, attribution: definition.attribution, fetched_at: new Date().toISOString(), luna_enabled: false };
@@ -26,6 +27,7 @@ const sources = await Promise.all(selected.map(async (key) => {
       if (!parsed.success) { rejected++; continue; }
       const { rawSourceData, onlineNotes, ...m } = parsed.data;
       // Do not copy meeting access passwords, contacts or raw feed payloads.
+      if (pilot) m.onlineUrl = null;
       if (m.onlineUrl) {
         const url = new URL(m.onlineUrl);
         for (const param of [...url.searchParams.keys()]) if (/pwd|pass|token|secret|auth|key/i.test(param)) url.searchParams.delete(param);
@@ -49,7 +51,11 @@ const provenance = [];
 for (const file of ['apps/api/src/sources/registry.ts','apps/api/src/sources/phoenix-aa.ts','apps/api/src/sources/tucson-aa.ts','apps/api/src/sources/arizona-na.ts','apps/api/src/sources/arizona-cma.ts','apps/api/src/sources/arizona-ma.ts','apps/api/src/timezone.ts','packages/shared/src/index.ts']) {
   provenance.push({ file, sha256: createHash('sha256').update(await readFile(resolve(root,file))).digest('hex') });
 }
-await mkdir(resolve(output,'..'), {recursive:true});
-await writeFile(output,JSON.stringify({schema_version:1,region:'Arizona',source_project:root,adapter_provenance:provenance,sources},null,2)+'\n');
+if (!pilot || sources.every((source) => source.status !== 'failed')) {
+  await mkdir(resolve(output,'..'), {recursive:true});
+  const temporary = `${output}.${process.pid}.tmp`;
+  await writeFile(temporary,JSON.stringify({schema_version:1,region:'Arizona',source_project:root,adapter_provenance:provenance,sources},null,2)+'\n');
+  await rename(temporary, output);
+}
 console.log(JSON.stringify(sources.map(({key,status,meetings,rejected_count})=>({key,status,meeting_count:meetings.length,rejected_count})),null,2));
 if (sources.some((s)=>s.status==='failed')) process.exitCode=2;

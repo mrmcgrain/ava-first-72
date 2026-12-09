@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Added private metro Phoenix AA and NA meeting search with source freshness, directory fallback, and bus arrival estimates against the published meeting start.
+
 ### Changed
 - 2026-11-27: Switched Ava’s default voice connection to GPT-Live `gpt-live-1.1` with `gpt-6-sol` for delegated Luna tools, separate conversation/backend prompts, streaming captions, constrained frontend events and Live shutdown. Kept explicit full Realtime rollback and existing resource/transit gates.
 

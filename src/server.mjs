@@ -13,30 +13,37 @@ import { createJourneyPlanner } from './routing/journey.mjs';
 import { createGeocoder } from './routing/geocode.mjs';
 import { createLiveSip } from './phone/live-sip.mjs';
 
+import { loadMeetingSearch } from './luna/search-meetings.mjs';
+
 const config = readConfig();
+const meetingSearch = await loadMeetingSearch(config);
+const browserConfig = { ...config, meetingSearch };
 const catalog = config.catalogBackend === '211-postgres'
   ? await (await import('./resources/211-postgres.mjs')).load211PostgresCatalog(config.databaseUrl)
   : config.catalogBackend === 'postgres'
   ? await (await import('./resources/prisma-catalog.mjs')).loadPrismaCatalog(config.databaseUrl)
   : await loadFixtureCatalog();
 const luna = createLuna({ catalog, scenarioTime: config.scenarioTime });
-let journeyPlanner, feedBridge;
+const browserLuna = meetingSearch ? createLuna({ catalog, meetingSearch, scenarioTime: config.scenarioTime }) : luna;
+let journeyPlanner, browserJourneyPlanner, feedBridge;
 if (config.transitEnabled) {
   const directory = config.transitDataDirectory || new URL('../.local/transit/graph/', import.meta.url).pathname;
   const manifest = JSON.parse(await readFile(`${directory}/manifest.json`, 'utf8'));
   const feeds = createTransitFeeds();
-  journeyPlanner = createJourneyPlanner({ luna, manifest, engineUrl: config.transitUrl, feeds, geocoder: createGeocoder({bounds:manifest.bounds,endpoint:config.geocoderUrl}) });
+  const routing = { manifest, engineUrl: config.transitUrl, feeds, geocoder: createGeocoder({bounds:manifest.bounds,endpoint:config.geocoderUrl}) };
+  journeyPlanner = createJourneyPlanner({ ...routing, luna });
+  browserJourneyPlanner = meetingSearch ? createJourneyPlanner({ ...routing, luna: browserLuna }) : journeyPlanner;
   feedBridge = await startTransitFeedBridge(feeds);
 }
 const provider = config.voiceApi === 'live' ? createLiveProvider(config) : createRealtimeProvider(config);
 const textProvider = config.apiKey && createTextProvider(config);
-const sessions = createSessionService({ ...config, provider, textProvider, luna, journeyPlanner });
+const sessions = createSessionService({ ...config, provider, textProvider, luna: browserLuna, journeyPlanner: browserJourneyPlanner });
 const phoneSessions = config.twilioVoice && createSessionService({ ...config, textProvider, luna, journeyPlanner });
 const sipProvider = config.liveSipSecret && createLiveProvider(config);
 const sipSessions = sipProvider && createSessionService({ ...config, provider: sipProvider, luna, journeyPlanner });
 const liveSip = sipSessions && createLiveSip({ sessions: sipSessions, provider: sipProvider, config });
-const knowledge = createKnowledgeService({ catalog, config });
-const app = createApp({ sessions, config, catalogKind: catalog.kind, catalogSummary: catalog.summary, knowledge, phoneSessions, liveSip });
+const knowledge = createKnowledgeService({ catalog, config: browserConfig });
+const app = createApp({ sessions, config: browserConfig, catalogKind: catalog.kind, catalogSummary: catalog.summary, knowledge, phoneSessions, liveSip });
 const server = app.listen(config.port, '127.0.0.1', () => {
   console.log(`Ava First 72: http://localhost:${config.port}. Catalog: ${catalog.kind}.`);
   console.log(`Guest mode. Voice ${config.apiKey ? 'configured' : 'not configured'}. Transit ${config.transitEnabled ? 'configured' : 'disabled'}. Saving unavailable.`);

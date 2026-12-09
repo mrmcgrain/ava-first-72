@@ -34,7 +34,7 @@ The current fresh Arizona batch contains 2,955 valid weekly schedule records:
 | Arizona CMA | 73 | Success |
 | Arizona MA | 0 | Official directory/feed returned HTTP 403; no bypass attempted |
 
-All meeting sources and records are disabled in the `luna_meetings` schema. Luna has no enabled meeting-search path and its runtime database role has no access to that schema. Recovery Dharma is an additional program in the source registry and is outside this initial 12-step batch. CA, Al-Anon and other unconnected fellowships are coverage gaps. These rows are source schedule records, not a count of unique groups or complete Arizona/national coverage.
+All broad meeting staging gates in the `luna_meetings` schema remain disabled and the runtime role has no access to that schema. The metro Phoenix private browser pilot below uses a separate read-only release snapshot. Recovery Dharma is an additional program in the source registry and is outside this initial 12-step batch. CA, Al-Anon and other unconnected fellowships are coverage gaps. These rows are source schedule records, not a count of unique groups or complete Arizona/national coverage.
 
 Each meeting retains source key plus source meeting ID, fellowship, weekly day/time, explicit IANA timezone, venue/address, format, source tags, provider update date, fetch time and timezone assumption/resolution notes. Missing timezones use the existing resolver and retain its footnote. Online notes/raw contact fields are omitted; credential-bearing join parameters and ambiguous passcode-bearing URLs are stripped or omitted. No meeting passwords are stored in this catalog.
 
@@ -66,3 +66,14 @@ Importing never enables another service. Gates are operator commands and are not
 The dedicated `ava-first-72-catalog` PostgreSQL 17 container uses its own persistent Docker volume and binds only `127.0.0.1:55472`. It restarts with Docker. Credentials are root-only under `/etc/ava-first-72/`; they never enter releases, GitHub or records. `deploy/catalog-db.py <installed-full-SHA> --activate-meals` provisions only this container/database, takes a pre-import dump under `/var/backups/ava-first-72`, imports as the unprivileged Ava user, grants read-only access to `luna211`, activates meals, and verifies health. A failed catalog activation restores the former runtime environment.
 
 Current gate counts appear in authenticated `/api/health`. The backend re-reads gates for each lookup; the health/UI count is a startup snapshot, so restart Ava after an operator gate change to refresh that display. For rollback to a release predating 211 support, first restore the saved pre-211 runtime environment or select `CATALOG_BACKEND=fixture`, then activate that older release. Database data and backups are independent of application releases.
+
+
+## Private metro Phoenix AA and NA search
+
+Refresh the two official feeds with `npm run catalog:fetch-meetings -- --phoenix-pilot` from an Ava checkout with Node 24+ and access to the existing meeting aggregator. A failed feed preserves the previous pilot file. Known invalid rows are excluded and partial imports are reported. Run `node --test test/transit.test.mjs` before deploying a refresh through the private release workflow.
+
+The release reads `catalog/phoenix-meetings.json` only with the real 211 backend and the configured private Projects origin. Browser voice and text share the gate. Phone sessions and the broader meeting staging tables stay outside the pilot. Set `AVA_PHOENIX_MEETINGS=0` and restart to close the pilot without changing the release. The scope dashboard and health endpoint report whether fresh listings are available.
+
+Search returns up to two upcoming listings with physical addresses in the supported metro Phoenix cities. It matches the supplied city or ZIP and does not estimate proximity. Today, tonight from 5 p.m., and tomorrow use Phoenix time. If a source snapshot is older than seven days, its listings are suppressed and the official directory remains available as a fallback. Refreshes are operator-run.
+
+For bus directions, the selected meeting has to come from the same guest session. Ava asks for a public origin and confirms both map matches first. The route leaves now and compares estimated arrival with the published meeting start using the ten-minute planning buffer. The directory remains the place to confirm the current meeting schedule and entrance.

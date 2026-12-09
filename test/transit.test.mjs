@@ -179,3 +179,44 @@ test('destination resolution reapplies gates instead of routing stale or fiction
   assert.equal((await luna.resolveJourneyDestination(id)).id,id);enabled=false;
   assert.equal(await luna.resolveJourneyDestination(id),null);
 });
+
+test('private meeting search hands only a selected, fresh occurrence to the bus planner', async () => {
+  const { createMeetingSearch } = await import('../src/luna/search-meetings.mjs');
+  const { readFile } = await import('node:fs/promises');
+  const snapshot = JSON.parse(await readFile(new URL('../catalog/phoenix-meetings.json', import.meta.url)));
+  let clock = Date.parse(snapshot.sources[0].fetched_at) + 60 * minute;
+  const meetingSearch = createMeetingSearch(snapshot, () => clock);
+  const catalog = { snapshot: async () => ({ fictional: false }) };
+  const luna = createLuna({ catalog, meetingSearch });
+  const lookup = { needs: ['NA'], origin: { description: 'Phoenix, AZ', confidence: 'caller_reported' }, constraints: {}, meeting_window: 'tomorrow' };
+  const result = await luna.searchResources(lookup);
+  assert.equal(result.kind, 'recovery_meetings');
+  assert.equal(result.candidates.length, 2);
+  assert(result.candidates.every((row) => row.fellowship === 'NA' && row.address.includes('Phoenix') && row.source.fetched_at));
+  assert.equal((await luna.searchResources({ ...lookup, origin: { ...lookup.origin, description: 'Tucson' } })).status, 'needs_location');
+  assert.equal((await luna.searchResources({ ...lookup, origin: { ...lookup.origin, description: '85701' } })).status, 'no_match');
+  assert.equal(await createLuna({ catalog }).resolveJourneyDestination(result.candidates[0].id), null);
+
+  const meeting = result.candidates[0];
+  clock = Date.parse(meeting.starts_at) - 60 * minute;
+  const raw = itinerary();
+  for (const record of [raw, ...raw.legs]) {
+    record.startTime += clock - at;
+    record.endTime += clock - at;
+  }
+  const { planner } = setup({ raw, luna, now: () => clock, manifest: { ...manifest, feed_start_date:'19000101', feed_end_date:'21000101' } });
+  const args = { ...request, resource_id: meeting.id };
+  const ctx = { allowedResourceIds: new Set() };
+  assert.equal((await planner.plan(args, ctx)).status, 'needs_resource');
+  ctx.allowedResourceIds.add(meeting.id);
+  assert.equal((await planner.plan({ ...args, confirm_locations: true }, ctx)).status, 'needs_confirmation');
+  const planned = await planner.plan({ ...args, confirm_locations: true }, ctx);
+  assert.equal(planned.status, 'planned');
+  assert.equal(planned.meeting.starts_at, meeting.starts_at);
+  assert.equal(planned.itineraries[0].legs[1].route, '7');
+  assert.deepEqual(planned.itineraries[0].meeting_arrival, { status:'before_start', margin_minutes:20, buffer_minutes:10 });
+  assert.equal(planned.itineraries[0].intake, undefined);
+  clock += 8 * 86400_000;
+  assert.equal((await luna.searchResources(lookup)).status, 'unavailable');
+  assert.equal((await planner.plan(args, ctx)).status, 'unavailable');
+});
