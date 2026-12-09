@@ -178,7 +178,9 @@ export function createJourneyPlanner({ luna, manifest, engineUrl, feeds, fetchIm
           'Street data does not confirm current construction, pedestrian access, heat conditions or wheelchair accessibility.',
           ...(!updates ? ['Live bus updates could not be verified. Times use the published timetable; delays and cancellations may be missing.'] : []),
           ...(!alerts ? ['Current service alerts could not be checked. Confirm disruptions before travelling.'] : []),
-          ...(resource.source?.kind === 'official_public_contact' ? ['The caller must confirm that this physical office is the assigned destination. A route does not establish reporting compliance.'] : []),
+          ...(resource.source?.kind === 'official_public_contact' ? [resource.id === 'averhealth-mesa-country-club'
+            ? 'Follow the Averhealth testing notification for individual reporting instructions.'
+            : 'The caller must confirm that this physical office is the assigned destination. A route does not establish reporting compliance.'] : []),
         ],
       };
     },

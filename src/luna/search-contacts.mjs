@@ -19,7 +19,7 @@ export function searchPublicContacts(inventory, request) {
     const query = normalize(need);
     const names = (inventory.records || []).filter((record) => named(record,query));
     const groups = new Set(names.map((r) => r.group));
-    if (/\b(averhealth|ua|urinalysis)\b|drug test|testing (site|location)/.test(query)) groups.add('ua-testing');
+    if (/\b(averhealth|avery health|ua|urinalysis)\b|drug test|testing (site|location)/.test(query)) groups.add('ua-testing');
     if (/\bprobation\b/.test(query)) groups.add('adult-probation');
     if (/\b(parole|adcrr)\b|community (supervision|reentry)/.test(query)) groups.add('state-parole');
     const ambiguous = /\bpo\b|reporting office|supervision office/.test(query) && !groups.size;
@@ -32,11 +32,12 @@ export function searchPublicContacts(inventory, request) {
     }
     const both = groups.has('adult-probation') && groups.has('state-parole');
     if (ambiguous || both) clarifications.add('Ask whether the caller needs Maricopa County adult probation, Arizona state parole/community supervision, or another jurisdiction before giving a physical office.');
-    const assignedUnknown = /\bmy\b|assigned|where (do|should) i report/.test(query) && !names.length;
+    const city = ['phoenix','mesa','avondale','glendale','scottsdale','tempe','peoria','chandler','gilbert','surprise'].find((value) => contains(query,value));
+    const mesaUaLookup = city === 'mesa' && groups.size === 1 && groups.has('ua-testing');
+    const assignedUnknown = !mesaUaLookup && (/\bmy\b|assigned|where (do|should) i report/.test(query) && !names.length);
     if (assignedUnknown) clarifications.add(groups.has('ua-testing') && groups.size===1
       ? 'Ask which Averhealth site is named on the caller\'s testing notice. Published sites do not establish their assigned provider, location or schedule.'
       : 'Ask for the office name on the caller\'s instructions, if known. Use department assistance to confirm the assignment. Do not ask for a case number, DOC number or birth date to provide public contacts.');
-    const city = ['phoenix','mesa','avondale','glendale','scottsdale','tempe','peoria','chandler','gilbert','surprise'].find((value) => contains(query,value));
     const matchingNames = new Set(names.map((r) => r.id));
     let rows = allowed.filter((record) => groups.has(record.group));
     if (ambiguous || both || (assignedUnknown && !groups.has('ua-testing'))) rows = rows.filter((r) => r.kind === 'department_contact');

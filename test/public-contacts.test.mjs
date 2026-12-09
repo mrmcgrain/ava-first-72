@@ -114,6 +114,12 @@ test('supervision ambiguity, unknown assignments and unsupported jurisdictions n
   for(const need of ['federal probation office','juvenile parole office']){
     const result=await luna.searchResources(input([need]));assert.equal(result.candidates.length,0);assert(result.clarifications.length>0);
   }
+  const mesaUa = await luna.searchResources(input(['Where do I go for my UA in Mesa?']));
+  assert.deepEqual(mesaUa.candidates.map((row) => row.id), ['averhealth-mesa-country-club']);
+  assert.equal(mesaUa.candidates[0].address, '423 N. Country Club Dr. Suite 19, Mesa, AZ 85201');
+  assert.match(mesaUa.candidates[0].published_hours, /Monday through Friday noon to 8 PM/);
+  assert.deepEqual(mesaUa.clarifications, []);
+  assert.equal((await luna.resolveJourneyDestination(mesaUa.candidates[0].id)).address, mesaUa.candidates[0].address);
   const ua=await luna.searchResources(input(['my UA testing']));assert(ua.clarifications.some((v)=>v.includes('testing notice')));
   assert(ua.uncertainties.some((v)=>v.includes('No universal monthly UA schedule')));
 });
