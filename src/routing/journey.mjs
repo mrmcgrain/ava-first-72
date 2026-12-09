@@ -114,12 +114,19 @@ export function createJourneyPlanner({ luna, manifest, engineUrl, feeds, fetchIm
       if (resource.kind === 'recovery_meeting') base.meeting = { starts_at: resource.starts_at, source: resource.source };
       if (/enter\s+(?:through|at|on)|entrance\s+(?:at|on|is)/i.test(resource.intake_text || '') && !args.destination_entrance) return { ...base, status:'needs_clarification', reason:'The listing has specific entrance instructions. Confirm that physical entrance address or cross streets and pass destination_entrance before planning. Do not route to a different side of the site.' };
       if (!context.locations) context.locations = new Map();
+      const mesaAverhealth = resource.id === 'averhealth-mesa-country-club';
+      // The map indexes this building by street address. The caller still
+      // needs the suite from the provider directory when they arrive.
+      const destinationQuery = mesaAverhealth
+        ? resource.address.replace(/\./g, '').replace(/\s+Suite\s+[^,]+(?=,)/i, '')
+        : resource.address;
       let origin, destination;
       try {
         // Sequential calls also preserve Nominatim's service-wide rate limit.
         origin = await geocoder.locate(args.origin, context.locations, {purpose:'origin'});
         if (origin.status !== 'matched') return { ...base, status:'needs_clarification',origin,reason:origin.reason };
-        destination = await geocoder.locate(resource.address, context.locations, {purpose:'destination'});
+        destination = await geocoder.locate(destinationQuery, context.locations, {purpose:'destination'});
+        if (mesaAverhealth && destination.status === 'matched') destination = { ...destination, label: resource.address };
         if (args.destination_entrance && destination.status === 'matched') {
           const entrance = await geocoder.locate(args.destination_entrance, context.locations, {purpose:'origin'});
           if (entrance.status !== 'matched' || Math.hypot((entrance.lat-destination.lat)*111000,(entrance.lon-destination.lon)*93000) > 750) return { ...base,status:'needs_clarification',reason:'The entrance could not be matched near the selected resource. Confirm the physical entrance with the provider; do not choose a different office.' };
@@ -178,7 +185,7 @@ export function createJourneyPlanner({ luna, manifest, engineUrl, feeds, fetchIm
           'Street data does not confirm current construction, pedestrian access, heat conditions or wheelchair accessibility.',
           ...(!updates ? ['Live bus updates could not be verified. Times use the published timetable; delays and cancellations may be missing.'] : []),
           ...(!alerts ? ['Current service alerts could not be checked. Confirm disruptions before travelling.'] : []),
-          ...(resource.source?.kind === 'official_public_contact' ? [resource.id === 'averhealth-mesa-country-club'
+          ...(resource.source?.kind === 'official_public_contact' ? [mesaAverhealth
             ? 'Follow the Averhealth testing notification for individual reporting instructions.'
             : 'The caller must confirm that this physical office is the assigned destination. A route does not establish reporting compliance.'] : []),
         ],

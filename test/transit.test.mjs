@@ -59,6 +59,24 @@ test('directions require a searched resource and confirmation of both geocoded e
   assert.equal((await s.planner.plan({...s.args,origin:'A different starting address',confirm_locations:true},ctx)).status,'needs_confirmation');
 });
 
+test('Mesa Averhealth routes to the mapped building and confirms the full Suite 19 address', async () => {
+  const site = { ...resource, id: 'averhealth-mesa-country-club', address: '423 N. Country Club Dr. Suite 19, Mesa, AZ 85201' };
+  const geocoded = [];
+  const { planner, args } = setup({
+    luna: { resolveJourneyDestination: async () => site },
+    geocoder: { locate: async (query, cache, options) => {
+      if (options.purpose === 'destination') geocoded.push(query);
+      return location;
+    } },
+  });
+  const ctx = { allowedResourceIds: new Set([site.id]) };
+  const preview = await planner.plan({ ...args, resource_id: site.id }, ctx);
+  assert.equal(preview.status, 'needs_confirmation');
+  assert.deepEqual(geocoded, ['423 N Country Club Dr, Mesa, AZ 85201']);
+  assert.equal(preview.locations.destination.label, site.address);
+  assert.equal((await planner.plan({ ...args, resource_id: site.id, confirm_locations: true }, ctx)).status, 'planned');
+});
+
 test('journey assessment changes with cutoff and enforces current walking constraints',async()=>{
   for(const [deadline,status] of [['18:00','estimated_before_cutoff'],['17:45','too_tight'],['17:35','estimated_after_cutoff']]){
     const s=setup({deadline:cutoff(deadline)});const ctx=context();await s.planner.plan(s.args,ctx);
