@@ -19,6 +19,13 @@ export function mergeShareableFindings(previous, result) {
 }
 
 export function listingSummary(record) {
+  if (record.source?.kind === 'official_meeting_directory') {
+    return [
+      record.name, record.address,
+      `Listed meeting start: ${phoenixTime.format(new Date(record.starts_at))} Phoenix time.`,
+      `Confirm the schedule and entrance: ${record.source.url}`,
+    ].filter(Boolean).join('\n');
+  }
   const phones = record.phones?.map(({ number, label }) => `${label}: ${number}`).join('\n')
     || record.contact?.phone;
   return [
@@ -45,7 +52,7 @@ export function journeySummary({ name, trip }) {
     `${name} (first route option)`,
     ...busSteps,
     `Estimated arrival: ${phoenixTime.format(new Date(trip.arrival_at))} Phoenix time. About ${trip.walk_minutes} minutes of walking.`,
-    'Recheck the route and confirm intake before leaving.',
+    trip.meeting_arrival ? 'Recheck the route and confirm the meeting schedule before leaving.' : 'Recheck the route and confirm intake before leaving.',
   ].join('\n');
 }
 
