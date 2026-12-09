@@ -47,6 +47,8 @@ test('Live backend retains real source, assignment and transit confirmation poli
   assert.match(session.instructions, /caller-confirmed intake deadline/);
   assert(!session.input[0].content[0].text.includes('fictional'));
   assert.equal(liveSessionConfig({ ...config, fictional: false }).delegation.responses.tools.length, 1);
+  assert.match(session.instructions, /Speak all address parts aloud, expand AZ to Arizona, and read the ZIP digits individually/);
+  assert.match(session.delegation.responses.instructions, /Include the complete address field verbatim/);
 });
 
 test('Live failures are sanitized and a malformed connection is hung up when possible', async () => {
