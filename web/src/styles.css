@@ -38,3 +38,29 @@
 .chat-cases p { margin: .55rem 0; font-size: .8rem; line-height: 1.5; }
 .chat-cases .audio-button { margin: 0; min-height: 2.35rem; }
 .chat-cases button:disabled { opacity: .55; cursor: default; }
+
+.resource-summary {
+  display: grid;
+  gap: .55rem;
+  margin: 0 26px 18px;
+  padding: 1rem;
+  background: #f1f5ed;
+  border: 1px solid #d5dcd0;
+  border-radius: .65rem;
+  font-size: .8rem;
+}
+.resource-summary h3, .resource-summary p, .resource-summary .audio-button { margin: 0; }
+.resource-summary p:empty { display: none; }
+.summary-options { display: grid; gap: .4rem; }
+.summary-options label { display: flex; align-items: baseline; gap: .5rem; }
+.resource-summary textarea, .resource-summary input[type="tel"] {
+  width: 100%;
+  padding: .55rem;
+  font: inherit;
+  color: inherit;
+  background: #fffefa;
+  border: 1px solid #57715d;
+  border-radius: .45rem;
+}
+.resource-summary textarea { resize: vertical; }
+.resource-summary .audio-button { justify-self: start; }

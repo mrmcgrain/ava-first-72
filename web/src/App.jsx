@@ -3,6 +3,8 @@ import { VoiceClient } from './voice-client.mjs';
 import KnowledgeScope from './KnowledgeScope.jsx';
 import TransitJourney from './TransitJourney.jsx';
 import TextChat from './TextChat.jsx';
+import ResourceSummary from './ResourceSummary.jsx';
+import { mergeShareableFindings } from './resource-summary.mjs';
 
 function MicIcon() {
   return <svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="9" y="2" width="6" height="12" rx="3" stroke="currentColor" strokeWidth="1.7"/><path d="M5 10v2a7 7 0 0 0 14 0v-2M12 19v3m-4 0h8" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round"/></svg>;
@@ -62,6 +64,7 @@ export default function App() {
   const [turns, setTurns] = useState([]);
   const [research, setResearch] = useState('');
   const [result, setResult] = useState(null);
+  const [shareableFindings, setShareableFindings] = useState({});
   const [health, setHealth] = useState(null);
   const [knowledge, setKnowledge] = useState(null);
   const [view, setView] = useState(() => window.location.hash === '#knowledge' ? 'knowledge' : 'conversation');
@@ -84,7 +87,10 @@ export default function App() {
       onTranscript: (turn) => setTurns((previous) => (previous.some((entry) => entry.id === turn.id)
         ? previous.map((entry) => entry.id === turn.id ? turn : entry)
         : [...previous, turn]).slice(-60)),
-      onResult: setResult,
+      onResult: (next) => {
+        setResult(next);
+        setShareableFindings((previous) => mergeShareableFindings(previous, next));
+      },
       onResearch: setResearch,
       onAudioBlocked: setAudioBlocked,
     });
@@ -126,6 +132,7 @@ export default function App() {
             {health && !health.voice_configured && <p className="small">The server needs the authorized OpenAI credential before voice can start.</p>}
             {audioBlocked && <button className="audio-button" onClick={() => audioRef.current.play().then(() => setAudioBlocked(false)).catch(() => setError('Allow audio playback in your browser.'))}>Play Ava audio</button>}
           </div>
+          {status === 'live' && <ResourceSummary findings={shareableFindings}/>}
           {error && <p className="error" role="alert">{error}</p>}
           {research && <p className="research" role="status">{research}</p>}
           <div className="transcript" role="log" aria-label="Temporary conversation transcript" aria-live="polite">{turns.length ? turns.map((turn) => <div className="turn" key={turn.id}><span>{turn.role}</span><p>{turn.text}</p></div>) : <p className="transcript-empty">Your conversation will appear here while the microphone is connected.</p>}</div>
