@@ -48,7 +48,8 @@ export function searchPublicContacts(inventory, request) {
     for (const record of rows) {
       matchedNeeds.add(need);
       const location = normalize(request.origin.description);
-      const score = (matchingNames.has(record.id) ? 1000 : 0) + (record.kind === 'department_contact' ? 100 : 0)
+      const score = (matchingNames.has(record.id) ? 1000 : 0) + (city && normalize(record.city) === city ? 200 : 0)
+        + (record.kind === 'department_contact' ? 100 : 0)
         + (contains(location,normalize(record.city)) ? 50 : 0);
       const previous = selected.get(record.id);
       if (!previous || score > previous.score) selected.set(record.id,{record,score});

@@ -29,7 +29,8 @@ test('public contact directory separates public phones, mail, jurisdiction and u
   const department = contacts.records.find((r) => r.id === 'maricopa-adult-probation-contact');
   assert.equal(department.address,null);assert(department.mailing_address.startsWith('PO Box'));
   const mesa = contacts.records.find((r) => r.id === 'adcrr-mesa-regional');
-  assert.equal(mesa.review_status,'review_required');assert(mesa.review_note.includes('480-387-5300'));assert(mesa.review_note.includes('480-464-1712'));
+  assert.equal(mesa.review_status,'source_checked_call_first');
+  assert.deepEqual(mesa.phones.map((phone) => phone.kind), ['department_main']);
   const bcb = contacts.records.find((r) => r.id === 'maricopa-probation-black-canyon-building-bcb');
   assert(bcb.phones.every((p) => p.kind === 'department_main'));
   assert(contacts.records.filter((r) => r.group === 'ua-testing').every((r) => r.cautions.some((v) => v.includes('No universal monthly schedule'))));
@@ -42,7 +43,7 @@ test('contact validation rejects activation, duplicate IDs, misleading reporting
     (d) => { d.records.find((r) => r.kind === 'department_contact').address = 'Unverified reporting location'; },
     (d) => { d.records[0].phones[0].source_url = 'https://example.com/unsupported'; },
     (d) => { d.records[0].sources[0].url = 'https://user:secret@averhealth.com/locations/'; },
-    (d) => { d.records.find((r) => r.review_status === 'review_required').review_note = null; },
+    (d) => { d.records[0].review_status = 'review_required'; d.records[0].review_note = null; },
   ]) { const copy = structuredClone(contacts);change(copy);assert.equal(contactCatalogSchema.safeParse(copy).success,false); }
 });
 
@@ -54,7 +55,7 @@ test('operator preview shows staged contacts while Luna and its enabled listing 
   assert.deepEqual(overview.scope.service_labels,['Meals']);assert(overview.public_contacts.groups.every((g) => !g.enabled));
   assert.equal((await knowledge.contacts({group:'ua-testing'})).items.length,3);
   const preview = await knowledge.contacts({q:'Mesa',group:'state-parole'});
-  assert.equal(preview.total,1);assert.equal(preview.available,0);assert.equal(preview.items[0].review_status,'review_required');
+  assert.equal(preview.total,1);assert.equal(preview.available,0);assert.equal(preview.items[0].review_status,'source_checked_call_first');
   const luna = createLuna({ catalog, scenarioTime:null });
   for (const need of ['Averhealth','UA testing','probation','parole','adcrr-phoenix-main']) {
     const result = await luna.searchResources({ needs:[need],origin:{description:'Phoenix',confidence:'caller_reported'},constraints:{} });
@@ -72,25 +73,36 @@ test('unavailable contact inventory remains unknown and preview fails without ex
 });
 
 const input = (needs,origin='Phoenix') => ({needs,origin:{description:origin,confidence:'caller_reported'},constraints:{}});
-test('enabled official contact lookup and knowledge browser share gates while the Mesa review hold stays excluded', async () => {
+test('enabled official contact lookup and knowledge browser share gates for both Mesa office address lookups', async () => {
   const {catalog,knowledge}=setup(true);const luna=createLuna({catalog,scenarioTime:null});
   const overview=await knowledge.overview();
-  assert.equal(overview.enabled_listing_count,143);assert.equal(overview.public_contacts.available,16);
-  assert.equal(overview.public_contacts.review_required,1);assert.equal(overview.public_contacts.search_enabled,true);
+  assert.equal(overview.enabled_listing_count,144);assert.equal(overview.public_contacts.available,17);
+  assert.equal(overview.public_contacts.review_required,0);assert.equal(overview.public_contacts.search_enabled,true);
   assert.equal((await knowledge.resources({gate:'ua-testing'})).total,3);
   assert.equal((await knowledge.resources({gate:'adult-probation'})).total,11);
-  assert.equal((await knowledge.resources({gate:'state-parole'})).total,2);
-  assert.equal((await knowledge.resources({q:'adcrr-mesa-regional'})).total,0);
+  assert.equal((await knowledge.resources({gate:'state-parole'})).total,3);
+  assert.equal((await knowledge.resources({q:'adcrr-mesa-regional'})).total,1);
   const averaged=await luna.searchResources(input(['Averhealth Phoenix']));assert.equal(averaged.candidates.length,2);
   assert(averaged.candidates.every((r) => r.city==='Phoenix' && r.source.kind==='official_public_contact'));
   const office=await luna.searchResources(input(['Southport probation office']));
   assert.equal(office.candidates[0].name,'Southport Building / Adult Probation');
   assert.equal(office.candidates[0].phones[0].kind,'department_main');assert.equal(office.candidates[0].screening.assignment_status,'unconfirmed');
-  for(const need of ['Mesa parole office','adcrr-mesa-regional','parole offices']){
-    const result=await luna.searchResources(input([need],'Mesa'));
-    assert(!JSON.stringify(result.candidates).includes('480-387-5300'));assert(!JSON.stringify(result.candidates).includes('480-464-1712'));
-    assert(result.candidates.every((r) => r.id!=='adcrr-mesa-regional'));
-  }
+  const mesaProbation = await luna.searchResources({
+    needs: ['Mesa adult probation office'],
+    origin: { description: 'Unknown', confidence: 'unknown' },
+    constraints: {},
+  });
+  assert.equal(mesaProbation.candidates[0].id, 'maricopa-probation-southeast-justice-center');
+  assert.equal(mesaProbation.candidates[0].address, '222 E Javelina Ave., Suite 100, Mesa, AZ 85210');
+  const mesaParole = await luna.searchResources({
+    needs: ['Mesa parole office'],
+    origin: { description: 'Unknown', confidence: 'unknown' },
+    constraints: {},
+  });
+  assert.equal(mesaParole.candidates[0].id, 'adcrr-mesa-regional');
+  assert.equal(mesaParole.candidates[0].address, '460 N Mesa Dr, Suite 110, Mesa, AZ 85201');
+  assert.equal(mesaParole.candidates[0].phones[0].kind, 'department_main');
+  assert.deepEqual(mesaParole.clarifications, []);
 });
 
 test('supervision ambiguity, unknown assignments and unsupported jurisdictions never pick a physical office',async()=>{
@@ -151,7 +163,11 @@ test('database import preserves gate choices, excludes review holds and keeps ra
   assert.equal((await readContactInventory(pool)).records.length,17);
   assert(inventory.records.every((r) => !r.luna_enabled));
   await pool.query('UPDATE luna_contacts.gates SET enabled=true');
-  await importPublicContacts(pool,contacts);
+  const withHold = structuredClone(contacts);
+  const heldOffice = withHold.records.find((r) => r.id === 'adcrr-mesa-regional');
+  heldOffice.review_status = 'review_required';
+  heldOffice.review_note = 'Test fixture for a held contact.';
+  await importPublicContacts(pool,withHold);
   const enabled = await readContactInventory(pool);assert.equal(enabled.records.filter((r) => r.luna_enabled).length,16);
   assert(!enabled.records.find((r) => r.id==='adcrr-mesa-regional').luna_enabled);
   const client = await pool.connect();const role = `ava_contact_test_${process.pid}`;

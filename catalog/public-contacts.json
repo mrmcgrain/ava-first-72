@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "region": "Phoenix / Maricopa County, Arizona",
-  "checked_at": "2026-11-21T21:36:06.000Z",
+  "checked_at": "2026-12-09T17:52:40.455Z",
   "coverage": "Curated public contacts for three Averhealth sites, ten county adult probation locations plus department assistance, and two state community-reentry offices plus division assistance. This is a staged initial county directory, not a complete Arizona directory or a source of individual reporting instructions.",
   "records": [
     {
@@ -200,7 +200,7 @@
         }
       ],
       "published_hours": "Published building hours: Monday through Friday, 8 AM to 5 PM.",
-      "first_contact_note": "Use the published address only after confirming the caller's assigned reporting location and appointment details. This location page does not publish a direct probation phone; the number shown is the department main line.",
+      "first_contact_note": "Share this published address when asked for the Mesa adult probation office. Confirm assignment and appointment details separately. This location page does not publish a direct probation phone; the number shown is the department main line.",
       "cautions": [
         "Confirm the assigned office and reporting method with the supervising officer or department. Proximity does not establish an assignment.",
         "Published building hours do not establish an appointment, reporting deadline or walk-in acceptance."
@@ -406,7 +406,7 @@
       "agency": "Judicial Branch of Arizona in Maricopa County",
       "jurisdiction": "Maricopa County adult probation; not juvenile or federal supervision",
       "kind": "probation_office",
-      "address": "222 E Javelina Ave., Mesa, AZ 85210",
+      "address": "222 E Javelina Ave., Suite 100, Mesa, AZ 85210",
       "mailing_address": null,
       "city": "Mesa",
       "state": "AZ",
@@ -428,6 +428,14 @@
       "review_status": "source_checked_call_first",
       "review_note": null,
       "sources": [
+        {
+          "title": "Maricopa County Adult Probation specialized services office locations",
+          "url": "https://superiorcourt.maricopa.gov/departments/probation-offices/specialized-services/",
+          "checked_at": "2026-12-09T17:49:28.000Z",
+          "published_year": null,
+          "access": "search_index",
+          "note": "Lists Suite 100 at the Southeast Justice Center."
+        },
         {
           "title": "Southeast Justice Center official location",
           "url": "https://superiorcourt.maricopa.gov/court-locations/southeast-justice-center/",
@@ -841,64 +849,44 @@
       "agency": "Arizona Department of Corrections, Rehabilitation & Reentry",
       "jurisdiction": "Arizona adult state parole / community supervision; Maricopa County office",
       "kind": "community_supervision_office",
-      "address": "460 North Mesa Drive, #211, Mesa, AZ 85201",
+      "address": "460 N Mesa Dr, Suite 110, Mesa, AZ 85201",
       "mailing_address": null,
       "city": "Mesa",
       "state": "AZ",
       "county": "Maricopa",
       "phones": [
         {
-          "number": "480-387-5300",
-          "label": "Office phone in the 2025 ADCRR directory",
-          "kind": "site",
-          "source_url": "https://corrections.az.gov/sites/default/files/documents/policies/2025%20EOP%20Final.pdf"
-        },
-        {
-          "number": "602-771-5500",
-          "label": "Community Reentry assistance; confirm current office details",
-          "kind": "assistance",
-          "source_url": "https://corrections.az.gov/office-deputy-directors/deputy-director-oddo/assessment-reentry-and-community-supervision"
-        },
-        {
-          "number": "480-464-1712",
-          "label": "Different Mesa Regional number in Arizona agency directory; unresolved",
-          "kind": "alternate_needs_review",
-          "source_url": "https://az.gov/government/agency-directory/corrections-rehabilitation-reentry-department"
+          "number": "602-542-5497",
+          "label": "ADCRR central office main line (Mesa direct line unconfirmed)",
+          "kind": "department_main",
+          "source_url": "https://corrections.az.gov/mesa-regional-office"
         }
       ],
       "published_hours": null,
-      "first_contact_note": "The office address and direct number are published in a 2025 agency document. Call Community Reentry assistance to confirm current details and the caller's assigned office.",
+      "first_contact_note": "Share the current public Mesa Regional Office address when asked. Confirm assignment and reporting instructions separately if the caller plans to report there.",
       "cautions": [
         "Adult state post-prison supervision is separate from Maricopa County probation and federal supervision.",
         "Confirm the assigned reporting office, officer and instructions before traveling. No assignment or legal compliance can be inferred from this directory.",
-        "2025 document information may have changed. No current reporting hours or walk-in policy were verified."
+        "The published number is the ADCRR central office line. Current direct office phone, reporting hours and walk-in policy are unconfirmed."
       ],
-      "review_status": "review_required",
-      "review_note": "Official sources disagree: ADCRR's 2025 directory lists 480-387-5300, while the Arizona agency directory lists 480-464-1712. Confirm with Community Reentry assistance before activation or referral.",
+      "review_status": "source_checked_call_first",
+      "review_note": null,
       "sources": [
         {
-          "title": "ADCRR 2025 EOP public office directory",
-          "url": "https://corrections.az.gov/sites/default/files/documents/policies/2025%20EOP%20Final.pdf",
-          "checked_at": "2026-11-21T21:36:06.000Z",
-          "published_year": 2025,
-          "access": "search_index",
-          "note": "Official page/document retrieved through public search index; direct requests returned HTTP 403. No telephone confirmation."
-        },
-        {
-          "title": "Current Community Reentry division contact",
-          "url": "https://corrections.az.gov/office-deputy-directors/deputy-director-oddo/assessment-reentry-and-community-supervision",
-          "checked_at": "2026-11-21T21:36:06.000Z",
+          "title": "ADCRR Mesa Regional Office",
+          "url": "https://corrections.az.gov/mesa-regional-office",
+          "checked_at": "2026-12-09T17:52:40.455Z",
           "published_year": null,
           "access": "search_index",
-          "note": "Official page/document retrieved through public search index; direct requests returned HTTP 403. No telephone confirmation."
+          "note": "Lists Suite 110. The number is shown under central ADCRR contact information."
         },
         {
-          "title": "Arizona government ADCRR agency directory",
-          "url": "https://az.gov/government/agency-directory/corrections-rehabilitation-reentry-department",
-          "checked_at": "2026-11-21T21:36:06.000Z",
+          "title": "ADCRR Community Reentry Offices",
+          "url": "https://corrections.az.gov/community-reentry-offices",
+          "checked_at": "2026-12-09T17:49:28.000Z",
           "published_year": null,
           "access": "search_index",
-          "note": "Official page/document retrieved through public search index; direct requests returned HTTP 403. No telephone confirmation."
+          "note": "Lists the Mesa Regional Office at Suite 110."
         }
       ]
     }
