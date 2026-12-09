@@ -93,7 +93,7 @@ export function createKnowledgeService({ catalog, config, now = () => new Date()
       const pilotAvailable = pilotSources.reduce((sum, source) => sum + source.available, 0);
       const summary = snapshot.fictional
         ? { resource_count: snapshot.resources.length, enabled_resource_count: access.allowed.size, enabled_gates: [...access.enabled], downloaded_at: null }
-        : { ...catalogSummary(snapshot), enabled_resource_count: access.allowed.size, enabled_gates: [...access.enabled] };
+        : { ...(snapshot.imported_summary || catalogSummary(snapshot)), enabled_resource_count: access.allowed.size, enabled_gates: [...access.enabled] };
       return {
         checked_at: now(), instance: config.publicOrigin ? 'hosted' : 'local', fictional: snapshot.fictional,
         catalog_summary: summary, enabled_listing_count: catalog.contactInventory && !contactsKnown ? null : access.allowed.size + allowedContacts.length, gates,

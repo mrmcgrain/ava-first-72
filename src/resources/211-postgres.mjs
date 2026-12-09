@@ -3,6 +3,7 @@ import { Pool } from 'pg';
 import { assertIsolatedDatabase } from './prisma-catalog.mjs';
 import { importedCatalogSchema, catalogSummary } from './211-contracts.mjs';
 import { gateDefinitions, gateAssignments, resourceAccess } from './211-policy.mjs';
+import { includeTreatmentDirectory } from './treatment-directory.mjs';
 import { readMeetingInventory } from './knowledge-inventory.mjs';
 import { readContactInventory, contactAccess } from './public-contacts.mjs';
 
@@ -74,14 +75,14 @@ export async function load211PostgresCatalog(url) {
       const gates = (await client.query('SELECT key, label, enabled FROM luna211.gates ORDER BY key')).rows;
       const resource_gates = (await client.query('SELECT resource_id, gate_key FROM luna211.resource_gates ORDER BY resource_id, gate_key')).rows;
       await client.query('COMMIT');
-      return { ...data, gates, resource_gates };
+      return includeTreatmentDirectory({ ...data, gates, resource_gates });
     } catch (error) { await client.query('ROLLBACK').catch(() => {}); throw error; }
     finally { client.release(); }
   };
   try {
     const initial = await snapshot();
     const enabled = new Set(initial.gates.filter((g) => g.enabled).map((g) => g.key));
-    const summary = { ...catalogSummary(initial), enabled_gates: [...enabled], enabled_resource_count: resourceAccess(initial).allowed.size };
+    const summary = { ...initial.imported_summary, enabled_gates: [...enabled], enabled_resource_count: resourceAccess(initial).allowed.size };
     const contacts = await readContactInventory(pool);
     summary.enabled_contact_count = contactAccess(contacts).length;
     summary.enabled_listing_count = summary.enabled_resource_count + summary.enabled_contact_count;

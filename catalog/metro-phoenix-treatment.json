@@ -1,0 +1,164 @@
+[
+  {
+    "id": "treatment-metro-aurora-east",
+    "name": "Aurora Behavioral Health East",
+    "address": "6350 S Maple Ave, Tempe, Maricopa, AZ, 85283",
+    "phone": "480-345-5420",
+    "levels": [
+      "detox"
+    ],
+    "description": "Adult inpatient medical withdrawal management for alcohol or drug use.",
+    "intake": "Call Aurora’s patient services line for a Tempe assessment and current intake instructions.",
+    "provider_url": "https://www.auroraarizona.com/programs",
+    "directory": "SAMHSA",
+    "directory_url": "https://www.samhsa.gov/data/sites/default/files/reports/rpt57009/National_Directory_SU_facilities_2025.pdf",
+    "additional_sources": [
+      "https://www.auroraarizona.com/contact/arizona-contact-information"
+    ],
+    "checked_at": "2026-12-09"
+  },
+  {
+    "id": "treatment-metro-aurora-west",
+    "name": "Aurora Behavioral Health West",
+    "address": "6015 W Peoria Ave, Glendale, Maricopa, AZ, 85302",
+    "phone": "480-345-5420",
+    "levels": [
+      "detox"
+    ],
+    "description": "Adult inpatient medical withdrawal management for alcohol or drug use.",
+    "intake": "Call Aurora’s patient services line for a Glendale assessment and current intake instructions.",
+    "provider_url": "https://www.auroraarizona.com/programs",
+    "directory": "SAMHSA",
+    "directory_url": "https://www.samhsa.gov/data/sites/default/files/reports/rpt57009/National_Directory_SU_facilities_2025.pdf",
+    "additional_sources": [
+      "https://www.auroraarizona.com/contact/arizona-contact-information"
+    ],
+    "checked_at": "2026-12-09"
+  },
+  {
+    "id": "treatment-metro-banner-scottsdale",
+    "name": "Banner Behavioral Health Hospital, Scottsdale",
+    "address": "7575 E Earll Dr, Scottsdale, Maricopa, AZ, 85251",
+    "phone": "602-254-4357",
+    "levels": [
+      "detox",
+      "outpatient"
+    ],
+    "description": "Hospital-based medical detoxification and intensive outpatient behavioral health services.",
+    "intake": "Call for an assessment and confirm which service and entrance to use.",
+    "provider_url": "https://www.bannerhealth.com/locations/scottsdale/banner-behavioral-health-hospital/behavioral-health",
+    "directory": "SAMHSA",
+    "directory_url": "https://www.samhsa.gov/data/sites/default/files/reports/rpt57009/National_Directory_SU_facilities_2025.pdf",
+    "additional_sources": [
+      "https://www.bannerhealth.com/locations/scottsdale/banner-behavioral-health-hospital"
+    ],
+    "checked_at": "2026-12-09"
+  },
+  {
+    "id": "treatment-metro-cms-cactus",
+    "name": "Community Medical Services, Phoenix Cactus",
+    "address": "2806 W Cactus Rd, Phoenix, Maricopa, AZ, 85029",
+    "phone": "602-607-4700",
+    "levels": [
+      "outpatient"
+    ],
+    "description": "Outpatient opioid treatment program.",
+    "intake": "Call the Cactus clinic for opioid treatment intake and verify dosing hours separately.",
+    "provider_url": "https://communitymedicalservices.org/locations/addiction-treatment-phoenix-arizona-cactus/",
+    "directory": "AHCCCS",
+    "directory_url": "https://www.azahcccs.gov/Members/BehavioralHealthServices/OpioidUseDisorderAndTreatment/Locating_Treatment.html",
+    "additional_sources": [
+      "https://communitymedicalservices.org/recovery-wellness-center/",
+      "https://www.samhsa.gov/data/sites/default/files/reports/rpt57009/National_Directory_SU_facilities_2025.pdf#page=64"
+    ],
+    "checked_at": "2026-12-09"
+  },
+  {
+    "id": "treatment-metro-its-west",
+    "name": "Intensive Treatment Systems, West Clinic Access Point",
+    "address": "4136 N 75th Ave, Suite 116, Phoenix, Maricopa, AZ, 85033",
+    "phone": "623-247-1234",
+    "levels": [
+      "outpatient"
+    ],
+    "description": "Outpatient opioid treatment and intake at the West Clinic Access Point.",
+    "intake": "Call the West Clinic to confirm intake and medication hours.",
+    "provider_url": "https://itsofaz.com/west-clinic-access-point/",
+    "directory": "AHCCCS",
+    "directory_url": "https://www.azahcccs.gov/Members/BehavioralHealthServices/OpioidUseDisorderAndTreatment/Locating_Treatment.html",
+    "additional_sources": [],
+    "checked_at": "2026-12-09"
+  },
+  {
+    "id": "treatment-metro-nac-outpatient",
+    "name": "Native American Connections Outpatient Treatment Center",
+    "address": "337 E Virginia Ave, Building B, Phoenix, Maricopa, AZ, 85004",
+    "phone": "602-424-2060",
+    "levels": [
+      "outpatient"
+    ],
+    "description": "Intensive outpatient substance-use and co-occurring treatment.",
+    "intake": "Call for an assessment and confirm assessment hours before going to Building B.",
+    "provider_url": "https://www.nativeconnections.org/addiction-treatment/outpatient/",
+    "directory": "SAMHSA",
+    "directory_url": "https://www.samhsa.gov/data/sites/default/files/reports/rpt57009/National_Directory_SU_facilities_2025.pdf#page=69",
+    "additional_sources": [
+      "https://www.nativeconnections.org/addiction-treatment/walk-in/"
+    ],
+    "checked_at": "2026-12-09"
+  },
+  {
+    "id": "treatment-metro-nac-patina",
+    "name": "Native American Connections, Patina Wellness Center",
+    "address": "337 E Virginia Ave, Building A, Phoenix, Maricopa, AZ, 85004",
+    "phone": "602-424-2060",
+    "levels": [
+      "residential"
+    ],
+    "description": "Residential treatment designed for adult women, two-spirit people, pregnant parents and qualifying families.",
+    "intake": "Call for placement and assessment. The provider lists its outpatient intake assessment in Building B. Confirm your entrance before travel.",
+    "provider_url": "https://www.nativeconnections.org/addiction-treatment/residential/",
+    "directory": "SAMHSA",
+    "directory_url": "https://www.samhsa.gov/data/sites/default/files/reports/rpt57009/National_Directory_SU_facilities_2025.pdf#page=69",
+    "additional_sources": [
+      "https://www.nativeconnections.org/addiction-treatment/walk-in/"
+    ],
+    "checked_at": "2026-12-09",
+    "intake_address": "337 E Virginia Ave, Building B, Phoenix, Maricopa, AZ, 85004"
+  },
+  {
+    "id": "treatment-metro-cplc-corazon",
+    "name": "CPLC Corazón Residential Treatment",
+    "address": "3639 W Lincoln St, Phoenix, Maricopa, AZ, 85009",
+    "phone": "602-233-9747",
+    "levels": [
+      "residential"
+    ],
+    "description": "Adult residential substance-use treatment at CPLC Corazón.",
+    "intake": "Call Corazón to confirm intake, program fit and availability.",
+    "provider_url": "https://www.cplc.org/programs/substance-abuse",
+    "directory": "SAMHSA",
+    "directory_url": "https://www.samhsa.gov/data/sites/default/files/reports/rpt57009/National_Directory_SU_facilities_2025.pdf",
+    "additional_sources": [],
+    "checked_at": "2026-12-09"
+  },
+  {
+    "id": "treatment-metro-crossroads-east",
+    "name": "Crossroads East Campus",
+    "address": "1845 E Ocotillo Rd, Phoenix, Maricopa, AZ, 85016",
+    "phone": "602-263-5242",
+    "levels": [
+      "residential"
+    ],
+    "description": "Residential substance-use treatment campus for men.",
+    "intake": "Call Crossroads admissions to confirm placement. The published admissions office is on East Osborn Road, separate from the East Campus.",
+    "provider_url": "https://thecrossroadsinc.org/locations/east-center/",
+    "directory": "SAMHSA",
+    "directory_url": "https://www.samhsa.gov/data/sites/default/files/reports/rpt57009/National_Directory_SU_facilities_2025.pdf#page=65",
+    "additional_sources": [
+      "https://thecrossroadsinc.org/admissions/"
+    ],
+    "checked_at": "2026-12-09",
+    "intake_address": "2002 E Osborn Rd, Phoenix, Maricopa, AZ, 85016"
+  }
+]

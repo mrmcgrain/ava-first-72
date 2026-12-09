@@ -7,7 +7,7 @@ export const gateDefinitions = [
   { key: 'utilities', label: 'Utility Assistance', exports: ['E03'], aliases: ['utilities','utility','utility assistance','electric bill','electricity','water bill','gas bill'] },
   { key: 'food', label: 'Food Resources', exports: ['E04'], aliases: ['food','food bank','groceries','pantry','food delivery','wic'] },
   { key: 'mental-health', label: 'Mental Health Resources', exports: ['E05'], aliases: ['mental health','counseling','counselling','therapy','emotional support'] },
-  { key: 'substance-use', label: 'Substance Use Resources', exports: ['E06'], aliases: ['substance use','substance abuse','recovery','addiction','detox','sobriety','alcohol','drug treatment','alcohol treatment','rehab','opioid','opioids','fentanyl','tobacco','nicotine','quit smoking','substance use treatment'] },
+  { key: 'substance-use', label: 'Substance Use Resources', exports: ['E06'], aliases: ['substance use','substance abuse','recovery','addiction','detox','detoxification','sobriety','alcohol','drug treatment','alcohol treatment','rehab','opioid','opioids','fentanyl','tobacco','nicotine','quit smoking','substance use treatment','outpatient treatment','outpatient','iop','residential treatment','residential rehab','withdrawal management'] },
   { key: 'transportation', label: 'Transportation', exports: ['E07'], aliases: ['transportation','transport','bus','bus pass','bus passes','ride','rides','transit'] },
   { key: 'heat-relief', label: 'Heat Relief', exports: ['E08'], aliases: ['heat relief','cooling','cooling center','heat','hydration'] },
 ];
@@ -33,7 +33,8 @@ export function resourceAccess(snapshot) {
   const records = new Map((snapshot.resources || []).map((record) => [record.id, record]));
   for (const row of snapshot.resource_gates || []) {
     if (!enabled.has(row.gate_key)) continue;
-    if (row.gate_key === 'substance-use' && !substanceUseReview(records.get(row.resource_id))) continue;
+    const record = records.get(row.resource_id);
+    if (row.gate_key === 'substance-use' && !record?.provider_review?.directory && !substanceUseReview(record)) continue;
     if (!allowed.has(row.resource_id)) allowed.set(row.resource_id, new Set());
     allowed.get(row.resource_id).add(row.gate_key);
   }

@@ -46,6 +46,7 @@ export function createLuna({ catalog, meetingSearch, scenarioTime = '2026-11-20T
       if (snapshot.fictional !== false) return null;
       const result = await search211({ snapshot, request, routePlanner, at: now(), destinationLookup: true });
       const resource = result.candidates.find((record) => record.id === id);
+      if (resource?.provider_review?.intake_address) return { ...resource, address: resource.provider_review.intake_address };
       if (resource || !catalog.contactInventory) return resource || null;
       const inventory = await catalog.contactInventory().catch(() => ({status:'unavailable',records:[],gates:[]}));
       return searchPublicContacts(inventory, request).candidates.find((record) => record.id === id) || null;

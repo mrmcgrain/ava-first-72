@@ -138,3 +138,26 @@ test('substance-use gate exposes only reviewed facts and matches specialty and v
   assert((await search('tobacco', 'Winslow')).candidates.some((r) => r.id === 'R0632'));
   assert.equal((await service().searchResources(input(['substance use']))).candidates.length, 0);
 });
+
+test('reviewed treatment directory distinguishes detox, outpatient and residential care', async () => {
+  const { includeTreatmentDirectory } = await import('../src/resources/treatment-directory.mjs');
+  const gates = gateDefinitions.map((gate) => ({ ...gate, enabled: gate.key === 'substance-use' }));
+  const membership = gateAssignments(data);
+  const snapshot = includeTreatmentDirectory({ ...data, gates, resource_gates: membership });
+  const luna = createLuna({ catalog: { snapshot: async () => snapshot } });
+  const lookup = async (need, description = 'metro Phoenix') => (await luna.searchResources({
+    ...input([need]), origin: { description, confidence: 'caller_reported' },
+  })).candidates;
+  const detox = await lookup('detox');
+  assert.equal(detox.length, 3);
+  assert(detox.every((row) => row.source.kind === 'official_treatment_directory' && row.provider_review.levels.includes('detox')));
+  assert((await lookup('outpatient treatment', 'Phoenix')).some((row) => row.id === 'treatment-metro-cms-cactus'));
+  const residential = await lookup('residential treatment');
+  assert.deepEqual(residential.map((row) => row.id).sort(), ['treatment-metro-cplc-corazon', 'treatment-metro-crossroads-east', 'treatment-metro-nac-patina']);
+  assert.match((await luna.resolveJourneyDestination('treatment-metro-nac-patina')).address, /Building B/);
+  assert.deepEqual(await lookup('detox', 'Tucson'), []);
+  const closed = includeTreatmentDirectory({ ...data, gates: [], resource_gates: membership });
+  assert.equal(closed.resources.length, data.resources.length);
+  assert.equal(resourceAccess(snapshot).allowed.size, 18);
+  assert.equal(snapshot.imported_summary.resource_count, 712);
+});
