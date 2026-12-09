@@ -110,3 +110,22 @@ Two more sites have published service and contact information, with unresolved s
 - Intensive Treatment Systems Thunderbird in Glendale publishes Suite 300 at 13820 N 51st Ave. SAMHSA's opioid treatment directory lists Suite 400 and the same clinic phone, 602-938-2301. [Clinic page](https://itsofaz.com/thunderbird-clinic/) · [SAMHSA directory](https://www.samhsa.gov/find-help/locators/opioid-treatment-program-directory?order=value_3&page=1&sort=asc&state=All)
 
 Intensive Treatment Systems San Tan Valley has a matching clinic address in the provider and AHCCCS sources, at 36375 N Gantzel Rd, Suite 101, San Tan Valley, AZ 85140. Its clinic page publishes centralized intake at 855-245-6350 and a walk-in or appointment option. It is a Pinal County candidate to consider when extending the current Maricopa County supplement. [San Tan clinic](https://itsofaz.com/san-tan-clinic/) · [AHCCCS report](https://www.azahcccs.gov/shared/Downloads/Reporting/2026/AnnualSubstanceUseTreatmentReport-SFY2025.pdf#page=42)
+
+## Estrella and Thunderbird intake suite follow-up
+
+- **Recovia Estrella.** Suite 250 at 9250 W Thomas Rd, Phoenix, is the published practice address in Recovia's referral packet and CMS NPPES, as well as AHCCCS and Recovia's location directory. The provider's clinic directions still say Suite 201. The intake check-in suite remains unconfirmed. Recovia's directory lists 623-234-4130 for Estrella. [Referral packet](https://www.recovia.com/images/forms/referral_form.pdf#page=2) · [CMS NPPES](https://npiregistry.cms.hhs.gov/api/?version=2.1&number=1376275339) · [Clinic directions](https://www.recovia.com/location/estrella/)
+- **ITS Thunderbird.** The provider and CMS NPPES identify Suite 300 at 13820 N 51st Ave, Glendale, as the main clinic address. CMS also lists Suite 400 as a secondary practice location, and SAMHSA lists Suite 400 for the certified opioid treatment program. Both suites are documented at the same street address. Public sources do not specify where new opioid-treatment patients check in. The clinic publishes 602-938-2301. [Clinic page](https://itsofaz.com/thunderbird-clinic/) · [CMS NPPES](https://npiregistry.cms.hhs.gov/api/?version=2.1&number=1750178588) · [SAMHSA directory](https://www.samhsa.gov/find-help/locators/opioid-treatment-program-directory?order=value_4&page=12&sort=desc&state=All)
+
+Both locations remain outside the searchable catalog pending intake confirmation.
+
+## Five additional outpatient opioid treatment listings
+
+| Site | Published address | Published contact |
+| --- | --- | --- |
+| [Community Medical Services Glendale](https://communitymedicalservices.org/locations/addiction-treatment-glendale-arizona/) | 5002 W Glendale Ave, Suites 101–102, Glendale, AZ 85301 | 623-233-1099 |
+| [Community Medical Services Peoria](https://communitymedicalservices.org/locations/addiction-treatment-peoria-arizona/) | 10689 N 99th Ave, Peoria, AZ 85345 | 623-233-1333 |
+| [Community Medical Services Tempe on Rural](https://communitymedicalservices.org/locations/addiction-treatment-tempe-arizona-rural/) | 2525 S Rural Rd, Suite 10N, Tempe, AZ 85282 | 480-977-1800 |
+| [Community Medical Services Phoenix on 7th Avenue](https://communitymedicalservices.org/locations/addiction-treatment-phoenix-arizona-7th-avenue/) | 3333 N 7th Ave, Phoenix, AZ 85013 | 602-753-3360 |
+| [Sunlight Medical Services](https://sunlight-ms.com/contact-sunlight-medical-services/) | 5750 W Thunderbird Rd, Suite F-640, Glendale, AZ 85306 | 855-920-1104 for intake |
+
+Use the Community Medical Services clinic pages for the published patient-facing suite numbers. SAMHSA's certified footprint includes additional suites at Glendale and Tempe. Sunlight's provider intake number agrees with the SAMHSA national treatment directory, and CARF confirms outpatient opioid treatment. Community Medical Services lists its South Central Phoenix location as coming soon. [SAMHSA opioid treatment directory](https://www.samhsa.gov/find-help/locators/opioid-treatment-program-directory?order=value_4&page=12&sort=desc&state=All) · [SAMHSA Sunlight listing](https://www.samhsa.gov/data/sites/default/files/reports/rpt57009/National_Directory_SU_facilities_2025.pdf#page=51) · [CARF Sunlight listing](https://carf.org/provider/sunlight-medical-services-pllc-dba-sunlight-medical-services-322132/) · [Coming soon](https://communitymedicalservices.org/location-category/coming-soon/)

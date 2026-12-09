@@ -187,12 +187,17 @@ test('reviewed treatment directory distinguishes detox, outpatient and residenti
     ['Recovia Deer Valley', 'Phoenix', 'recovia-deer-valley'],
     ['Recovia I-17 & Northern', 'Phoenix', 'recovia-i17-northern'],
     ['Recovia Midtown', 'Phoenix', 'recovia-midtown'],
+    ['Community Medical Services Glendale', 'Glendale', 'cms-glendale'],
+    ['Community Medical Services Peoria', 'Peoria', 'cms-peoria'],
+    ['Community Medical Services Tempe on Rural', 'Tempe', 'cms-tempe-rural'],
+    ['Community Medical Services Phoenix 7th Avenue', 'Phoenix', 'cms-phoenix-7th'],
+    ['Sunlight Medical Services', 'Glendale', 'sunlight-glendale'],
     ['Intensive Treatment Systems Central Clinic', 'Phoenix', 'its-central'],
     ['Intensive Treatment Systems North Clinic', 'Phoenix', 'its-north'],
   ]) {
     const match = (await lookup(name, city)).find((row) => row.id === `treatment-metro-${id}`);
     assert.deepEqual(match?.provider_review.levels, ['outpatient'], name);
   }
-  assert.equal(resourceAccess(snapshot).allowed.size, 58);
+  assert.equal(resourceAccess(snapshot).allowed.size, 63);
   assert.equal(snapshot.imported_summary.resource_count, 712);
 });

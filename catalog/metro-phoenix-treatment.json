@@ -872,5 +872,87 @@
       "https://www.recovia.com/substance-use/"
     ],
     "checked_at": "2026-12-09"
+  },
+  {
+    "id": "treatment-metro-cms-glendale",
+    "name": "Community Medical Services, Glendale",
+    "address": "5002 W Glendale Ave, Suites 101-102, Glendale, Maricopa, AZ, 85301",
+    "phone": "623-233-1099",
+    "levels": [
+      "outpatient"
+    ],
+    "description": "Outpatient opioid treatment program.",
+    "intake": "Call the clinic to confirm assessment, intake and dosing hours.",
+    "provider_url": "https://communitymedicalservices.org/locations/addiction-treatment-glendale-arizona/",
+    "directory": "Provider",
+    "directory_url": "https://communitymedicalservices.org/location-category/arizona/",
+    "additional_sources": [],
+    "checked_at": "2026-12-09"
+  },
+  {
+    "id": "treatment-metro-cms-peoria",
+    "name": "Community Medical Services, Peoria",
+    "address": "10689 N 99th Ave, Peoria, Maricopa, AZ, 85345",
+    "phone": "623-233-1333",
+    "levels": [
+      "outpatient"
+    ],
+    "description": "Outpatient opioid treatment program.",
+    "intake": "Call the clinic to confirm assessment, intake and dosing hours.",
+    "provider_url": "https://communitymedicalservices.org/locations/addiction-treatment-peoria-arizona/",
+    "directory": "Provider",
+    "directory_url": "https://communitymedicalservices.org/location-category/arizona/",
+    "additional_sources": [],
+    "checked_at": "2026-12-09"
+  },
+  {
+    "id": "treatment-metro-cms-tempe-rural",
+    "name": "Community Medical Services, Tempe on Rural",
+    "address": "2525 S Rural Rd, Suite 10N, Tempe, Maricopa, AZ, 85282",
+    "phone": "480-977-1800",
+    "levels": [
+      "outpatient"
+    ],
+    "description": "Outpatient opioid treatment program.",
+    "intake": "Call the clinic to confirm assessment, intake and dosing hours.",
+    "provider_url": "https://communitymedicalservices.org/locations/addiction-treatment-tempe-arizona-rural/",
+    "directory": "Provider",
+    "directory_url": "https://communitymedicalservices.org/location-category/arizona/",
+    "additional_sources": [],
+    "checked_at": "2026-12-09"
+  },
+  {
+    "id": "treatment-metro-cms-phoenix-7th",
+    "name": "Community Medical Services, Phoenix 7th Avenue",
+    "address": "3333 N 7th Ave, Phoenix, Maricopa, AZ, 85013",
+    "phone": "602-753-3360",
+    "levels": [
+      "outpatient"
+    ],
+    "description": "Outpatient opioid treatment program.",
+    "intake": "Call the clinic to confirm assessment, intake and dosing hours.",
+    "provider_url": "https://communitymedicalservices.org/locations/addiction-treatment-phoenix-arizona-7th-avenue/",
+    "directory": "Provider",
+    "directory_url": "https://communitymedicalservices.org/location-category/arizona/",
+    "additional_sources": [],
+    "checked_at": "2026-12-09"
+  },
+  {
+    "id": "treatment-metro-sunlight-glendale",
+    "name": "Sunlight Medical Services, Glendale",
+    "address": "5750 W Thunderbird Rd, Suite F-640, Glendale, Maricopa, AZ, 85306",
+    "phone": "855-920-1104",
+    "levels": [
+      "outpatient"
+    ],
+    "description": "Outpatient opioid treatment program.",
+    "intake": "Call the published Sunlight intake line to confirm assessment and intake arrangements.",
+    "provider_url": "https://sunlight-ms.com/contact-sunlight-medical-services/",
+    "directory": "SAMHSA",
+    "directory_url": "https://www.samhsa.gov/data/sites/default/files/reports/rpt57009/National_Directory_SU_facilities_2025.pdf#page=51",
+    "additional_sources": [
+      "https://carf.org/provider/sunlight-medical-services-pllc-dba-sunlight-medical-services-322132/"
+    ],
+    "checked_at": "2026-12-09"
   }
 ]
