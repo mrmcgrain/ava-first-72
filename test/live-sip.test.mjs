@@ -48,7 +48,11 @@ test('signed inbound GPT-Live SIP selects marin and runs gated Luna over one sid
     receive(event) { this.emit('message', Buffer.from(JSON.stringify(event))); }
     close() { this.emit('close'); }
   }
-  const liveSip = createLiveSip({ config, provider, sessions, Socket });
+  const logs = [];
+  const liveSip = createLiveSip({
+    config, provider, sessions, Socket,
+    log: { info: (...entry) => logs.push(entry), warn: (...entry) => logs.push(entry) },
+  });
   const server = createApp({ config, liveSip }).listen(0, '127.0.0.1');
   await once(server, 'listening');
   t.after(async () => {
@@ -103,6 +107,9 @@ test('signed inbound GPT-Live SIP selects marin and runs gated Luna over one sid
   }));
   nested({ type: 'response.completed' });
   await continued;
+  assert.deepEqual(logs, [
+    ['Ava Live SIP Luna executed', { tool: 'luna_search_resources', outcome: 'results' }],
+  ]);
   assert.equal(socket.sent.length, 2);
   assert.equal(socket.sent[0].item.call_id, 'call_meal');
   const findings = JSON.parse(socket.sent[0].item.output);

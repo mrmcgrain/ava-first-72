@@ -59,8 +59,21 @@ export function createLiveSip({ sessions, provider, config, Socket = WebSocket, 
       try {
         const results = await Promise.all(pending.map(async (call) => {
           try {
-            return (await sessions.execute(session.id, session.token, call)).output;
+            const { output } = await sessions.execute(session.id, session.token, call);
+            const outcome = {
+              partial: 'results',
+              no_match: 'no_match',
+              ok: 'results',
+              unavailable: 'unavailable',
+              error: 'error',
+            };
+            log.info('Ava Live SIP Luna executed', {
+              tool: call.name,
+              outcome: Object.hasOwn(outcome, output.status) ? outcome[output.status] : 'other',
+            });
+            return output;
           } catch {
+            log.warn('Ava Live SIP Luna execution rejected');
             return { status: 'error', message: 'The Luna lookup could not be completed.' };
           }
         }));
