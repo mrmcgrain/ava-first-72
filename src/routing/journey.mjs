@@ -6,6 +6,16 @@ const phoenix = new Intl.DateTimeFormat('en-CA', { timeZone: 'America/Phoenix', 
 const local = (at) => Object.fromEntries(phoenix.formatToParts(new Date(at)).map((p) => [p.type, p.value]));
 const iso = (at) => new Date(Number(at)).toISOString();
 export const ARRIVAL_BUFFER_MINUTES = 10;
+// Pin from the Mesa location's Get Directions link at https://averhealth.com/locations/.
+// It identifies the site, not a separately verified suite entrance.
+const MESA_AVERHEALTH = {
+  id: 'averhealth-mesa-country-club',
+  address: '423 N. Country Club Dr. Suite 19, Mesa, AZ 85201',
+  lat: 33.4230854,
+  lon: -111.8393347,
+};
+const PATH_TYPES = new Set(['sidewalk', 'path', 'footpath', 'parking aisle', 'crosswalk']);
+
 
 export function assessIntake(arrival, cutoff, now = Date.now()) {
   if (!cutoff?.confirmed_by_caller) return { status: 'unknown', recommended_for_cutoff: false, reason: 'No confirmed intake deadline is available. Published office or service closing hours are not an intake cutoff.' };
@@ -80,7 +90,12 @@ export function normalizeItinerary(raw, { departAt, maxWalkMinutes, bounds, upda
       from: { name: leg.from.name, stop_id: leg.from.stop?.gtfsId || null, stop_code: leg.from.stop?.code || null },
       to: { name: leg.to.name, stop_id: leg.to.stop?.gtfsId || null, stop_code: leg.to.stop?.code || null },
       ...(leg.mode === 'BUS' ? { route: leg.route.shortName, route_name: leg.route.longName, headsign: leg.headsign || leg.trip?.tripHeadsign || null, trip_id: leg.trip?.gtfsId, service_date: leg.serviceDate, basis: leg.realTime && freshTrip(leg, updates, departAt) ? 'live' : 'scheduled' } : {}),
-      steps: leg.mode === 'WALK' ? (leg.steps || []).slice(0, 30).map((s) => ({ street: s.bogusName ? 'unnamed path' : s.streetName, direction: s.relativeDirection || s.absoluteDirection, distance_meters: Math.round(s.distance || 0) })) : [],
+      steps: leg.mode === 'WALK' ? (leg.steps || []).slice(0, 30).map((step) => ({
+        street: step.bogusName && !PATH_TYPES.has(step.streetName) ? 'unnamed path' : step.streetName,
+        direction: step.relativeDirection || step.absoluteDirection,
+        heading: step.absoluteDirection || null,
+        distance_meters: Math.round(step.distance || 0),
+      })) : [],
       alerts: alertsFresh ? (leg.alerts || []).slice(0, 5).map((a) => ({ title: a.alertHeaderText, description: String(a.alertDescriptionText || '').slice(0, 1000), effect: a.alertEffect })) : [],
     });
   }
@@ -114,19 +129,15 @@ export function createJourneyPlanner({ luna, manifest, engineUrl, feeds, fetchIm
       if (resource.kind === 'recovery_meeting') base.meeting = { starts_at: resource.starts_at, source: resource.source };
       if (/enter\s+(?:through|at|on)|entrance\s+(?:at|on|is)/i.test(resource.intake_text || '') && !args.destination_entrance) return { ...base, status:'needs_clarification', reason:'The listing has specific entrance instructions. Confirm that physical entrance address or cross streets and pass destination_entrance before planning. Do not route to a different side of the site.' };
       if (!context.locations) context.locations = new Map();
-      const mesaAverhealth = resource.id === 'averhealth-mesa-country-club';
-      // The map indexes this building by street address. The caller still
-      // needs the suite from the provider directory when they arrive.
-      const destinationQuery = mesaAverhealth
-        ? resource.address.replace(/\./g, '').replace(/\s+Suite\s+[^,]+(?=,)/i, '')
-        : resource.address;
+      const mesaAverhealth = resource.id === MESA_AVERHEALTH.id && resource.address === MESA_AVERHEALTH.address;
       let origin, destination;
       try {
         // Sequential calls also preserve Nominatim's service-wide rate limit.
         origin = await geocoder.locate(args.origin, context.locations, {purpose:'origin'});
         if (origin.status !== 'matched') return { ...base, status:'needs_clarification',origin,reason:origin.reason };
-        destination = await geocoder.locate(destinationQuery, context.locations, {purpose:'destination'});
-        if (mesaAverhealth && destination.status === 'matched') destination = { ...destination, label: resource.address };
+        destination = mesaAverhealth && withinBounds(MESA_AVERHEALTH, manifest.bounds)
+          ? { status: 'matched', label: resource.address, lat: MESA_AVERHEALTH.lat, lon: MESA_AVERHEALTH.lon, source: 'Averhealth location directory map pin' }
+          : await geocoder.locate(resource.address, context.locations, {purpose:'destination'});
         if (args.destination_entrance && destination.status === 'matched') {
           const entrance = await geocoder.locate(args.destination_entrance, context.locations, {purpose:'origin'});
           if (entrance.status !== 'matched' || Math.hypot((entrance.lat-destination.lat)*111000,(entrance.lon-destination.lon)*93000) > 750) return { ...base,status:'needs_clarification',reason:'The entrance could not be matched near the selected resource. Confirm the physical entrance with the provider; do not choose a different office.' };

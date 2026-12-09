@@ -59,10 +59,18 @@ test('directions require a searched resource and confirmation of both geocoded e
   assert.equal((await s.planner.plan({...s.args,origin:'A different starting address',confirm_locations:true},ctx)).status,'needs_confirmation');
 });
 
-test('Mesa Averhealth routes to the mapped building and confirms the full Suite 19 address', async () => {
+test('Mesa Averhealth uses the provider map pin and returns the mapped walking turns', async () => {
   const site = { ...resource, id: 'averhealth-mesa-country-club', address: '423 N. Country Club Dr. Suite 19, Mesa, AZ 85201' };
   const geocoded = [];
+  const raw = itinerary();
+  raw.legs[2].steps = [
+    { distance: 194.2, streetName: 'sidewalk', bogusName: true, relativeDirection: 'DEPART', absoluteDirection: 'WEST' },
+    { distance: 442.61, streetName: 'path', bogusName: true, relativeDirection: 'LEFT', absoluteDirection: 'WEST' },
+    { distance: 83.73, streetName: 'parking aisle', bogusName: true, relativeDirection: 'RIGHT', absoluteDirection: 'NORTH' },
+  ];
   const { planner, args } = setup({
+    raw,
+
     luna: { resolveJourneyDestination: async () => site },
     geocoder: { locate: async (query, cache, options) => {
       if (options.purpose === 'destination') geocoded.push(query);
@@ -72,9 +80,17 @@ test('Mesa Averhealth routes to the mapped building and confirms the full Suite 
   const ctx = { allowedResourceIds: new Set([site.id]) };
   const preview = await planner.plan({ ...args, resource_id: site.id }, ctx);
   assert.equal(preview.status, 'needs_confirmation');
-  assert.deepEqual(geocoded, ['423 N Country Club Dr, Mesa, AZ 85201']);
+  assert.deepEqual(geocoded, []);
+  assert.equal(preview.locations.destination.lat, 33.4230854);
+  assert.equal(preview.locations.destination.lon, -111.8393347);
   assert.equal(preview.locations.destination.label, site.address);
-  assert.equal((await planner.plan({ ...args, resource_id: site.id, confirm_locations: true }, ctx)).status, 'planned');
+  const planned = await planner.plan({ ...args, resource_id: site.id, confirm_locations: true }, ctx);
+  assert.equal(planned.status, 'planned');
+  assert.deepEqual(planned.itineraries[0].legs.at(-1).steps, [
+    { street: 'sidewalk', direction: 'DEPART', heading: 'WEST', distance_meters: 194 },
+    { street: 'path', direction: 'LEFT', heading: 'WEST', distance_meters: 443 },
+    { street: 'parking aisle', direction: 'RIGHT', heading: 'NORTH', distance_meters: 84 },
+  ]);
 });
 
 test('journey assessment changes with cutoff and enforces current walking constraints',async()=>{
