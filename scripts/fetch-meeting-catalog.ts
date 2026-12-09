@@ -4,6 +4,7 @@ import { mkdir, readFile, rename, writeFile } from 'node:fs/promises';
 import { createHash } from 'node:crypto';
 import { resolve } from 'node:path';
 import { pathToFileURL } from 'node:url';
+import { publishMeetingSnapshot } from './publish-meeting-snapshot.mjs';
 
 const root = process.env.MEETING_AGGREGATOR_ROOT || '/mnt/dev/23/nextChapter/NextChapterAssignments/ReEntryApp/meetAggergator';
 const source = (file: string) => pathToFileURL(resolve(root, file)).href;
@@ -43,7 +44,8 @@ const sources = await Promise.all(selected.map(async (key) => {
     const ids = meetings.map((m: any) => m.sourceMeetingId);
     if (!meetings.length || new Set(ids).size !== ids.length) throw new Error('Invalid complete source batch.');
     return { ...base, status: rejected ? 'partial' : 'success', normalized_count: normalized.length, rejected_count: rejected, meetings };
-  } catch {
+  } catch (error) {
+    console.error(`${key}: ${error instanceof Error ? error.message : 'Fetch or validation failed.'}`);
     return { ...base, status: 'failed', normalized_count: 0, rejected_count: 0, meetings: [], error: 'Fetch or validation failed. Existing stored meetings must be preserved.' };
   }
 }));
@@ -51,10 +53,13 @@ const provenance = [];
 for (const file of ['apps/api/src/sources/registry.ts','apps/api/src/sources/phoenix-aa.ts','apps/api/src/sources/tucson-aa.ts','apps/api/src/sources/arizona-na.ts','apps/api/src/sources/arizona-cma.ts','apps/api/src/sources/arizona-ma.ts','apps/api/src/timezone.ts','packages/shared/src/index.ts']) {
   provenance.push({ file, sha256: createHash('sha256').update(await readFile(resolve(root,file))).digest('hex') });
 }
-if (!pilot || sources.every((source) => source.status !== 'failed')) {
+const candidate = {schema_version:1,region:'Arizona',source_project:process.env.MEETING_AGGREGATOR_PROVENANCE || root,adapter_provenance:provenance,sources};
+if (pilot) {
+  await publishMeetingSnapshot(output, candidate);
+} else {
   await mkdir(resolve(output,'..'), {recursive:true});
   const temporary = `${output}.${process.pid}.tmp`;
-  await writeFile(temporary,JSON.stringify({schema_version:1,region:'Arizona',source_project:root,adapter_provenance:provenance,sources},null,2)+'\n');
+  await writeFile(temporary,JSON.stringify(candidate,null,2)+'\n');
   await rename(temporary, output);
 }
 console.log(JSON.stringify(sources.map(({key,status,meetings,rejected_count})=>({key,status,meeting_count:meetings.length,rejected_count})),null,2));

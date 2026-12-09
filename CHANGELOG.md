@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Automated the daily private Phoenix AA and NA refresh with validation before publication and last-good snapshot retention.
+
 - Added private metro Phoenix AA and NA meeting search with source freshness, directory fallback, and bus arrival estimates against the published meeting start.
 
 ### Changed

@@ -70,10 +70,12 @@ Current gate counts appear in authenticated `/api/health`. The backend re-reads 
 
 ## Private metro Phoenix AA and NA search
 
-Refresh the two official feeds with `npm run catalog:fetch-meetings -- --phoenix-pilot` from an Ava checkout with Node 24+ and access to the existing meeting aggregator. A failed feed preserves the previous pilot file. Known invalid rows are excluded and partial imports are reported. Run `node --test test/transit.test.mjs` before deploying a refresh through the private release workflow.
+The **Refresh private Phoenix meetings** GitHub workflow runs daily at 3:23 a.m. Arizona time. It uses the existing adapters from a pinned aggregator revision, validates both official feeds, and publishes only the snapshot before dispatching the normal checked private deployment. A manual run of the same workflow follows the same path. For local work, run `npm run catalog:fetch-meetings -- --phoenix-pilot` with Node 24+ and access to the meeting aggregator.
+
+A failed, empty or malformed source, a source with more than 5% rejected rows, or a drop of more than 20% in either in-scope feed leaves the prior snapshot intact. A small number of invalid rows can still be excluded from an otherwise healthy refresh. If the GitHub push loses a race with another commit, the workflow fails without replacing that commit. Failed deployments leave the previous release active through the existing rollback path.
 
 The release reads `catalog/phoenix-meetings.json` only with the real 211 backend and the configured private Projects origin. Browser voice and text share the gate. Phone sessions and the broader meeting staging tables stay outside the pilot. Set `AVA_PHOENIX_MEETINGS=0` and restart to close the pilot without changing the release. The scope dashboard and health endpoint report whether fresh listings are available.
 
-Search returns up to two upcoming listings with physical addresses in the supported metro Phoenix cities. It matches the supplied city or ZIP and does not estimate proximity. Today, tonight from 5 p.m., and tomorrow use Phoenix time. If a source snapshot is older than seven days, its listings are suppressed and the official directory remains available as a fallback. Refreshes are operator-run.
+Search returns up to two upcoming listings with physical addresses in the supported metro Phoenix cities. It matches the supplied city or ZIP and does not estimate proximity. Today, tonight from 5 p.m., and tomorrow use Phoenix time. If a source snapshot is older than seven days, its listings are suppressed and the official directory remains available as a fallback.
 
 For bus directions, the selected meeting has to come from the same guest session. Ava asks for a public origin and confirms both map matches first. The route leaves now and compares estimated arrival with the published meeting start using the ten-minute planning buffer. The directory remains the place to confirm the current meeting schedule and entrance.

@@ -70,6 +70,7 @@ export function createMeetingSearch(raw, now = Date.now) {
     available: () => freshRows(now()).length > 0,
     summary: () => sources.map((source) => ({
       key: source.key, label: source.name, program: pilotSources.get(source.key),
+      stored: rows.filter((row) => row.source.url === source.directory_url).length,
       available: freshRows(now()).filter((row) => row.source.url === source.directory_url).length,
       fetched_at: source.fetched_at, status: isFresh(source, now()) ? source.status : 'stale',
     })),
