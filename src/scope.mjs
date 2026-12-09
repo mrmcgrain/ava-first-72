@@ -14,7 +14,7 @@ export function scopeFeatures(config) {
     { key: 'combined_plans', label: 'A plan across several services', enabled: capabilities.combined_plans, detail: 'Ava cannot build or verify a combined itinerary yet.' },
     { key: 'persistence', label: 'Saved plans and return history', enabled: capabilities.persistence, detail: 'The app keeps temporary conversation context only. It clears when the session ends.' },
     { key: 'sms', label: 'Text messages', enabled: capabilities.sms, detail: 'Sending plans, reminders or private return codes is not enabled.' },
-    { key: 'phone', label: 'Telephone calls and human transfers', enabled: capabilities.phone || capabilities.transfers, detail: 'The pilot runs in the browser. It cannot dial a provider or transfer the caller.' },
+    { key: 'phone', label: 'Outbound calls and human transfers', enabled: capabilities.transfers, detail: 'Ava cannot dial a provider or transfer a caller.' },
     { key: 'device_location', label: 'Automatic device location', enabled: capabilities.device_location, detail: 'Ava uses the city, ZIP or landmark the caller supplies.' },
   ];
 }

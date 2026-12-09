@@ -64,3 +64,90 @@
 }
 .resource-summary textarea { resize: vertical; }
 .resource-summary .audio-button { justify-self: start; }
+
+.channel-access {
+  margin-bottom: 22px;
+}
+.channel-access-table {
+  overflow-x: auto;
+}
+.channel-access table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: left;
+  font-size: 13px;
+}
+.channel-access th,
+.channel-access td {
+  vertical-align: top;
+  padding: 12px 10px;
+  border-bottom: 1px solid #e6e9de;
+}
+.channel-access th {
+  font-weight: 600;
+}
+.channel-access thead th {
+  color: #2d4b3b;
+}
+.channel-access th small {
+  display: block;
+  margin-top: 4px;
+  color: #536451;
+  font-size: 11px;
+  font-weight: 400;
+}
+.channel-access-group th {
+  background: #eef2e9;
+  color: #395741;
+}
+.channel-access td:last-child {
+  width: 35%;
+}
+.channel-access .knowledge-status {
+  white-space: normal;
+  font-size: 11px;
+}
+.channel-access summary {
+  cursor: pointer;
+  color: #365d44;
+  font-weight: 600;
+}
+.channel-access summary:focus-visible {
+  outline: 2px solid #678060;
+  outline-offset: 3px;
+}
+.channel-access details p {
+  margin: 8px 0;
+  line-height: 1.55;
+}
+.channel-access code {
+  overflow-wrap: anywhere;
+}
+@media (max-width: 540px) {
+  .channel-access table {
+    font-size: 11px;
+    table-layout: fixed;
+  }
+  .channel-access th,
+  .channel-access td {
+    padding: 9px 4px;
+    overflow-wrap: anywhere;
+  }
+  .channel-access thead th:first-child {
+    width: 30%;
+  }
+  .channel-access thead th:last-child {
+    width: 28%;
+  }
+  .channel-access th small,
+  .channel-access .knowledge-status {
+    font-size: 10px;
+  }
+  .channel-access .knowledge-status {
+    gap: 0;
+    padding: 3px 4px;
+  }
+  .channel-access .knowledge-status > span {
+    display: none;
+  }
+}

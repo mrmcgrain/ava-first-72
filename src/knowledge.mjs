@@ -66,7 +66,7 @@ function displayContact(record) {
   };
 }
 
-export function createKnowledgeService({ catalog, config, now = () => new Date().toISOString() }) {
+export function createKnowledgeService({ catalog, config, sipConfigured = false, now = () => new Date().toISOString() }) {
   return Object.freeze({
     async overview() {
       const [snapshot, meetings, contacts] = await Promise.all([
@@ -77,7 +77,7 @@ export function createKnowledgeService({ catalog, config, now = () => new Date()
       const access = accessTo(snapshot);
       const allowedContacts = contactAccess(contacts);
       const contactsKnown = contacts.status === 'available';
-      const contactGates = contactGroups.map((group) => ({ ...group,
+      const contactGates = contactGroups.map((group) => ({ ...group, kind: 'contact',
         enabled:contactsKnown ? contacts.gates?.some((g) => g.key === group.key && g.enabled) || false : null,
         stored:contacts.status === 'available' ? contacts.records.filter((r) => r.group === group.key).length : null,
         available:contactsKnown ? allowedContacts.filter((r) => r.group === group.key).length : null,
@@ -96,6 +96,7 @@ export function createKnowledgeService({ catalog, config, now = () => new Date()
         : { ...(snapshot.imported_summary || catalogSummary(snapshot)), enabled_resource_count: access.allowed.size, enabled_gates: [...access.enabled] };
       return {
         checked_at: now(), instance: config.publicOrigin ? 'hosted' : 'local', fictional: snapshot.fictional,
+        channels: { web_configured: Boolean(config.apiKey), sip_configured: sipConfigured },
         catalog_summary: summary, enabled_listing_count: catalog.contactInventory && !contactsKnown ? null : access.allowed.size + allowedContacts.length, gates,
         meetings: { status: meetings.status, stored: meetings.status === 'available' ? sources.reduce((sum,s) => sum+s.stored,0) : null, available: pilotAvailable, search_enabled: pilotAvailable > 0, sources, pilot_sources: pilotSources },
         public_contacts: {

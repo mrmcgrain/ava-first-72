@@ -12,6 +12,66 @@ function Status({ enabled, children }) {
   return <span className={`knowledge-status ${enabled ? 'is-enabled' : 'is-gated'}`}><span aria-hidden="true"/>{children || (enabled ? 'Enabled' : 'Gated')}</span>;
 }
 
+function AccessStatus({ available, blocked = 'Gated' }) {
+  return <Status enabled={available === true}>{available === null ? 'Unknown' : available ? 'Enabled' : blocked}</Status>;
+}
+
+function ChannelAccess({ snapshot }) {
+  const { channels, fictional, gates, meetings, scope } = snapshot;
+  const web = channels.web_configured;
+  const sip = channels.sip_configured;
+  const route = scope.features.find((feature) => feature.key === 'routing').enabled;
+  const meetingRows = ['AA', 'NA'].map((program) => {
+    const source = meetings.pilot_sources.find((entry) => entry.program === program);
+    return {
+      key: program, label: `${program} meetings`, detail: `${number(source?.available ?? 0)} searchable schedules`,
+      available: Boolean(source?.available), blocked: source?.status === 'stale' ? 'Refresh overdue' : 'Unavailable',
+      instructions: 'On the hosted VPS, use the real 211 catalog and private Projects origin. Remove AVA_PHOENIX_MEETINGS=0 from /etc/ava-first-72/runtime.env if present and restart ava-first-72. For an overdue or missing snapshot, run “Refresh private Phoenix meetings” in GitHub Actions and wait for deployment.',
+    };
+  });
+  const groups = [
+    { label: 'Conversation and tools', rows: [
+      { key: 'conversation', label: 'Conversation', available: true, instructions: 'Web: configure provider access on the VPS. Phone: point the Twilio 480 number at Ava’s secure SIP trunk and configure the signed OpenAI Live webhook. Verify with a handset call.' },
+      ...meetingRows,
+      { key: 'routing', label: 'Walking and bus directions', available: route, blocked: 'Off', instructions: 'Configure the private OpenTripPlanner service and graph, set AVA_TRANSIT_ENABLED=1 in /etc/ava-first-72/runtime.env, and restart ava-first-72.' },
+    ] },
+    { label: 'Resource and contact gates', rows: gates.map((gate) => ({
+      key: gate.key, label: gate.label, available: gate.enabled,
+      detail: gate.stored === null ? '' : `${number(gate.available)} searchable · ${number(gate.stored)} stored`,
+      command: !fictional && `npm run catalog:${gate.kind === 'contact' ? 'contact-gate' : 'gate'} -- ${gate.key} on`,
+      instructions: fictional ? 'This instance uses practice data.' : gate.kind === 'contact'
+        ? 'Use the Ava catalog administrator connection. Records on review hold stay excluded.'
+        : 'Review this category, then run with the Ava catalog administrator connection. The gate applies to both channels.',
+    })) },
+    { label: 'Outside the current release', rows: [
+      { key: 'broader-meetings', label: 'Other meeting directories', instructions: 'Stored meeting imports outside the metro Phoenix AA and NA pilot need source review and a code rollout.' },
+      { key: 'sms', label: 'SMS delivery', instructions: 'Requires an approved Twilio campaign and deployment of the SMS consent and delivery flow.' },
+      { key: 'transfers', label: 'Outbound calls and transfers', instructions: 'Requires a feature rollout.' },
+      { key: 'plans', label: 'Combined itineraries and saved history', instructions: 'Requires a feature rollout.' },
+      { key: 'location', label: 'Automatic device location', instructions: 'Requires a feature rollout. Ava currently uses a city, ZIP or landmark supplied by the caller.' },
+    ] },
+  ];
+  return <section className="knowledge-card channel-access" aria-labelledby="channel-access-title">
+    <div className="knowledge-card-heading"><h2 id="channel-access-title">Access by channel</h2></div>
+    <p className="knowledge-description">{fictional ? 'This instance uses fictional practice data. Check the hosted dashboard for live access.' : 'The private web app and 480 line share the catalog gates. Phone status reflects the server’s SIP configuration. A handset call verifies carrier routing and audio.'}</p>
+    <div className="channel-access-table">
+      <table>
+        <thead><tr><th scope="col">Access</th><th scope="col">Private web <small>Voice and text</small></th><th scope="col">Phone <small>(480) 418-7739</small></th><th scope="col">How to enable</th></tr></thead>
+        {groups.map((group) => <tbody key={group.label}>
+          <tr className="channel-access-group"><th scope="rowgroup" colSpan={4}>{group.label}</th></tr>
+          {group.rows.map((row) => <tr key={row.key}>
+            <th scope="row">{row.label}{row.detail && <small>{row.detail}</small>}</th>
+            <td><AccessStatus available={web && row.available} blocked={!web ? 'Unconfigured' : row.blocked || (row.available === undefined ? 'Not offered' : 'Gated')}/></td>
+            <td><AccessStatus available={sip && row.available} blocked={!sip ? 'Unconfigured' : row.blocked || (row.available === undefined ? 'Not offered' : 'Gated')}/></td>
+            <td><details><summary>{row.command ? 'Catalog admin' : 'Setup'}</summary><p>{row.instructions}</p>{row.command && <code>{row.command}</code>}</details></td>
+          </tr>)}
+        </tbody>)}
+      </table>
+    </div>
+    {!fictional && <p className="knowledge-footnote">Run catalog commands from <code>/srv/ava-first-72/current</code> on the VPS with the catalog administrator’s <code>DATABASE_URL</code>. After changing a gate, refresh this view and start a new conversation or call to test it.</p>}
+  </section>;
+}
+
 function EnabledListings({ snapshot, refreshId }) {
   const [query, setQuery] = useState('');
   const [offset, setOffset] = useState(0);
@@ -93,6 +153,7 @@ export default function KnowledgeScope({ visible, onSnapshot }) {
     {!snapshot && loading && <div className="knowledge-loading" role="status">Reading the catalog and current service gates…</div>}
     {!snapshot && !loading && <div className="knowledge-loading">The catalog status is unavailable. Refresh to try again.</div>}
     {snapshot && <>
+      <ChannelAccess snapshot={snapshot}/>
       <div className="knowledge-metrics">
         <div className="knowledge-metric is-primary"><span>Available to Ava</span><strong>{number(snapshot.enabled_listing_count)}</strong><p>Listings in enabled services</p></div>
         <div className="knowledge-metric"><span>211 catalog stored</span><strong>{number(snapshot.catalog_summary.resource_count)}</strong><p>{snapshot.fictional ? 'Synthetic practice records' : 'Distinct downloaded listings'}</p></div>
@@ -106,7 +167,7 @@ export default function KnowledgeScope({ visible, onSnapshot }) {
               <h2 id="meeting-inventory-title">AA and NA meeting search</h2>
               <Status enabled={snapshot.meetings.search_enabled}>{snapshot.meetings.search_enabled ? 'Available in conversation' : 'Search unavailable'}</Status>
             </div>
-            <p className="knowledge-description">Ask Ava for a meeting by city or ZIP in text chat or voice. These counts are weekly schedules.</p>
+            <p className="knowledge-description">Ask Ava for a meeting by city or ZIP. These counts are weekly schedules.</p>
             {snapshot.meetings.pilot_sources?.map((source) => <div className="knowledge-meeting-source" key={source.key}>
               <div><h3>{source.program}</h3><p>{source.label} · Updated {date(source.fetched_at)}</p></div>
               <Status enabled={source.available > 0}>{source.status === 'stale' ? 'Refresh overdue' : `${number(source.available)} searchable`}</Status>
@@ -121,9 +182,7 @@ export default function KnowledgeScope({ visible, onSnapshot }) {
           {snapshot.public_contacts && <PublicContacts inventory={snapshot.public_contacts} refreshId={snapshot.checked_at}/>}
           <section className="knowledge-card" aria-labelledby="knowledge-context-title"><div className="knowledge-card-heading"><div><p className="eyebrow">During a conversation</p><h2 id="knowledge-context-title">What Ava receives</h2></div></div><p className="knowledge-description">{snapshot.scope.knowledge_note}</p><div className="knowledge-context">{snapshot.scope.context.map((item,index)=><div key={item.label}><span className="knowledge-step" aria-hidden="true">{index+1}</span><div><h3>{item.label}</h3><p>{item.detail}</p></div></div>)}</div><p className="knowledge-footnote">Conversation context is temporary. The app has no saved personal history or plans.</p></section>
         </div>
-        <aside className="knowledge-sidebar" aria-label="Service gates and feature scope">
-          <section className="knowledge-card" aria-labelledby="service-gates-title"><div className="knowledge-card-heading"><div><p className="eyebrow">Knowledge access</p><h2 id="service-gates-title">Resource services and public contacts</h2></div></div><p className="knowledge-description">This table shows which Resource services and public contacts Ava can search.</p><ul className="knowledge-gates">{snapshot.gates.map((gate)=><li key={gate.key}><div><h3>{gate.key === 'substance-use' ? 'Substance-use listings' : gate.label}</h3><span>{number(gate.stored)} stored</span></div><Status enabled={gate.enabled}>{gate.enabled === null ? 'Status unavailable' : gate.enabled ? `${number(gate.available)} searchable` : 'Not searchable'}</Status></li>)}</ul><p className="knowledge-footnote">{snapshot.scope.gates_note}</p></section>
-          <section className="knowledge-card" aria-labelledby="feature-scope-title"><div className="knowledge-card-heading"><div><p className="eyebrow">What works now</p><h2 id="feature-scope-title">Feature scope</h2></div></div><ul className="knowledge-features">{snapshot.scope.features.map((feature)=><li key={feature.key}><div className="knowledge-feature-heading"><h3>{feature.label}</h3><span className={feature.enabled ? 'is-available' : ''}>{feature.enabled ? feature.key==='voice' ? 'Configured' : 'Enabled' : 'Not enabled'}</span></div><p>{feature.detail}</p></li>)}</ul></section>
+        <aside className="knowledge-sidebar" aria-label="Catalog sources">
           <section className="knowledge-card knowledge-source-note" aria-labelledby="source-coverage-title"><p className="eyebrow">Source and freshness</p><h2 id="source-coverage-title">Downloaded knowledge</h2><p>{snapshot.scope.coverage_note}</p>{snapshot.catalog_summary.downloaded_at && <p className="knowledge-source-date">211 snapshot · {date(snapshot.catalog_summary.downloaded_at)}</p>}<details><summary>View downloaded source groups</summary><ul>{snapshot.sources.map((source)=><li key={source.id}><span>{source.label}</span><span>{number(source.source_rows)} source rows</span></li>)}</ul></details><p className="knowledge-footnote">Status is read from this instance and refreshes every 30 seconds. Local and hosted databases are separate copies.</p></section>
         </aside>
       </div>

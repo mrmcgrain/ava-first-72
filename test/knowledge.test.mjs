@@ -24,6 +24,7 @@ function setup() {
 
 test('knowledge overview separates enabled data, stored categories, meeting summaries and feature scope',async()=>{
   const {knowledge}=setup();const result=await knowledge.overview();
+  assert.deepEqual(result.channels, { web_configured: true, sip_configured: false });
   assert.equal(result.catalog_summary.resource_count,712);assert.equal(result.catalog_summary.enabled_resource_count,127);
   assert.deepEqual(result.scope.service_labels,['Meals']);assert.equal(result.meetings.stored,2955);assert.equal(result.meetings.available,0);
   assert.equal(result.meetings.search_enabled,false);assert.equal(result.gates.find((g)=>g.key==='food').available,0);
@@ -31,6 +32,14 @@ test('knowledge overview separates enabled data, stored categories, meeting summ
   assert.equal(result.meetings.sources.find((s)=>s.key==='arizona-ma').status,'failed_preserved');
   assert(result.scope.features.find((f)=>f.key==='resource_search').enabled);assert(!result.scope.features.find((f)=>f.key==='routing').enabled);
   assert(!JSON.stringify(result).includes('DISABLED_MEETING_RECORD'));assert(!JSON.stringify(result).includes(config.apiKey));assert(!JSON.stringify(result).includes('private-test-password'));
+});
+
+test('knowledge reports the active SIP handler independently of catalog gates', async () => {
+  const { catalog } = setup();
+  const result = await createKnowledgeService({ catalog, config, sipConfigured: true }).overview();
+  assert.deepEqual(result.channels, { web_configured: true, sip_configured: true });
+  assert.equal(result.gates.find((gate) => gate.key === 'rent').enabled, false);
+  assert.equal(result.gates.find((gate) => gate.key === 'state-parole').kind, 'contact');
 });
 
 test('knowledge listing browser cannot reveal disabled categories or records, including direct ID/name searches',async()=>{

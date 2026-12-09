@@ -42,7 +42,7 @@ const phoneSessions = config.twilioVoice && createSessionService({ ...config, te
 const sipProvider = config.liveSipSecret && createLiveProvider(config);
 const sipSessions = sipProvider && createSessionService({ ...config, provider: sipProvider, luna: meetingLuna, journeyPlanner: meetingJourneyPlanner });
 const liveSip = sipSessions && createLiveSip({ sessions: sipSessions, provider: sipProvider, config });
-const knowledge = createKnowledgeService({ catalog, config: browserConfig });
+const knowledge = createKnowledgeService({ catalog, config: browserConfig, sipConfigured: Boolean(liveSip) });
 const app = createApp({ sessions, config: browserConfig, catalogKind: catalog.kind, catalogSummary: catalog.summary, knowledge, phoneSessions, liveSip });
 const server = app.listen(config.port, '127.0.0.1', () => {
   console.log(`Ava First 72: http://localhost:${config.port}. Catalog: ${catalog.kind}.`);
