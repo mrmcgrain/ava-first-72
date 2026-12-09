@@ -42,7 +42,7 @@
       "name": "Salt River Intergroup / Phoenix AA",
       "directory_url": "https://aaphoenix.org/meetings/",
       "attribution": "Salt River Intergroup — https://aaphoenix.org/meetings/",
-      "fetched_at": "2026-12-09T20:37:22.558Z",
+      "fetched_at": "2026-12-09T20:44:51.137Z",
       "luna_enabled": false,
       "status": "partial",
       "normalized_count": 1890,
@@ -49173,9 +49173,9 @@
     {
       "key": "arizona-na",
       "name": "Arizona Region of Narcotics Anonymous",
-      "directory_url": "https://arizona-na.org/meetings/full-arizona-regional-meeting-finder/",
+      "directory_url": "https://arizona-na.org/meetings/metro-phoenix-area-meetings/",
       "attribution": "Arizona Region of Narcotics Anonymous — https://arizona-na.org/meetings/full-arizona-regional-meeting-finder/",
-      "fetched_at": "2026-12-09T20:37:22.613Z",
+      "fetched_at": "2026-12-09T20:44:51.166Z",
       "luna_enabled": false,
       "status": "success",
       "normalized_count": 473,
@@ -49199,6 +49199,7 @@
           "longitude": -111.7535685,
           "onlineUrl": null,
           "onlineNotes": null,
+          "service_area_id": "1197",
           "characteristics": [
             "open",
             "wheelchair_accessible"
@@ -49232,6 +49233,7 @@
           "longitude": -114.3281723,
           "onlineUrl": null,
           "onlineNotes": null,
+          "service_area_id": "1133",
           "characteristics": [
             "open",
             "wheelchair_accessible"
@@ -49258,6 +49260,7 @@
           "longitude": -112.2979187,
           "onlineUrl": null,
           "onlineNotes": null,
+          "service_area_id": "1194",
           "characteristics": [
             "open"
           ],
@@ -49283,6 +49286,7 @@
           "longitude": -112.471658,
           "onlineUrl": null,
           "onlineNotes": null,
+          "service_area_id": "1194",
           "characteristics": [
             "open"
           ],
@@ -49315,6 +49319,7 @@
           "longitude": -112.0298383,
           "onlineUrl": null,
           "onlineNotes": null,
+          "service_area_id": "1195",
           "characteristics": [
             "open",
             "wheelchair_accessible"
@@ -49341,6 +49346,7 @@
           "longitude": -111.9243495,
           "onlineUrl": null,
           "onlineNotes": null,
+          "service_area_id": "1190",
           "characteristics": [
             "wheelchair_accessible"
           ],
@@ -49373,6 +49379,7 @@
           "longitude": -110.9747108,
           "onlineUrl": null,
           "onlineNotes": null,
+          "service_area_id": "1198",
           "characteristics": [
             "open"
           ],
@@ -49405,6 +49412,7 @@
           "longitude": -114.2387157,
           "onlineUrl": null,
           "onlineNotes": null,
+          "service_area_id": "1133",
           "characteristics": [],
           "sourceUpdatedAt": null,
           "timezone_assumption_note": null,
@@ -49428,6 +49436,7 @@
           "longitude": -111.8385076,
           "onlineUrl": null,
           "onlineNotes": null,
+          "service_area_id": "1192",
           "characteristics": [
             "open"
           ],
@@ -49453,6 +49462,7 @@
           "longitude": -110.2772856,
           "onlineUrl": null,
           "onlineNotes": null,
+          "service_area_id": "1198",
           "characteristics": [],
           "sourceUpdatedAt": null,
           "timezone_assumption_note": "The source does not provide a timezone. We resolved America/Phoenix from the location of Sierra Vista, AZ, US using the meeting coordinates. Confirm the meeting time with the source.",
@@ -49483,6 +49493,7 @@
           "longitude": -112.015642,
           "onlineUrl": null,
           "onlineNotes": null,
+          "service_area_id": "1195",
           "characteristics": [],
           "sourceUpdatedAt": null,
           "timezone_assumption_note": null,
@@ -49506,6 +49517,7 @@
           "longitude": -112.4712643,
           "onlineUrl": null,
           "onlineNotes": null,
+          "service_area_id": "1194",
           "characteristics": [
             "open",
             "women"
@@ -49532,6 +49544,7 @@
           "longitude": -112.0813108,
           "onlineUrl": null,
           "onlineNotes": null,
+          "service_area_id": "1191",
           "characteristics": [
             "open",
             "wheelchair_accessible"
@@ -49565,6 +49578,7 @@
           "longitude": -112.321911,
           "onlineUrl": null,
           "onlineNotes": null,
+          "service_area_id": "1193",
           "characteristics": [
             "open"
           ],
@@ -49597,6 +49611,7 @@
           "longitude": -110.872092,
           "onlineUrl": null,
           "onlineNotes": null,
+          "service_area_id": "1198",
           "characteristics": [
             "open",
             "wheelchair_accessible"
@@ -49630,6 +49645,7 @@
           "longitude": -114.3281723,
           "onlineUrl": null,
           "onlineNotes": null,
+          "service_area_id": "1133",
           "characteristics": [
             "women"
           ],
@@ -49655,6 +49671,7 @@
           "longitude": -114.6345531,
           "onlineUrl": null,
           "onlineNotes": null,
+          "service_area_id": "1133",
           "characteristics": [
             "open",
             "wheelchair_accessible"
@@ -49681,6 +49698,7 @@
           "longitude": -112.0488115,
           "onlineUrl": null,
           "onlineNotes": null,
+          "service_area_id": "1191",
           "characteristics": [
             "open",
             "wheelchair_accessible"
@@ -49714,6 +49732,7 @@
           "longitude": -110.2960439,
           "onlineUrl": null,
           "onlineNotes": null,
+          "service_area_id": "1198",
           "characteristics": [
             "open",
             "wheelchair_accessible"
@@ -49740,6 +49759,7 @@
           "longitude": -111.803834,
           "onlineUrl": null,
           "onlineNotes": null,
+          "service_area_id": "1195",
           "characteristics": [
             "open"
           ],
@@ -49772,6 +49792,7 @@
           "longitude": -110.9617945,
           "onlineUrl": null,
           "onlineNotes": null,
+          "service_area_id": "1198",
           "characteristics": [
             "open"
           ],
@@ -49804,6 +49825,7 @@
           "longitude": -111.6569669,
           "onlineUrl": null,
           "onlineNotes": null,
+          "service_area_id": "1192",
           "characteristics": [
             "open",
             "women"
@@ -49830,6 +49852,7 @@
           "longitude": -112.3192708,
           "onlineUrl": null,
           "onlineNotes": null,
+          "service_area_id": "1194",
           "characteristics": [
             "open"
           ],
@@ -49862,6 +49885,7 @@
           "longitude": -111.7439991,
           "onlineUrl": null,
           "onlineNotes": null,
+          "service_area_id": "1197",
           "characteristics": [
             "open",
             "women"
@@ -49888,6 +49912,7 @@
           "longitude": -112.073484,
           "onlineUrl": null,
           "onlineNotes": null,
+          "service_area_id": "1191",
           "characteristics": [
             "open",
             "wheelchair_accessible"
@@ -49914,6 +49939,7 @@
           "longitude": -111.8385076,
           "onlineUrl": null,
           "onlineNotes": null,
+          "service_area_id": "1192",
           "characteristics": [
             "open"
           ],
@@ -49939,6 +49965,7 @@
           "longitude": -112.01256,
           "onlineUrl": null,
           "onlineNotes": null,
+          "service_area_id": "1195",
           "characteristics": [
             "open",
             "wheelchair_accessible"
@@ -49972,6 +49999,7 @@
           "longitude": -114.6273855,
           "onlineUrl": null,
           "onlineNotes": null,
+          "service_area_id": "1196",
           "characteristics": [
             "open"
           ],
@@ -50004,6 +50032,7 @@
           "longitude": -111.7733902,
           "onlineUrl": null,
           "onlineNotes": null,
+          "service_area_id": "1197",
           "characteristics": [
             "open"
           ],
@@ -50029,6 +50058,7 @@
           "longitude": -110.8937858,
           "onlineUrl": null,
           "onlineNotes": null,
+          "service_area_id": "1198",
           "characteristics": [
             "open",
             "wheelchair_accessible"
@@ -50062,6 +50092,7 @@
           "longitude": -109.7295671,
           "onlineUrl": null,
           "onlineNotes": null,
+          "service_area_id": "1198",
           "characteristics": [
             "open",
             "wheelchair_accessible"
@@ -50095,6 +50126,7 @@
           "longitude": -110.3026297,
           "onlineUrl": null,
           "onlineNotes": null,
+          "service_area_id": "1198",
           "characteristics": [
             "open"
           ],
@@ -50127,6 +50159,7 @@
           "longitude": -110.9668466,
           "onlineUrl": null,
           "onlineNotes": null,
+          "service_area_id": "1198",
           "characteristics": [
             "wheelchair_accessible"
           ],
@@ -50152,6 +50185,7 @@
           "longitude": -112.0993162,
           "onlineUrl": null,
           "onlineNotes": null,
+          "service_area_id": "1191",
           "characteristics": [
             "open",
             "wheelchair_accessible"
@@ -50185,6 +50219,7 @@
           "longitude": -112.1331647,
           "onlineUrl": null,
           "onlineNotes": null,
+          "service_area_id": "1191",
           "characteristics": [],
           "sourceUpdatedAt": null,
           "timezone_assumption_note": "The source does not provide a timezone. We resolved America/Phoenix from the location of Phoenix, AZ, US. Confirm the meeting time with the source.",
@@ -50215,6 +50250,7 @@
           "longitude": -114.5967454,
           "onlineUrl": null,
           "onlineNotes": null,
+          "service_area_id": "1133",
           "characteristics": [
             "open",
             "wheelchair_accessible"
@@ -50241,6 +50277,7 @@
           "longitude": -111.3463686,
           "onlineUrl": null,
           "onlineNotes": null,
+          "service_area_id": "1192",
           "characteristics": [
             "open"
           ],
@@ -50266,6 +50303,7 @@
           "longitude": -114.6163781,
           "onlineUrl": null,
           "onlineNotes": null,
+          "service_area_id": "1196",
           "characteristics": [
             "spanish",
             "men"
@@ -50299,6 +50337,7 @@
           "longitude": -110.966488,
           "onlineUrl": null,
           "onlineNotes": null,
+          "service_area_id": "1198",
           "characteristics": [],
           "sourceUpdatedAt": null,
           "timezone_assumption_note": "The source does not provide a timezone. We resolved America/Phoenix from the location of Oro Valley, AZ, US using the meeting coordinates. Confirm the meeting time with the source.",
@@ -50329,6 +50368,7 @@
           "longitude": -110.9617945,
           "onlineUrl": null,
           "onlineNotes": null,
+          "service_area_id": "1198",
           "characteristics": [
             "open"
           ],
@@ -50354,6 +50394,7 @@
           "longitude": -114.0340735,
           "onlineUrl": null,
           "onlineNotes": null,
+          "service_area_id": "1133",
           "characteristics": [
             "open",
             "wheelchair_accessible"
@@ -50380,6 +50421,7 @@
           "longitude": -114.3281723,
           "onlineUrl": null,
           "onlineNotes": null,
+          "service_area_id": "1133",
           "characteristics": [
             "open",
             "wheelchair_accessible"
@@ -50413,6 +50455,7 @@
           "longitude": -112.0707063,
           "onlineUrl": null,
           "onlineNotes": null,
+          "service_area_id": "1191",
           "characteristics": [
             "open",
             "wheelchair_accessible"
@@ -50446,6 +50489,7 @@
           "longitude": -111.849289,
           "onlineUrl": null,
           "onlineNotes": null,
+          "service_area_id": "1192",
           "characteristics": [
             "open",
             "wheelchair_accessible"
@@ -50472,6 +50516,7 @@
           "longitude": -111.8385076,
           "onlineUrl": null,
           "onlineNotes": null,
+          "service_area_id": "1192",
           "characteristics": [
             "open"
           ],
@@ -50497,6 +50542,7 @@
           "longitude": -111.8314724,
           "onlineUrl": null,
           "onlineNotes": null,
+          "service_area_id": "1192",
           "characteristics": [
             "open"
           ],
@@ -50522,6 +50568,7 @@
           "longitude": -112.2808518,
           "onlineUrl": null,
           "onlineNotes": null,
+          "service_area_id": "1193",
           "characteristics": [
             "open",
             "wheelchair_accessible"
@@ -50548,6 +50595,7 @@
           "longitude": -111.521483,
           "onlineUrl": null,
           "onlineNotes": null,
+          "service_area_id": "1197",
           "characteristics": [
             "open"
           ],
@@ -50580,6 +50628,7 @@
           "longitude": -111.7439991,
           "onlineUrl": null,
           "onlineNotes": null,
+          "service_area_id": "1197",
           "characteristics": [
             "open",
             "wheelchair_accessible"
@@ -50613,6 +50662,7 @@
           "longitude": -110.9121044,
           "onlineUrl": null,
           "onlineNotes": null,
+          "service_area_id": "1198",
           "characteristics": [
             "open",
             "beginner",
@@ -50647,6 +50697,7 @@
           "longitude": -109.972572,
           "onlineUrl": null,
           "onlineNotes": null,
+          "service_area_id": "1199",
           "characteristics": [
             "open",
             "wheelchair_accessible"
@@ -50673,6 +50724,7 @@
           "longitude": -111.92407,
           "onlineUrl": null,
           "onlineNotes": null,
+          "service_area_id": "1191",
           "characteristics": [
             "open",
             "beginner",
@@ -50707,6 +50759,7 @@
           "longitude": -111.8385076,
           "onlineUrl": null,
           "onlineNotes": null,
+          "service_area_id": "1192",
           "characteristics": [
             "open"
           ],
@@ -50732,6 +50785,7 @@
           "longitude": -110.9617945,
           "onlineUrl": null,
           "onlineNotes": null,
+          "service_area_id": "1198",
           "characteristics": [
             "open"
           ],
@@ -50764,6 +50818,7 @@
           "longitude": -111.8314724,
           "onlineUrl": null,
           "onlineNotes": null,
+          "service_area_id": "1192",
           "characteristics": [
             "open"
           ],
@@ -50789,6 +50844,7 @@
           "longitude": -112.1425675,
           "onlineUrl": null,
           "onlineNotes": null,
+          "service_area_id": "1193",
           "characteristics": [
             "open",
             "beginner",
@@ -50823,6 +50879,7 @@
           "longitude": -114.0338877,
           "onlineUrl": null,
           "onlineNotes": null,
+          "service_area_id": "1133",
           "characteristics": [],
           "sourceUpdatedAt": null,
           "timezone_assumption_note": null,
@@ -50846,6 +50903,7 @@
           "longitude": -114.3281723,
           "onlineUrl": null,
           "onlineNotes": null,
+          "service_area_id": "1133",
           "characteristics": [
             "open",
             "wheelchair_accessible"
@@ -50879,6 +50937,7 @@
           "longitude": -111.8385076,
           "onlineUrl": null,
           "onlineNotes": null,
+          "service_area_id": "1192",
           "characteristics": [
             "open"
           ],
@@ -50904,6 +50963,7 @@
           "longitude": -111.8314724,
           "onlineUrl": null,
           "onlineNotes": null,
+          "service_area_id": "1192",
           "characteristics": [
             "open"
           ],
@@ -50929,6 +50989,7 @@
           "longitude": -110.8783991,
           "onlineUrl": null,
           "onlineNotes": null,
+          "service_area_id": "1198",
           "characteristics": [
             "open",
             "wheelchair_accessible"
@@ -50955,6 +51016,7 @@
           "longitude": -110.9747108,
           "onlineUrl": null,
           "onlineNotes": null,
+          "service_area_id": "1198",
           "characteristics": [
             "open"
           ],
@@ -50987,6 +51049,7 @@
           "longitude": -111.9342238,
           "onlineUrl": null,
           "onlineNotes": null,
+          "service_area_id": "1192",
           "characteristics": [
             "open"
           ],
@@ -51019,6 +51082,7 @@
           "longitude": -112.2803153,
           "onlineUrl": null,
           "onlineNotes": null,
+          "service_area_id": "1193",
           "characteristics": [],
           "sourceUpdatedAt": null,
           "timezone_assumption_note": null,
@@ -51042,6 +51106,7 @@
           "longitude": -110.2772856,
           "onlineUrl": null,
           "onlineNotes": null,
+          "service_area_id": "1198",
           "characteristics": [],
           "sourceUpdatedAt": null,
           "timezone_assumption_note": "The source does not provide a timezone. We resolved America/Phoenix from the location of Sierra Vista, AZ, US using the meeting coordinates. Confirm the meeting time with the source.",
@@ -51072,6 +51137,7 @@
           "longitude": -114.6345531,
           "onlineUrl": null,
           "onlineNotes": null,
+          "service_area_id": "1133",
           "characteristics": [
             "open",
             "wheelchair_accessible"
@@ -51098,6 +51164,7 @@
           "longitude": -111.8385076,
           "onlineUrl": null,
           "onlineNotes": null,
+          "service_area_id": "1192",
           "characteristics": [
             "open"
           ],
@@ -51123,6 +51190,7 @@
           "longitude": -114.6254354,
           "onlineUrl": null,
           "onlineNotes": null,
+          "service_area_id": "1196",
           "characteristics": [
             "open"
           ],
@@ -51155,6 +51223,7 @@
           "longitude": -110.9121044,
           "onlineUrl": null,
           "onlineNotes": null,
+          "service_area_id": "1198",
           "characteristics": [
             "open",
             "wheelchair_accessible"
@@ -51188,6 +51257,7 @@
           "longitude": -112.06377,
           "onlineUrl": null,
           "onlineNotes": null,
+          "service_area_id": "1191",
           "characteristics": [
             "open",
             "wheelchair_accessible"
@@ -51221,6 +51291,7 @@
           "longitude": -110.8783991,
           "onlineUrl": null,
           "onlineNotes": null,
+          "service_area_id": "1198",
           "characteristics": [
             "open"
           ],
@@ -51246,6 +51317,7 @@
           "longitude": -110.9617945,
           "onlineUrl": null,
           "onlineNotes": null,
+          "service_area_id": "1198",
           "characteristics": [
             "open"
           ],
@@ -51271,6 +51343,7 @@
           "longitude": -111.9342247,
           "onlineUrl": null,
           "onlineNotes": null,
+          "service_area_id": "1192",
           "characteristics": [
             "open",
             "wheelchair_accessible"
@@ -51304,6 +51377,7 @@
           "longitude": -111.8385076,
           "onlineUrl": null,
           "onlineNotes": null,
+          "service_area_id": "1192",
           "characteristics": [
             "open"
           ],
@@ -51329,6 +51403,7 @@
           "longitude": -111.7733902,
           "onlineUrl": null,
           "onlineNotes": null,
+          "service_area_id": "1197",
           "characteristics": [
             "open"
           ],
@@ -51354,6 +51429,7 @@
           "longitude": -111.7439991,
           "onlineUrl": null,
           "onlineNotes": null,
+          "service_area_id": "1197",
           "characteristics": [
             "open",
             "wheelchair_accessible"
@@ -51387,6 +51463,7 @@
           "longitude": -111.9948201,
           "onlineUrl": null,
           "onlineNotes": null,
+          "service_area_id": "1197",
           "characteristics": [
             "open"
           ],
@@ -51419,6 +51496,7 @@
           "longitude": -112.11379436,
           "onlineUrl": null,
           "onlineNotes": null,
+          "service_area_id": "1191",
           "characteristics": [
             "open",
             "wheelchair_accessible"
@@ -51452,6 +51530,7 @@
           "longitude": -112.1499938,
           "onlineUrl": null,
           "onlineNotes": null,
+          "service_area_id": "1193",
           "characteristics": [
             "open"
           ],
@@ -51484,6 +51563,7 @@
           "longitude": -112.3192708,
           "onlineUrl": null,
           "onlineNotes": null,
+          "service_area_id": "1194",
           "characteristics": [
             "open"
           ],
@@ -51516,6 +51596,7 @@
           "longitude": -114.4135262,
           "onlineUrl": null,
           "onlineNotes": null,
+          "service_area_id": "1196",
           "characteristics": [
             "women"
           ],
@@ -51541,6 +51622,7 @@
           "longitude": -110.8988568,
           "onlineUrl": null,
           "onlineNotes": null,
+          "service_area_id": "1198",
           "characteristics": [
             "open",
             "wheelchair_accessible"
@@ -51567,6 +51649,7 @@
           "longitude": -110.9747108,
           "onlineUrl": null,
           "onlineNotes": null,
+          "service_area_id": "1198",
           "characteristics": [
             "open",
             "wheelchair_accessible"
@@ -51600,6 +51683,7 @@
           "longitude": -110.9864294,
           "onlineUrl": null,
           "onlineNotes": null,
+          "service_area_id": "1198",
           "characteristics": [
             "open"
           ],
@@ -51632,6 +51716,7 @@
           "longitude": -110.3026297,
           "onlineUrl": null,
           "onlineNotes": null,
+          "service_area_id": "1198",
           "characteristics": [
             "open"
           ],
@@ -51664,6 +51749,7 @@
           "longitude": -109.7295671,
           "onlineUrl": null,
           "onlineNotes": null,
+          "service_area_id": "1198",
           "characteristics": [
             "open",
             "wheelchair_accessible"
@@ -51697,6 +51783,7 @@
           "longitude": -110.9828103,
           "onlineUrl": null,
           "onlineNotes": null,
+          "service_area_id": "1198",
           "characteristics": [
             "open"
           ],
@@ -51729,6 +51816,7 @@
           "longitude": -110.2711676,
           "onlineUrl": null,
           "onlineNotes": null,
+          "service_area_id": "1198",
           "characteristics": [
             "open"
           ],
@@ -51761,6 +51849,7 @@
           "longitude": -110.080467,
           "onlineUrl": null,
           "onlineNotes": null,
+          "service_area_id": "1199",
           "characteristics": [
             "open"
           ],
@@ -51786,6 +51875,7 @@
           "longitude": -114.6017063,
           "onlineUrl": null,
           "onlineNotes": null,
+          "service_area_id": "1133",
           "characteristics": [
             "open",
             "wheelchair_accessible"
@@ -51812,6 +51902,7 @@
           "longitude": -114.6345531,
           "onlineUrl": null,
           "onlineNotes": null,
+          "service_area_id": "1133",
           "characteristics": [
             "women",
             "wheelchair_accessible"
@@ -51838,6 +51929,7 @@
           "longitude": -112.4795294,
           "onlineUrl": null,
           "onlineNotes": null,
+          "service_area_id": "1194",
           "characteristics": [
             "open",
             "wheelchair_accessible"
@@ -51864,6 +51956,7 @@
           "longitude": -110.966488,
           "onlineUrl": null,
           "onlineNotes": null,
+          "service_area_id": "1198",
           "characteristics": [],
           "sourceUpdatedAt": null,
           "timezone_assumption_note": "The source does not provide a timezone. We resolved America/Phoenix from the location of Oro Valley, AZ, US using the meeting coordinates. Confirm the meeting time with the source.",
@@ -51894,6 +51987,7 @@
           "longitude": -110.930275,
           "onlineUrl": null,
           "onlineNotes": null,
+          "service_area_id": "1198",
           "characteristics": [
             "open",
             "wheelchair_accessible"
@@ -51927,6 +52021,7 @@
           "longitude": -110.9617945,
           "onlineUrl": null,
           "onlineNotes": null,
+          "service_area_id": "1198",
           "characteristics": [
             "open"
           ],
@@ -51959,6 +52054,7 @@
           "longitude": -111.1221875,
           "onlineUrl": null,
           "onlineNotes": null,
+          "service_area_id": "1198",
           "characteristics": [
             "open"
           ],
@@ -51991,6 +52087,7 @@
           "longitude": -114.3281723,
           "onlineUrl": null,
           "onlineNotes": null,
+          "service_area_id": "1133",
           "characteristics": [
             "open",
             "wheelchair_accessible"
@@ -52024,6 +52121,7 @@
           "longitude": -114.0340735,
           "onlineUrl": null,
           "onlineNotes": null,
+          "service_area_id": "1133",
           "characteristics": [
             "open",
             "wheelchair_accessible"
@@ -52057,6 +52155,7 @@
           "longitude": -114.3098274,
           "onlineUrl": null,
           "onlineNotes": null,
+          "service_area_id": "1133",
           "characteristics": [],
           "sourceUpdatedAt": null,
           "timezone_assumption_note": null,
@@ -52080,6 +52179,7 @@
           "longitude": -112.073484,
           "onlineUrl": null,
           "onlineNotes": null,
+          "service_area_id": "1191",
           "characteristics": [
             "open",
             "wheelchair_accessible"
@@ -52106,6 +52206,7 @@
           "longitude": -112.05546,
           "onlineUrl": null,
           "onlineNotes": null,
+          "service_area_id": "1191",
           "characteristics": [
             "open",
             "wheelchair_accessible"
@@ -52139,6 +52240,7 @@
           "longitude": -112.0834532,
           "onlineUrl": null,
           "onlineNotes": null,
+          "service_area_id": "1191",
           "characteristics": [
             "open",
             "wheelchair_accessible"
@@ -52172,6 +52274,7 @@
           "longitude": -112.0458206,
           "onlineUrl": null,
           "onlineNotes": null,
+          "service_area_id": "1191",
           "characteristics": [
             "open"
           ],
@@ -52197,6 +52300,7 @@
           "longitude": -111.8385076,
           "onlineUrl": null,
           "onlineNotes": null,
+          "service_area_id": "1192",
           "characteristics": [
             "open"
           ],
@@ -52222,6 +52326,7 @@
           "longitude": -111.849289,
           "onlineUrl": null,
           "onlineNotes": null,
+          "service_area_id": "1192",
           "characteristics": [
             "open",
             "wheelchair_accessible"
@@ -52248,6 +52353,7 @@
           "longitude": -111.6352139,
           "onlineUrl": null,
           "onlineNotes": null,
+          "service_area_id": "1192",
           "characteristics": [
             "open"
           ],
@@ -52273,6 +52379,7 @@
           "longitude": -111.541482,
           "onlineUrl": null,
           "onlineNotes": null,
+          "service_area_id": "1192",
           "characteristics": [
             "open",
             "wheelchair_accessible"
@@ -52306,6 +52413,7 @@
           "longitude": -111.8314724,
           "onlineUrl": null,
           "onlineNotes": null,
+          "service_area_id": "1192",
           "characteristics": [
             "open"
           ],
@@ -52331,6 +52439,7 @@
           "longitude": -112.5843715,
           "onlineUrl": null,
           "onlineNotes": null,
+          "service_area_id": "1193",
           "characteristics": [
             "open",
             "wheelchair_accessible"
@@ -52357,6 +52466,7 @@
           "longitude": -112.2808518,
           "onlineUrl": null,
           "onlineNotes": null,
+          "service_area_id": "1193",
           "characteristics": [
             "open",
             "wheelchair_accessible"
@@ -52383,6 +52493,7 @@
           "longitude": -111.653208,
           "onlineUrl": null,
           "onlineNotes": null,
+          "service_area_id": "1195",
           "characteristics": [
             "open"
           ],
@@ -52408,6 +52519,7 @@
           "longitude": -110.700669,
           "onlineUrl": null,
           "onlineNotes": null,
+          "service_area_id": "1195",
           "characteristics": [
             "open",
             "wheelchair_accessible"
@@ -52441,6 +52553,7 @@
           "longitude": -111.8920548,
           "onlineUrl": null,
           "onlineNotes": null,
+          "service_area_id": "1195",
           "characteristics": [],
           "sourceUpdatedAt": null,
           "timezone_assumption_note": null,
@@ -52464,6 +52577,7 @@
           "longitude": -111.7625374,
           "onlineUrl": null,
           "onlineNotes": null,
+          "service_area_id": "1197",
           "characteristics": [
             "open",
             "wheelchair_accessible"
@@ -52497,6 +52611,7 @@
           "longitude": -110.9577358,
           "onlineUrl": null,
           "onlineNotes": null,
+          "service_area_id": "1198",
           "characteristics": [
             "open"
           ],
@@ -52522,6 +52637,7 @@
           "longitude": -111.92407,
           "onlineUrl": null,
           "onlineNotes": null,
+          "service_area_id": "1191",
           "characteristics": [
             "open",
             "beginner",
@@ -52556,6 +52672,7 @@
           "longitude": -111.7959342,
           "onlineUrl": null,
           "onlineNotes": null,
+          "service_area_id": "1192",
           "characteristics": [],
           "sourceUpdatedAt": null,
           "timezone_assumption_note": null,
@@ -52579,6 +52696,7 @@
           "longitude": -112.1442518,
           "onlineUrl": null,
           "onlineNotes": null,
+          "service_area_id": "1193",
           "characteristics": [
             "open",
             "spanish"
@@ -52612,6 +52730,7 @@
           "longitude": -112.3704344,
           "onlineUrl": null,
           "onlineNotes": null,
+          "service_area_id": "1193",
           "characteristics": [
             "open",
             "wheelchair_accessible"
@@ -52638,6 +52757,7 @@
           "longitude": -114.6273855,
           "onlineUrl": null,
           "onlineNotes": null,
+          "service_area_id": "1196",
           "characteristics": [
             "open",
             "spanish"
@@ -52671,6 +52791,7 @@
           "longitude": -114.7681886,
           "onlineUrl": null,
           "onlineNotes": null,
+          "service_area_id": "1196",
           "characteristics": [
             "open",
             "spanish"
@@ -52704,6 +52825,7 @@
           "longitude": -112.0125448,
           "onlineUrl": null,
           "onlineNotes": null,
+          "service_area_id": "1195",
           "characteristics": [
             "open",
             "wheelchair_accessible"
@@ -52730,6 +52852,7 @@
           "longitude": -112.029887,
           "onlineUrl": null,
           "onlineNotes": null,
+          "service_area_id": "1191",
           "characteristics": [],
           "sourceUpdatedAt": null,
           "timezone_assumption_note": null,
@@ -52753,6 +52876,7 @@
           "longitude": -114.6204026,
           "onlineUrl": null,
           "onlineNotes": null,
+          "service_area_id": "1196",
           "characteristics": [
             "open"
           ],
@@ -52785,6 +52909,7 @@
           "longitude": -111.8385076,
           "onlineUrl": null,
           "onlineNotes": null,
+          "service_area_id": "1192",
           "characteristics": [
             "open"
           ],
@@ -52810,6 +52935,7 @@
           "longitude": -110.9617945,
           "onlineUrl": null,
           "onlineNotes": null,
+          "service_area_id": "1198",
           "characteristics": [
             "open"
           ],
@@ -52842,6 +52968,7 @@
           "longitude": -111.8314724,
           "onlineUrl": null,
           "onlineNotes": null,
+          "service_area_id": "1192",
           "characteristics": [
             "open"
           ],
@@ -52867,6 +52994,7 @@
           "longitude": -112.1425675,
           "onlineUrl": null,
           "onlineNotes": null,
+          "service_area_id": "1193",
           "characteristics": [
             "open",
             "wheelchair_accessible"
@@ -52900,6 +53028,7 @@
           "longitude": -114.0338877,
           "onlineUrl": null,
           "onlineNotes": null,
+          "service_area_id": "1133",
           "characteristics": [
             "wheelchair_accessible"
           ],
@@ -52925,6 +53054,7 @@
           "longitude": -114.3281723,
           "onlineUrl": null,
           "onlineNotes": null,
+          "service_area_id": "1133",
           "characteristics": [
             "open",
             "wheelchair_accessible"
@@ -52958,6 +53088,7 @@
           "longitude": -111.8385076,
           "onlineUrl": null,
           "onlineNotes": null,
+          "service_area_id": "1192",
           "characteristics": [
             "open"
           ],
@@ -52983,6 +53114,7 @@
           "longitude": -111.8314724,
           "onlineUrl": null,
           "onlineNotes": null,
+          "service_area_id": "1192",
           "characteristics": [
             "open"
           ],
@@ -53008,6 +53140,7 @@
           "longitude": -110.9747108,
           "onlineUrl": null,
           "onlineNotes": null,
+          "service_area_id": "1198",
           "characteristics": [
             "open"
           ],
@@ -53040,6 +53173,7 @@
           "longitude": -110.8783991,
           "onlineUrl": null,
           "onlineNotes": null,
+          "service_area_id": "1198",
           "characteristics": [
             "open",
             "wheelchair_accessible"
@@ -53066,6 +53200,7 @@
           "longitude": -111.9342238,
           "onlineUrl": null,
           "onlineNotes": null,
+          "service_area_id": "1192",
           "characteristics": [
             "open",
             "wheelchair_accessible"
@@ -53099,6 +53234,7 @@
           "longitude": -112.2803153,
           "onlineUrl": null,
           "onlineNotes": null,
+          "service_area_id": "1193",
           "characteristics": [],
           "sourceUpdatedAt": null,
           "timezone_assumption_note": null,
@@ -53122,6 +53258,7 @@
           "longitude": -110.2772856,
           "onlineUrl": null,
           "onlineNotes": null,
+          "service_area_id": "1198",
           "characteristics": [],
           "sourceUpdatedAt": null,
           "timezone_assumption_note": "The source does not provide a timezone. We resolved America/Phoenix from the location of Sierra Vista, AZ, US using the meeting coordinates. Confirm the meeting time with the source.",
@@ -53152,6 +53289,7 @@
           "longitude": -111.8385076,
           "onlineUrl": null,
           "onlineNotes": null,
+          "service_area_id": "1192",
           "characteristics": [
             "open"
           ],
@@ -53177,6 +53315,7 @@
           "longitude": -111.8314724,
           "onlineUrl": null,
           "onlineNotes": null,
+          "service_area_id": "1192",
           "characteristics": [
             "open"
           ],
@@ -53202,6 +53341,7 @@
           "longitude": -112.4716719,
           "onlineUrl": null,
           "onlineNotes": null,
+          "service_area_id": "1194",
           "characteristics": [
             "open",
             "wheelchair_accessible"
@@ -53228,6 +53368,7 @@
           "longitude": -111.653208,
           "onlineUrl": null,
           "onlineNotes": null,
+          "service_area_id": "1195",
           "characteristics": [
             "open",
             "wheelchair_accessible"
@@ -53261,6 +53402,7 @@
           "longitude": -110.9121044,
           "onlineUrl": null,
           "onlineNotes": null,
+          "service_area_id": "1198",
           "characteristics": [
             "open",
             "wheelchair_accessible"
@@ -53294,6 +53436,7 @@
           "longitude": -111.0340211,
           "onlineUrl": null,
           "onlineNotes": null,
+          "service_area_id": "1198",
           "characteristics": [],
           "sourceUpdatedAt": null,
           "timezone_assumption_note": null,
@@ -53317,6 +53460,7 @@
           "longitude": -112.06377,
           "onlineUrl": null,
           "onlineNotes": null,
+          "service_area_id": "1191",
           "characteristics": [
             "open",
             "wheelchair_accessible"
@@ -53350,6 +53494,7 @@
           "longitude": -114.6345531,
           "onlineUrl": null,
           "onlineNotes": null,
+          "service_area_id": "1133",
           "characteristics": [
             "open",
             "wheelchair_accessible"
@@ -53376,6 +53521,7 @@
           "longitude": -110.8780856,
           "onlineUrl": null,
           "onlineNotes": null,
+          "service_area_id": "1198",
           "characteristics": [
             "open"
           ],
@@ -53408,6 +53554,7 @@
           "longitude": -110.9617945,
           "onlineUrl": null,
           "onlineNotes": null,
+          "service_area_id": "1198",
           "characteristics": [
             "open"
           ],
@@ -53433,6 +53580,7 @@
           "longitude": -114.0338877,
           "onlineUrl": null,
           "onlineNotes": null,
+          "service_area_id": "1133",
           "characteristics": [
             "closed"
           ],
@@ -53458,6 +53606,7 @@
           "longitude": -111.9342247,
           "onlineUrl": null,
           "onlineNotes": null,
+          "service_area_id": "1192",
           "characteristics": [
             "open",
             "wheelchair_accessible"
@@ -53491,6 +53640,7 @@
           "longitude": -111.8385076,
           "onlineUrl": null,
           "onlineNotes": null,
+          "service_area_id": "1192",
           "characteristics": [
             "open"
           ],
@@ -53516,6 +53666,7 @@
           "longitude": -111.596134,
           "onlineUrl": null,
           "onlineNotes": null,
+          "service_area_id": "1195",
           "characteristics": [
             "open",
             "women",
@@ -53550,6 +53701,7 @@
           "longitude": -114.7681886,
           "onlineUrl": null,
           "onlineNotes": null,
+          "service_area_id": "1196",
           "characteristics": [
             "open",
             "spanish"
@@ -53583,6 +53735,7 @@
           "longitude": -112.0556628,
           "onlineUrl": null,
           "onlineNotes": null,
+          "service_area_id": "1191",
           "characteristics": [
             "open",
             "wheelchair_accessible"
@@ -53609,6 +53762,7 @@
           "longitude": -112.1697079,
           "onlineUrl": null,
           "onlineNotes": null,
+          "service_area_id": "1193",
           "characteristics": [
             "open",
             "beginner",
@@ -53643,6 +53797,7 @@
           "longitude": -112.13361244603,
           "onlineUrl": null,
           "onlineNotes": null,
+          "service_area_id": "1193",
           "characteristics": [
             "open",
             "beginner"
@@ -53669,6 +53824,7 @@
           "longitude": -112.133746,
           "onlineUrl": null,
           "onlineNotes": null,
+          "service_area_id": "1193",
           "characteristics": [
             "open"
           ],
@@ -53694,6 +53850,7 @@
           "longitude": -110.8157915,
           "onlineUrl": null,
           "onlineNotes": null,
+          "service_area_id": "1197",
           "characteristics": [
             "open"
           ],
@@ -53726,6 +53883,7 @@
           "longitude": -110.8083605,
           "onlineUrl": null,
           "onlineNotes": null,
+          "service_area_id": "1198",
           "characteristics": [
             "open",
             "wheelchair_accessible"
@@ -53759,6 +53917,7 @@
           "longitude": -110.8783991,
           "onlineUrl": null,
           "onlineNotes": null,
+          "service_area_id": "1198",
           "characteristics": [
             "men"
           ],
@@ -53784,6 +53943,7 @@
           "longitude": -110.2802754,
           "onlineUrl": null,
           "onlineNotes": null,
+          "service_area_id": "1198",
           "characteristics": [
             "open",
             "women"
@@ -53817,6 +53977,7 @@
           "longitude": -109.7295671,
           "onlineUrl": null,
           "onlineNotes": null,
+          "service_area_id": "1198",
           "characteristics": [
             "open",
             "wheelchair_accessible"
@@ -53850,6 +54011,7 @@
           "longitude": -112.7408313,
           "onlineUrl": null,
           "onlineNotes": null,
+          "service_area_id": "1198",
           "characteristics": [
             "closed"
           ],
@@ -53882,6 +54044,7 @@
           "longitude": -110.2816222,
           "onlineUrl": null,
           "onlineNotes": null,
+          "service_area_id": "1198",
           "characteristics": [
             "open"
           ],
@@ -53907,6 +54070,7 @@
           "longitude": -110.9491525,
           "onlineUrl": null,
           "onlineNotes": null,
+          "service_area_id": "1198",
           "characteristics": [
             "spanish"
           ],
@@ -53932,6 +54096,7 @@
           "longitude": -110.0390212,
           "onlineUrl": null,
           "onlineNotes": null,
+          "service_area_id": "1199",
           "characteristics": [
             "open",
             "wheelchair_accessible"
@@ -53958,6 +54123,7 @@
           "longitude": -109.2851811,
           "onlineUrl": null,
           "onlineNotes": null,
+          "service_area_id": "1199",
           "characteristics": [
             "open"
           ],
@@ -53983,6 +54149,7 @@
           "longitude": -109.6360473,
           "onlineUrl": null,
           "onlineNotes": null,
+          "service_area_id": "1199",
           "characteristics": [
             "open"
           ],
@@ -54008,6 +54175,7 @@
           "longitude": -111.3463103,
           "onlineUrl": null,
           "onlineNotes": null,
+          "service_area_id": "1192",
           "characteristics": [
             "open"
           ],
@@ -54033,6 +54201,7 @@
           "longitude": -112.1153371,
           "onlineUrl": null,
           "onlineNotes": null,
+          "service_area_id": "1195",
           "characteristics": [
             "open",
             "wheelchair_accessible"
@@ -54059,6 +54228,7 @@
           "longitude": -114.4403818,
           "onlineUrl": null,
           "onlineNotes": null,
+          "service_area_id": "1196",
           "characteristics": [
             "open"
           ],
@@ -54084,6 +54254,7 @@
           "longitude": -111.0213994,
           "onlineUrl": null,
           "onlineNotes": null,
+          "service_area_id": "1198",
           "characteristics": [
             "open"
           ],
@@ -54116,6 +54287,7 @@
           "longitude": -110.966488,
           "onlineUrl": null,
           "onlineNotes": null,
+          "service_area_id": "1198",
           "characteristics": [],
           "sourceUpdatedAt": null,
           "timezone_assumption_note": "The source does not provide a timezone. We resolved America/Phoenix from the location of Oro Valley, AZ, US using the meeting coordinates. Confirm the meeting time with the source.",
@@ -54146,6 +54318,7 @@
           "longitude": -110.9617945,
           "onlineUrl": null,
           "onlineNotes": null,
+          "service_area_id": "1198",
           "characteristics": [
             "open"
           ],
@@ -54178,6 +54351,7 @@
           "longitude": -111.0637848,
           "onlineUrl": null,
           "onlineNotes": null,
+          "service_area_id": "1198",
           "characteristics": [
             "open"
           ],
@@ -54210,6 +54384,7 @@
           "longitude": -111.8865752,
           "onlineUrl": null,
           "onlineNotes": null,
+          "service_area_id": "1197",
           "characteristics": [
             "wheelchair_accessible"
           ],
@@ -54242,6 +54417,7 @@
           "longitude": -114.0340735,
           "onlineUrl": null,
           "onlineNotes": null,
+          "service_area_id": "1133",
           "characteristics": [
             "open",
             "wheelchair_accessible"
@@ -54275,6 +54451,7 @@
           "longitude": -114.5955531,
           "onlineUrl": null,
           "onlineNotes": null,
+          "service_area_id": "1133",
           "characteristics": [
             "open",
             "wheelchair_accessible"
@@ -54301,6 +54478,7 @@
           "longitude": -114.3281723,
           "onlineUrl": null,
           "onlineNotes": null,
+          "service_area_id": "1133",
           "characteristics": [
             "open",
             "wheelchair_accessible"
@@ -54334,6 +54512,7 @@
           "longitude": -112.073484,
           "onlineUrl": null,
           "onlineNotes": null,
+          "service_area_id": "1191",
           "characteristics": [
             "open",
             "wheelchair_accessible"
@@ -54367,6 +54546,7 @@
           "longitude": -111.849289,
           "onlineUrl": null,
           "onlineNotes": null,
+          "service_area_id": "1192",
           "characteristics": [
             "open",
             "wheelchair_accessible"
@@ -54393,6 +54573,7 @@
           "longitude": -111.8385076,
           "onlineUrl": null,
           "onlineNotes": null,
+          "service_area_id": "1192",
           "characteristics": [
             "open"
           ],
@@ -54418,6 +54599,7 @@
           "longitude": -111.9345969,
           "onlineUrl": null,
           "onlineNotes": null,
+          "service_area_id": "1192",
           "characteristics": [
             "women"
           ],
@@ -54443,6 +54625,7 @@
           "longitude": -111.8314724,
           "onlineUrl": null,
           "onlineNotes": null,
+          "service_area_id": "1192",
           "characteristics": [
             "open"
           ],
@@ -54468,6 +54651,7 @@
           "longitude": -112.2808518,
           "onlineUrl": null,
           "onlineNotes": null,
+          "service_area_id": "1193",
           "characteristics": [
             "open",
             "beginner",
@@ -54495,6 +54679,7 @@
           "longitude": -112.3588009,
           "onlineUrl": null,
           "onlineNotes": null,
+          "service_area_id": "1193",
           "characteristics": [],
           "sourceUpdatedAt": null,
           "timezone_assumption_note": "The source does not provide a timezone. We resolved America/Phoenix from the location of Litchfield Park, AZ, US using the meeting coordinates. Confirm the meeting time with the source.",
@@ -54525,6 +54710,7 @@
           "longitude": -112.4712643,
           "onlineUrl": null,
           "onlineNotes": null,
+          "service_area_id": "1194",
           "characteristics": [
             "open"
           ],
@@ -54557,6 +54743,7 @@
           "longitude": -111.5260905,
           "onlineUrl": null,
           "onlineNotes": null,
+          "service_area_id": "1197",
           "characteristics": [
             "open"
           ],
@@ -54589,6 +54776,7 @@
           "longitude": -111.7439991,
           "onlineUrl": null,
           "onlineNotes": null,
+          "service_area_id": "1197",
           "characteristics": [
             "open",
             "wheelchair_accessible"
@@ -54622,6 +54810,7 @@
           "longitude": -109.902348,
           "onlineUrl": null,
           "onlineNotes": null,
+          "service_area_id": "1198",
           "characteristics": [
             "open"
           ],
@@ -54654,6 +54843,7 @@
           "longitude": -111.92407,
           "onlineUrl": null,
           "onlineNotes": null,
+          "service_area_id": "1191",
           "characteristics": [
             "open",
             "beginner"
@@ -54687,6 +54877,7 @@
           "longitude": -112.06377,
           "onlineUrl": null,
           "onlineNotes": null,
+          "service_area_id": "1191",
           "characteristics": [
             "open",
             "wheelchair_accessible"
@@ -54720,6 +54911,7 @@
           "longitude": -111.6511206,
           "onlineUrl": null,
           "onlineNotes": null,
+          "service_area_id": "1192",
           "characteristics": [
             "open",
             "wheelchair_accessible"
@@ -54753,6 +54945,7 @@
           "longitude": -112.1442518,
           "onlineUrl": null,
           "onlineNotes": null,
+          "service_area_id": "1193",
           "characteristics": [
             "open",
             "spanish"
@@ -54786,6 +54979,7 @@
           "longitude": -112.408378,
           "onlineUrl": null,
           "onlineNotes": null,
+          "service_area_id": "1194",
           "characteristics": [
             "open",
             "wheelchair_accessible"
@@ -54819,6 +55013,7 @@
           "longitude": -110.8783991,
           "onlineUrl": null,
           "onlineNotes": null,
+          "service_area_id": "1198",
           "characteristics": [
             "open"
           ],
@@ -54844,6 +55039,7 @@
           "longitude": -114.6204026,
           "onlineUrl": null,
           "onlineNotes": null,
+          "service_area_id": "1196",
           "characteristics": [
             "open"
           ],
@@ -54876,6 +55072,7 @@
           "longitude": -111.8385076,
           "onlineUrl": null,
           "onlineNotes": null,
+          "service_area_id": "1192",
           "characteristics": [
             "open"
           ],
@@ -54901,6 +55098,7 @@
           "longitude": -110.9617945,
           "onlineUrl": null,
           "onlineNotes": null,
+          "service_area_id": "1198",
           "characteristics": [
             "open"
           ],
@@ -54933,6 +55131,7 @@
           "longitude": -111.8314724,
           "onlineUrl": null,
           "onlineNotes": null,
+          "service_area_id": "1192",
           "characteristics": [
             "open"
           ],
@@ -54958,6 +55157,7 @@
           "longitude": -112.1425675,
           "onlineUrl": null,
           "onlineNotes": null,
+          "service_area_id": "1193",
           "characteristics": [
             "open",
             "wheelchair_accessible"
@@ -54991,6 +55191,7 @@
           "longitude": -111.7535685,
           "onlineUrl": null,
           "onlineNotes": null,
+          "service_area_id": "1197",
           "characteristics": [
             "open",
             "wheelchair_accessible"
@@ -55024,6 +55225,7 @@
           "longitude": -114.0340735,
           "onlineUrl": null,
           "onlineNotes": null,
+          "service_area_id": "1133",
           "characteristics": [
             "open"
           ],
@@ -55049,6 +55251,7 @@
           "longitude": -114.3281723,
           "onlineUrl": null,
           "onlineNotes": null,
+          "service_area_id": "1133",
           "characteristics": [
             "open",
             "wheelchair_accessible"
@@ -55082,6 +55285,7 @@
           "longitude": -111.8385076,
           "onlineUrl": null,
           "onlineNotes": null,
+          "service_area_id": "1192",
           "characteristics": [
             "open"
           ],
@@ -55107,6 +55311,7 @@
           "longitude": -111.8314724,
           "onlineUrl": null,
           "onlineNotes": null,
+          "service_area_id": "1192",
           "characteristics": [
             "open"
           ],
@@ -55132,6 +55337,7 @@
           "longitude": -110.8783991,
           "onlineUrl": null,
           "onlineNotes": null,
+          "service_area_id": "1198",
           "characteristics": [
             "open",
             "wheelchair_accessible"
@@ -55158,6 +55364,7 @@
           "longitude": -110.9617945,
           "onlineUrl": null,
           "onlineNotes": null,
+          "service_area_id": "1198",
           "characteristics": [
             "open",
             "wheelchair_accessible"
@@ -55184,6 +55391,7 @@
           "longitude": -110.9747108,
           "onlineUrl": null,
           "onlineNotes": null,
+          "service_area_id": "1198",
           "characteristics": [
             "open"
           ],
@@ -55216,6 +55424,7 @@
           "longitude": -111.9342238,
           "onlineUrl": null,
           "onlineNotes": null,
+          "service_area_id": "1192",
           "characteristics": [
             "open"
           ],
@@ -55248,6 +55457,7 @@
           "longitude": -112.0635192,
           "onlineUrl": null,
           "onlineNotes": null,
+          "service_area_id": "1191",
           "characteristics": [
             "open"
           ],
@@ -55280,6 +55490,7 @@
           "longitude": -112.2803153,
           "onlineUrl": null,
           "onlineNotes": null,
+          "service_area_id": "1193",
           "characteristics": [],
           "sourceUpdatedAt": null,
           "timezone_assumption_note": null,
@@ -55303,6 +55514,7 @@
           "longitude": -110.2772856,
           "onlineUrl": null,
           "onlineNotes": null,
+          "service_area_id": "1198",
           "characteristics": [],
           "sourceUpdatedAt": null,
           "timezone_assumption_note": "The source does not provide a timezone. We resolved America/Phoenix from the location of Sierra Vista, AZ, US using the meeting coordinates. Confirm the meeting time with the source.",
@@ -55333,6 +55545,7 @@
           "longitude": -114.6345531,
           "onlineUrl": null,
           "onlineNotes": null,
+          "service_area_id": "1133",
           "characteristics": [
             "open",
             "wheelchair_accessible"
@@ -55359,6 +55572,7 @@
           "longitude": -111.8385076,
           "onlineUrl": null,
           "onlineNotes": null,
+          "service_area_id": "1192",
           "characteristics": [
             "open"
           ],
@@ -55384,6 +55598,7 @@
           "longitude": -112.4716719,
           "onlineUrl": null,
           "onlineNotes": null,
+          "service_area_id": "1194",
           "characteristics": [
             "open",
             "wheelchair_accessible"
@@ -55410,6 +55625,7 @@
           "longitude": -114.6254354,
           "onlineUrl": null,
           "onlineNotes": null,
+          "service_area_id": "1196",
           "characteristics": [
             "open"
           ],
@@ -55442,6 +55658,7 @@
           "longitude": -110.9121044,
           "onlineUrl": null,
           "onlineNotes": null,
+          "service_area_id": "1198",
           "characteristics": [
             "open",
             "wheelchair_accessible"
@@ -55475,6 +55692,7 @@
           "longitude": -112.06377,
           "onlineUrl": null,
           "onlineNotes": null,
+          "service_area_id": "1191",
           "characteristics": [
             "open",
             "wheelchair_accessible"
@@ -55508,6 +55726,7 @@
           "longitude": -110.8780856,
           "onlineUrl": null,
           "onlineNotes": null,
+          "service_area_id": "1198",
           "characteristics": [
             "open"
           ],
@@ -55540,6 +55759,7 @@
           "longitude": -110.9617945,
           "onlineUrl": null,
           "onlineNotes": null,
+          "service_area_id": "1198",
           "characteristics": [
             "open"
           ],
@@ -55572,6 +55792,7 @@
           "longitude": -112.4685025,
           "onlineUrl": null,
           "onlineNotes": null,
+          "service_area_id": "1194",
           "characteristics": [
             "open",
             "men"
@@ -55605,6 +55826,7 @@
           "longitude": -114.2387157,
           "onlineUrl": null,
           "onlineNotes": null,
+          "service_area_id": "1133",
           "characteristics": [
             "women"
           ],
@@ -55630,6 +55852,7 @@
           "longitude": -111.9342247,
           "onlineUrl": null,
           "onlineNotes": null,
+          "service_area_id": "1192",
           "characteristics": [
             "open",
             "wheelchair_accessible"
@@ -55656,6 +55879,7 @@
           "longitude": -111.8385076,
           "onlineUrl": null,
           "onlineNotes": null,
+          "service_area_id": "1192",
           "characteristics": [
             "open"
           ],
@@ -55681,6 +55905,7 @@
           "longitude": -114.7681886,
           "onlineUrl": null,
           "onlineNotes": null,
+          "service_area_id": "1196",
           "characteristics": [],
           "sourceUpdatedAt": null,
           "timezone_assumption_note": "The source does not provide a timezone. We resolved America/Phoenix from the location of San Luis, AZ, US using the meeting coordinates. Confirm the meeting time with the source.",
@@ -55711,6 +55936,7 @@
           "longitude": -111.7439991,
           "onlineUrl": null,
           "onlineNotes": null,
+          "service_area_id": "1197",
           "characteristics": [
             "open",
             "wheelchair_accessible"
@@ -55744,6 +55970,7 @@
           "longitude": -111.9948201,
           "onlineUrl": null,
           "onlineNotes": null,
+          "service_area_id": "1197",
           "characteristics": [
             "open"
           ],
@@ -55776,6 +56003,7 @@
           "longitude": -111.7733902,
           "onlineUrl": null,
           "onlineNotes": null,
+          "service_area_id": "1197",
           "characteristics": [
             "open"
           ],
@@ -55801,6 +56029,7 @@
           "longitude": -114.6272463,
           "onlineUrl": null,
           "onlineNotes": null,
+          "service_area_id": "1133",
           "characteristics": [],
           "sourceUpdatedAt": null,
           "timezone_assumption_note": null,
@@ -55824,6 +56053,7 @@
           "longitude": -111.9877553,
           "onlineUrl": null,
           "onlineNotes": null,
+          "service_area_id": "1195",
           "characteristics": [
             "open",
             "men",
@@ -55851,6 +56081,7 @@
           "longitude": -111.8535981,
           "onlineUrl": null,
           "onlineNotes": null,
+          "service_area_id": "1195",
           "characteristics": [
             "open",
             "wheelchair_accessible"
@@ -55884,6 +56115,7 @@
           "longitude": -110.9828103,
           "onlineUrl": null,
           "onlineNotes": null,
+          "service_area_id": "1198",
           "characteristics": [
             "open"
           ],
@@ -55916,6 +56148,7 @@
           "longitude": -110.8890066,
           "onlineUrl": null,
           "onlineNotes": null,
+          "service_area_id": "1198",
           "characteristics": [],
           "sourceUpdatedAt": null,
           "timezone_assumption_note": null,
@@ -55939,6 +56172,7 @@
           "longitude": -110.3026297,
           "onlineUrl": null,
           "onlineNotes": null,
+          "service_area_id": "1198",
           "characteristics": [
             "open"
           ],
@@ -55971,6 +56205,7 @@
           "longitude": -110.9363723,
           "onlineUrl": null,
           "onlineNotes": null,
+          "service_area_id": "1198",
           "characteristics": [
             "spanish"
           ],
@@ -56003,6 +56238,7 @@
           "longitude": -109.36183837,
           "onlineUrl": null,
           "onlineNotes": null,
+          "service_area_id": "1199",
           "characteristics": [
             "open"
           ],
@@ -56028,6 +56264,7 @@
           "longitude": -114.2887175,
           "onlineUrl": null,
           "onlineNotes": null,
+          "service_area_id": "1133",
           "characteristics": [],
           "sourceUpdatedAt": null,
           "timezone_assumption_note": null,
@@ -56051,6 +56288,7 @@
           "longitude": -111.3463103,
           "onlineUrl": null,
           "onlineNotes": null,
+          "service_area_id": "1192",
           "characteristics": [
             "open",
             "men"
@@ -56077,6 +56315,7 @@
           "longitude": -111.3463103,
           "onlineUrl": null,
           "onlineNotes": null,
+          "service_area_id": "1192",
           "characteristics": [
             "open",
             "women"
@@ -56103,6 +56342,7 @@
           "longitude": -114.6273159,
           "onlineUrl": null,
           "onlineNotes": null,
+          "service_area_id": "1196",
           "characteristics": [],
           "sourceUpdatedAt": null,
           "timezone_assumption_note": "The source does not provide a timezone. We resolved America/Phoenix from the location of Yuma, AZ, US. Confirm the meeting time with the source.",
@@ -56133,6 +56373,7 @@
           "longitude": -110.930275,
           "onlineUrl": null,
           "onlineNotes": null,
+          "service_area_id": "1198",
           "characteristics": [
             "open",
             "wheelchair_accessible"
@@ -56166,6 +56407,7 @@
           "longitude": -110.966488,
           "onlineUrl": null,
           "onlineNotes": null,
+          "service_area_id": "1198",
           "characteristics": [],
           "sourceUpdatedAt": null,
           "timezone_assumption_note": "The source does not provide a timezone. We resolved America/Phoenix from the location of Oro Valley, AZ, US using the meeting coordinates. Confirm the meeting time with the source.",
@@ -56196,6 +56438,7 @@
           "longitude": -110.9617945,
           "onlineUrl": null,
           "onlineNotes": null,
+          "service_area_id": "1198",
           "characteristics": [
             "open",
             "women"
@@ -56229,6 +56472,7 @@
           "longitude": -110.8418711,
           "onlineUrl": null,
           "onlineNotes": null,
+          "service_area_id": "1198",
           "characteristics": [
             "open"
           ],
@@ -56261,6 +56505,7 @@
           "longitude": -114.3281723,
           "onlineUrl": null,
           "onlineNotes": null,
+          "service_area_id": "1133",
           "characteristics": [
             "open",
             "wheelchair_accessible"
@@ -56294,6 +56539,7 @@
           "longitude": -114.6178053,
           "onlineUrl": null,
           "onlineNotes": null,
+          "service_area_id": "1133",
           "characteristics": [
             "open",
             "wheelchair_accessible"
@@ -56327,6 +56573,7 @@
           "longitude": -114.0340735,
           "onlineUrl": null,
           "onlineNotes": null,
+          "service_area_id": "1133",
           "characteristics": [
             "open",
             "wheelchair_accessible"
@@ -56360,6 +56607,7 @@
           "longitude": -111.9917926,
           "onlineUrl": null,
           "onlineNotes": null,
+          "service_area_id": "1191",
           "characteristics": [
             "open"
           ],
@@ -56392,6 +56640,7 @@
           "longitude": -111.9184342,
           "onlineUrl": null,
           "onlineNotes": null,
+          "service_area_id": "1191",
           "characteristics": [
             "open"
           ],
@@ -56424,6 +56673,7 @@
           "longitude": -111.849289,
           "onlineUrl": null,
           "onlineNotes": null,
+          "service_area_id": "1192",
           "characteristics": [
             "open",
             "wheelchair_accessible"
@@ -56450,6 +56700,7 @@
           "longitude": -111.8385076,
           "onlineUrl": null,
           "onlineNotes": null,
+          "service_area_id": "1192",
           "characteristics": [
             "open"
           ],
@@ -56475,6 +56726,7 @@
           "longitude": -111.6569119,
           "onlineUrl": null,
           "onlineNotes": null,
+          "service_area_id": "1192",
           "characteristics": [
             "open"
           ],
@@ -56507,6 +56759,7 @@
           "longitude": -111.8314724,
           "onlineUrl": null,
           "onlineNotes": null,
+          "service_area_id": "1192",
           "characteristics": [
             "open"
           ],
@@ -56532,6 +56785,7 @@
           "longitude": -112.2808518,
           "onlineUrl": null,
           "onlineNotes": null,
+          "service_area_id": "1193",
           "characteristics": [
             "open",
             "wheelchair_accessible"
@@ -56558,6 +56812,7 @@
           "longitude": -112.4281921,
           "onlineUrl": null,
           "onlineNotes": null,
+          "service_area_id": "1193",
           "characteristics": [
             "open",
             "wheelchair_accessible"
@@ -56591,6 +56846,7 @@
           "longitude": -112.1509028,
           "onlineUrl": null,
           "onlineNotes": null,
+          "service_area_id": "1193",
           "characteristics": [
             "open",
             "wheelchair_accessible"
@@ -56624,6 +56880,7 @@
           "longitude": -112.4541661,
           "onlineUrl": null,
           "onlineNotes": null,
+          "service_area_id": "1194",
           "characteristics": [
             "open",
             "wheelchair_accessible"
@@ -56657,6 +56914,7 @@
           "longitude": -111.653208,
           "onlineUrl": null,
           "onlineNotes": null,
+          "service_area_id": "1195",
           "characteristics": [
             "open"
           ],
@@ -56682,6 +56940,7 @@
           "longitude": -110.0361727,
           "onlineUrl": null,
           "onlineNotes": null,
+          "service_area_id": "1199",
           "characteristics": [
             "open",
             "wheelchair_accessible"
@@ -56708,6 +56967,7 @@
           "longitude": -111.92407,
           "onlineUrl": null,
           "onlineNotes": null,
+          "service_area_id": "1191",
           "characteristics": [
             "open",
             "beginner",
@@ -56742,6 +57002,7 @@
           "longitude": -111.7856404,
           "onlineUrl": null,
           "onlineNotes": null,
+          "service_area_id": "1192",
           "characteristics": [
             "open"
           ],
@@ -56767,6 +57028,7 @@
           "longitude": -114.6273855,
           "onlineUrl": null,
           "onlineNotes": null,
+          "service_area_id": "1196",
           "characteristics": [
             "open",
             "spanish"
@@ -56800,6 +57062,7 @@
           "longitude": -112.0603986,
           "onlineUrl": null,
           "onlineNotes": null,
+          "service_area_id": "1191",
           "characteristics": [
             "open",
             "wheelchair_accessible"
@@ -56833,6 +57096,7 @@
           "longitude": -112.1258959,
           "onlineUrl": null,
           "onlineNotes": null,
+          "service_area_id": "1193",
           "characteristics": [
             "open",
             "women",
@@ -56867,6 +57131,7 @@
           "longitude": -111.7625374,
           "onlineUrl": null,
           "onlineNotes": null,
+          "service_area_id": "1197",
           "characteristics": [
             "open"
           ],
@@ -56899,6 +57164,7 @@
           "longitude": -112.4795294,
           "onlineUrl": null,
           "onlineNotes": null,
+          "service_area_id": "1194",
           "characteristics": [
             "open",
             "wheelchair_accessible"
@@ -56932,6 +57198,7 @@
           "longitude": -110.9355285,
           "onlineUrl": null,
           "onlineNotes": null,
+          "service_area_id": "1198",
           "characteristics": [
             "open"
           ],
@@ -56964,6 +57231,7 @@
           "longitude": -111.8385076,
           "onlineUrl": null,
           "onlineNotes": null,
+          "service_area_id": "1192",
           "characteristics": [
             "open"
           ],
@@ -56989,6 +57257,7 @@
           "longitude": -110.9617945,
           "onlineUrl": null,
           "onlineNotes": null,
+          "service_area_id": "1198",
           "characteristics": [
             "open"
           ],
@@ -57021,6 +57290,7 @@
           "longitude": -111.8314724,
           "onlineUrl": null,
           "onlineNotes": null,
+          "service_area_id": "1192",
           "characteristics": [
             "open"
           ],
@@ -57046,6 +57316,7 @@
           "longitude": -112.1425675,
           "onlineUrl": null,
           "onlineNotes": null,
+          "service_area_id": "1193",
           "characteristics": [
             "open",
             "wheelchair_accessible"
@@ -57079,6 +57350,7 @@
           "longitude": -114.0338877,
           "onlineUrl": null,
           "onlineNotes": null,
+          "service_area_id": "1133",
           "characteristics": [
             "open",
             "wheelchair_accessible"
@@ -57105,6 +57377,7 @@
           "longitude": -114.3281723,
           "onlineUrl": null,
           "onlineNotes": null,
+          "service_area_id": "1133",
           "characteristics": [
             "open",
             "wheelchair_accessible"
@@ -57138,6 +57411,7 @@
           "longitude": -111.8385076,
           "onlineUrl": null,
           "onlineNotes": null,
+          "service_area_id": "1192",
           "characteristics": [
             "open"
           ],
@@ -57163,6 +57437,7 @@
           "longitude": -110.9747108,
           "onlineUrl": null,
           "onlineNotes": null,
+          "service_area_id": "1198",
           "characteristics": [
             "open"
           ],
@@ -57195,6 +57470,7 @@
           "longitude": -110.8783991,
           "onlineUrl": null,
           "onlineNotes": null,
+          "service_area_id": "1198",
           "characteristics": [
             "open",
             "wheelchair_accessible"
@@ -57221,6 +57497,7 @@
           "longitude": -111.9342238,
           "onlineUrl": null,
           "onlineNotes": null,
+          "service_area_id": "1192",
           "characteristics": [
             "open",
             "wheelchair_accessible"
@@ -57254,6 +57531,7 @@
           "longitude": -112.2803153,
           "onlineUrl": null,
           "onlineNotes": null,
+          "service_area_id": "1193",
           "characteristics": [],
           "sourceUpdatedAt": null,
           "timezone_assumption_note": null,
@@ -57277,6 +57555,7 @@
           "longitude": -110.2772856,
           "onlineUrl": null,
           "onlineNotes": null,
+          "service_area_id": "1198",
           "characteristics": [],
           "sourceUpdatedAt": null,
           "timezone_assumption_note": "The source does not provide a timezone. We resolved America/Phoenix from the location of Sierra Vista, AZ, US using the meeting coordinates. Confirm the meeting time with the source.",
@@ -57307,6 +57586,7 @@
           "longitude": -114.6345531,
           "onlineUrl": null,
           "onlineNotes": null,
+          "service_area_id": "1133",
           "characteristics": [],
           "sourceUpdatedAt": null,
           "timezone_assumption_note": null,
@@ -57330,6 +57610,7 @@
           "longitude": -111.8385076,
           "onlineUrl": null,
           "onlineNotes": null,
+          "service_area_id": "1192",
           "characteristics": [
             "open"
           ],
@@ -57355,6 +57636,7 @@
           "longitude": -112.4716719,
           "onlineUrl": null,
           "onlineNotes": null,
+          "service_area_id": "1194",
           "characteristics": [
             "open",
             "wheelchair_accessible"
@@ -57381,6 +57663,7 @@
           "longitude": -110.9121044,
           "onlineUrl": null,
           "onlineNotes": null,
+          "service_area_id": "1198",
           "characteristics": [
             "open",
             "wheelchair_accessible"
@@ -57414,6 +57697,7 @@
           "longitude": -111.0340211,
           "onlineUrl": null,
           "onlineNotes": null,
+          "service_area_id": "1198",
           "characteristics": [],
           "sourceUpdatedAt": null,
           "timezone_assumption_note": null,
@@ -57437,6 +57721,7 @@
           "longitude": -112.06377,
           "onlineUrl": null,
           "onlineNotes": null,
+          "service_area_id": "1191",
           "characteristics": [
             "open",
             "wheelchair_accessible"
@@ -57470,6 +57755,7 @@
           "longitude": -110.877931,
           "onlineUrl": null,
           "onlineNotes": null,
+          "service_area_id": "1198",
           "characteristics": [
             "open"
           ],
@@ -57502,6 +57788,7 @@
           "longitude": -110.9617945,
           "onlineUrl": null,
           "onlineNotes": null,
+          "service_area_id": "1198",
           "characteristics": [
             "open"
           ],
@@ -57534,6 +57821,7 @@
           "longitude": -114.0338877,
           "onlineUrl": null,
           "onlineNotes": null,
+          "service_area_id": "1133",
           "characteristics": [
             "men"
           ],
@@ -57559,6 +57847,7 @@
           "longitude": -111.9342247,
           "onlineUrl": null,
           "onlineNotes": null,
+          "service_area_id": "1192",
           "characteristics": [
             "open",
             "wheelchair_accessible"
@@ -57592,6 +57881,7 @@
           "longitude": -111.8385076,
           "onlineUrl": null,
           "onlineNotes": null,
+          "service_area_id": "1192",
           "characteristics": [
             "open"
           ],
@@ -57617,6 +57907,7 @@
           "longitude": -114.7681886,
           "onlineUrl": null,
           "onlineNotes": null,
+          "service_area_id": "1196",
           "characteristics": [
             "open",
             "spanish"
@@ -57650,6 +57941,7 @@
           "longitude": -111.7439669,
           "onlineUrl": null,
           "onlineNotes": null,
+          "service_area_id": "1197",
           "characteristics": [
             "open"
           ],
@@ -57682,6 +57974,7 @@
           "longitude": -112.3251688,
           "onlineUrl": null,
           "onlineNotes": null,
+          "service_area_id": "1193",
           "characteristics": [
             "women"
           ],
@@ -57707,6 +58000,7 @@
           "longitude": -112.2384404,
           "onlineUrl": null,
           "onlineNotes": null,
+          "service_area_id": "1194",
           "characteristics": [
             "open"
           ],
@@ -57732,6 +58026,7 @@
           "longitude": -112.133746,
           "onlineUrl": null,
           "onlineNotes": null,
+          "service_area_id": "1193",
           "characteristics": [
             "open"
           ],
@@ -57764,6 +58059,7 @@
           "longitude": -110.8157915,
           "onlineUrl": null,
           "onlineNotes": null,
+          "service_area_id": "1197",
           "characteristics": [
             "open"
           ],
@@ -57796,6 +58092,7 @@
           "longitude": -110.2711676,
           "onlineUrl": null,
           "onlineNotes": null,
+          "service_area_id": "1198",
           "characteristics": [
             "open"
           ],
@@ -57821,6 +58118,7 @@
           "longitude": -110.9355589,
           "onlineUrl": null,
           "onlineNotes": null,
+          "service_area_id": "1198",
           "characteristics": [
             "open"
           ],
@@ -57853,6 +58151,7 @@
           "longitude": -111.3463103,
           "onlineUrl": null,
           "onlineNotes": null,
+          "service_area_id": "1192",
           "characteristics": [
             "open"
           ],
@@ -57878,6 +58177,7 @@
           "longitude": -112.3192621,
           "onlineUrl": null,
           "onlineNotes": null,
+          "service_area_id": "1194",
           "characteristics": [
             "open",
             "women",
@@ -57912,6 +58212,7 @@
           "longitude": -112.1279782,
           "onlineUrl": null,
           "onlineNotes": null,
+          "service_area_id": "1195",
           "characteristics": [
             "open",
             "wheelchair_accessible"
@@ -57945,6 +58246,7 @@
           "longitude": -114.4403818,
           "onlineUrl": null,
           "onlineNotes": null,
+          "service_area_id": "1196",
           "characteristics": [
             "open"
           ],
@@ -57970,6 +58272,7 @@
           "longitude": -110.966488,
           "onlineUrl": null,
           "onlineNotes": null,
+          "service_area_id": "1198",
           "characteristics": [],
           "sourceUpdatedAt": null,
           "timezone_assumption_note": "The source does not provide a timezone. We resolved America/Phoenix from the location of Oro Valley, AZ, US using the meeting coordinates. Confirm the meeting time with the source.",
@@ -58000,6 +58303,7 @@
           "longitude": -110.8886827,
           "onlineUrl": null,
           "onlineNotes": null,
+          "service_area_id": "1198",
           "characteristics": [],
           "sourceUpdatedAt": null,
           "timezone_assumption_note": "The source does not provide a timezone. We resolved America/Phoenix from the location of Tucson, AZ, US. Confirm the meeting time with the source.",
@@ -58030,6 +58334,7 @@
           "longitude": -111.0213994,
           "onlineUrl": null,
           "onlineNotes": null,
+          "service_area_id": "1198",
           "characteristics": [
             "open"
           ],
@@ -58062,6 +58367,7 @@
           "longitude": -114.6265648,
           "onlineUrl": null,
           "onlineNotes": null,
+          "service_area_id": "1133",
           "characteristics": [
             "open"
           ],
@@ -58094,6 +58400,7 @@
           "longitude": -114.0340735,
           "onlineUrl": null,
           "onlineNotes": null,
+          "service_area_id": "1133",
           "characteristics": [
             "open",
             "wheelchair_accessible"
@@ -58127,6 +58434,7 @@
           "longitude": -114.3281723,
           "onlineUrl": null,
           "onlineNotes": null,
+          "service_area_id": "1133",
           "characteristics": [
             "open",
             "wheelchair_accessible"
@@ -58153,6 +58461,7 @@
           "longitude": -114.2387157,
           "onlineUrl": null,
           "onlineNotes": null,
+          "service_area_id": "1133",
           "characteristics": [],
           "sourceUpdatedAt": null,
           "timezone_assumption_note": null,
@@ -58176,6 +58485,7 @@
           "longitude": -112.0131011,
           "onlineUrl": null,
           "onlineNotes": null,
+          "service_area_id": "1191",
           "characteristics": [
             "open"
           ],
@@ -58208,6 +58518,7 @@
           "longitude": -112.1291546,
           "onlineUrl": null,
           "onlineNotes": null,
+          "service_area_id": "1191",
           "characteristics": [],
           "sourceUpdatedAt": null,
           "timezone_assumption_note": "The source does not provide a timezone. We resolved America/Phoenix from the location of Phoenix, AZ, US. Confirm the meeting time with the source.",
@@ -58238,6 +58549,7 @@
           "longitude": -112.0639465,
           "onlineUrl": null,
           "onlineNotes": null,
+          "service_area_id": "1191",
           "characteristics": [
             "open",
             "spanish"
@@ -58271,6 +58583,7 @@
           "longitude": -111.849289,
           "onlineUrl": null,
           "onlineNotes": null,
+          "service_area_id": "1192",
           "characteristics": [
             "open",
             "wheelchair_accessible"
@@ -58297,6 +58610,7 @@
           "longitude": -111.8385076,
           "onlineUrl": null,
           "onlineNotes": null,
+          "service_area_id": "1192",
           "characteristics": [
             "open"
           ],
@@ -58322,6 +58636,7 @@
           "longitude": -111.785288,
           "onlineUrl": null,
           "onlineNotes": null,
+          "service_area_id": "1192",
           "characteristics": [
             "open",
             "wheelchair_accessible"
@@ -58348,6 +58663,7 @@
           "longitude": -111.9160587,
           "onlineUrl": null,
           "onlineNotes": null,
+          "service_area_id": "1192",
           "characteristics": [
             "open",
             "men"
@@ -58374,6 +58690,7 @@
           "longitude": -111.5414914,
           "onlineUrl": null,
           "onlineNotes": null,
+          "service_area_id": "1192",
           "characteristics": [
             "open"
           ],
@@ -58406,6 +58723,7 @@
           "longitude": -111.8314724,
           "onlineUrl": null,
           "onlineNotes": null,
+          "service_area_id": "1192",
           "characteristics": [
             "open"
           ],
@@ -58431,6 +58749,7 @@
           "longitude": -112.2808518,
           "onlineUrl": null,
           "onlineNotes": null,
+          "service_area_id": "1193",
           "characteristics": [
             "open",
             "wheelchair_accessible"
@@ -58457,6 +58776,7 @@
           "longitude": -112.15734243,
           "onlineUrl": null,
           "onlineNotes": null,
+          "service_area_id": "1193",
           "characteristics": [
             "open",
             "women",
@@ -58491,6 +58811,7 @@
           "longitude": -112.2539099,
           "onlineUrl": null,
           "onlineNotes": null,
+          "service_area_id": "1193",
           "characteristics": [
             "open",
             "wheelchair_accessible"
@@ -58524,6 +58845,7 @@
           "longitude": -112.1509028,
           "onlineUrl": null,
           "onlineNotes": null,
+          "service_area_id": "1193",
           "characteristics": [
             "open",
             "wheelchair_accessible"
@@ -58557,6 +58879,7 @@
           "longitude": -112.7727717,
           "onlineUrl": null,
           "onlineNotes": null,
+          "service_area_id": "1194",
           "characteristics": [
             "open"
           ],
@@ -58589,6 +58912,7 @@
           "longitude": -110.700669,
           "onlineUrl": null,
           "onlineNotes": null,
+          "service_area_id": "1195",
           "characteristics": [
             "open",
             "wheelchair_accessible"
@@ -58622,6 +58946,7 @@
           "longitude": -111.52148132,
           "onlineUrl": null,
           "onlineNotes": null,
+          "service_area_id": "1197",
           "characteristics": [
             "open"
           ],
@@ -58654,6 +58979,7 @@
           "longitude": -109.902348,
           "onlineUrl": null,
           "onlineNotes": null,
+          "service_area_id": "1198",
           "characteristics": [
             "open"
           ],
@@ -58686,6 +59012,7 @@
           "longitude": -110.30401547,
           "onlineUrl": null,
           "onlineNotes": null,
+          "service_area_id": "1198",
           "characteristics": [
             "open"
           ],
@@ -58718,6 +59045,7 @@
           "longitude": -110.0100129,
           "onlineUrl": null,
           "onlineNotes": null,
+          "service_area_id": "1199",
           "characteristics": [
             "open"
           ],
@@ -58743,6 +59071,7 @@
           "longitude": -111.7583325,
           "onlineUrl": null,
           "onlineNotes": null,
+          "service_area_id": "1201",
           "characteristics": [
             "open"
           ],
@@ -58768,6 +59097,7 @@
           "longitude": -111.92407,
           "onlineUrl": null,
           "onlineNotes": null,
+          "service_area_id": "1191",
           "characteristics": [
             "open",
             "beginner",
@@ -58802,6 +59132,7 @@
           "longitude": -112.1573373,
           "onlineUrl": null,
           "onlineNotes": null,
+          "service_area_id": "1193",
           "characteristics": [
             "open",
             "beginner",
@@ -58837,6 +59168,7 @@
           "longitude": -112.1442518,
           "onlineUrl": null,
           "onlineNotes": null,
+          "service_area_id": "1193",
           "characteristics": [
             "open",
             "spanish"
@@ -58870,6 +59202,7 @@
           "longitude": -112.10102751,
           "onlineUrl": null,
           "onlineNotes": null,
+          "service_area_id": "1191",
           "characteristics": [
             "open"
           ],
@@ -58902,6 +59235,7 @@
           "longitude": -112.0479952,
           "onlineUrl": null,
           "onlineNotes": null,
+          "service_area_id": "1191",
           "characteristics": [],
           "sourceUpdatedAt": null,
           "timezone_assumption_note": "The source does not provide a timezone. We resolved America/Phoenix from the location of Phoenix, AZ, US. Confirm the meeting time with the source.",
@@ -58932,6 +59266,7 @@
           "longitude": -112.3088781,
           "onlineUrl": null,
           "onlineNotes": null,
+          "service_area_id": "1194",
           "characteristics": [
             "closed",
             "men"
@@ -58965,6 +59300,7 @@
           "longitude": -112.0099837,
           "onlineUrl": null,
           "onlineNotes": null,
+          "service_area_id": "1195",
           "characteristics": [
             "open",
             "wheelchair_accessible"
@@ -58991,6 +59327,7 @@
           "longitude": -110.8783991,
           "onlineUrl": null,
           "onlineNotes": null,
+          "service_area_id": "1198",
           "characteristics": [
             "open",
             "wheelchair_accessible"
@@ -59017,6 +59354,7 @@
           "longitude": -111.8385076,
           "onlineUrl": null,
           "onlineNotes": null,
+          "service_area_id": "1192",
           "characteristics": [
             "open"
           ],
@@ -59042,6 +59380,7 @@
           "longitude": -110.9617945,
           "onlineUrl": null,
           "onlineNotes": null,
+          "service_area_id": "1198",
           "characteristics": [
             "open"
           ],
@@ -59074,6 +59413,7 @@
           "longitude": -111.8314724,
           "onlineUrl": null,
           "onlineNotes": null,
+          "service_area_id": "1192",
           "characteristics": [
             "open"
           ],
@@ -59099,6 +59439,7 @@
           "longitude": -112.1425675,
           "onlineUrl": null,
           "onlineNotes": null,
+          "service_area_id": "1193",
           "characteristics": [
             "open",
             "wheelchair_accessible"
@@ -59132,6 +59473,7 @@
           "longitude": -114.0340735,
           "onlineUrl": null,
           "onlineNotes": null,
+          "service_area_id": "1133",
           "characteristics": [
             "open",
             "wheelchair_accessible"
@@ -59158,6 +59500,7 @@
           "longitude": -114.3281723,
           "onlineUrl": null,
           "onlineNotes": null,
+          "service_area_id": "1133",
           "characteristics": [
             "open",
             "wheelchair_accessible"
@@ -59191,6 +59534,7 @@
           "longitude": -111.8385076,
           "onlineUrl": null,
           "onlineNotes": null,
+          "service_area_id": "1192",
           "characteristics": [
             "open"
           ],
@@ -59216,6 +59560,7 @@
           "longitude": -110.8783991,
           "onlineUrl": null,
           "onlineNotes": null,
+          "service_area_id": "1198",
           "characteristics": [
             "open",
             "wheelchair_accessible"
@@ -59242,6 +59587,7 @@
           "longitude": -110.9747108,
           "onlineUrl": null,
           "onlineNotes": null,
+          "service_area_id": "1198",
           "characteristics": [
             "open"
           ],
@@ -59274,6 +59620,7 @@
           "longitude": -111.9342238,
           "onlineUrl": null,
           "onlineNotes": null,
+          "service_area_id": "1192",
           "characteristics": [
             "open"
           ],
@@ -59306,6 +59653,7 @@
           "longitude": -112.321911,
           "onlineUrl": null,
           "onlineNotes": null,
+          "service_area_id": "1193",
           "characteristics": [
             "open",
             "wheelchair_accessible"
@@ -59339,6 +59687,7 @@
           "longitude": -110.2772856,
           "onlineUrl": null,
           "onlineNotes": null,
+          "service_area_id": "1198",
           "characteristics": [],
           "sourceUpdatedAt": null,
           "timezone_assumption_note": "The source does not provide a timezone. We resolved America/Phoenix from the location of Sierra Vista, AZ, US using the meeting coordinates. Confirm the meeting time with the source.",
@@ -59369,6 +59718,7 @@
           "longitude": -114.6345531,
           "onlineUrl": null,
           "onlineNotes": null,
+          "service_area_id": "1133",
           "characteristics": [],
           "sourceUpdatedAt": null,
           "timezone_assumption_note": "The source does not provide a timezone. We resolved America/Phoenix from the location of Bullhead City, AZ, US. Confirm the meeting time with the source.",
@@ -59399,6 +59749,7 @@
           "longitude": -111.8385076,
           "onlineUrl": null,
           "onlineNotes": null,
+          "service_area_id": "1192",
           "characteristics": [
             "open"
           ],
@@ -59424,6 +59775,7 @@
           "longitude": -114.6254354,
           "onlineUrl": null,
           "onlineNotes": null,
+          "service_area_id": "1196",
           "characteristics": [
             "open"
           ],
@@ -59456,6 +59808,7 @@
           "longitude": -110.9121044,
           "onlineUrl": null,
           "onlineNotes": null,
+          "service_area_id": "1198",
           "characteristics": [
             "open",
             "wheelchair_accessible"
@@ -59489,6 +59842,7 @@
           "longitude": -112.06377,
           "onlineUrl": null,
           "onlineNotes": null,
+          "service_area_id": "1191",
           "characteristics": [
             "open",
             "wheelchair_accessible"
@@ -59522,6 +59876,7 @@
           "longitude": -110.877931,
           "onlineUrl": null,
           "onlineNotes": null,
+          "service_area_id": "1198",
           "characteristics": [
             "open"
           ],
@@ -59554,6 +59909,7 @@
           "longitude": -111.9243495,
           "onlineUrl": null,
           "onlineNotes": null,
+          "service_area_id": "1190",
           "characteristics": [
             "wheelchair_accessible"
           ],
@@ -59586,6 +59942,7 @@
           "longitude": -110.9617945,
           "onlineUrl": null,
           "onlineNotes": null,
+          "service_area_id": "1198",
           "characteristics": [
             "open"
           ],
@@ -59618,6 +59975,7 @@
           "longitude": -111.9948201,
           "onlineUrl": null,
           "onlineNotes": null,
+          "service_area_id": "1197",
           "characteristics": [
             "open"
           ],
@@ -59650,6 +60008,7 @@
           "longitude": -111.9342247,
           "onlineUrl": null,
           "onlineNotes": null,
+          "service_area_id": "1192",
           "characteristics": [
             "open",
             "wheelchair_accessible"
@@ -59683,6 +60042,7 @@
           "longitude": -111.8385076,
           "onlineUrl": null,
           "onlineNotes": null,
+          "service_area_id": "1192",
           "characteristics": [
             "open"
           ],
@@ -59708,6 +60068,7 @@
           "longitude": -111.8382231,
           "onlineUrl": null,
           "onlineNotes": null,
+          "service_area_id": "1192",
           "characteristics": [
             "open"
           ],
@@ -59733,6 +60094,7 @@
           "longitude": -111.7495419,
           "onlineUrl": null,
           "onlineNotes": null,
+          "service_area_id": "1197",
           "characteristics": [
             "open"
           ],
@@ -59758,6 +60120,7 @@
           "longitude": -112.0993162,
           "onlineUrl": null,
           "onlineNotes": null,
+          "service_area_id": "1191",
           "characteristics": [
             "open",
             "wheelchair_accessible"
@@ -59791,6 +60154,7 @@
           "longitude": -112.0226838,
           "onlineUrl": null,
           "onlineNotes": null,
+          "service_area_id": "1195",
           "characteristics": [
             "open",
             "wheelchair_accessible"
@@ -59817,6 +60181,7 @@
           "longitude": -111.7439991,
           "onlineUrl": null,
           "onlineNotes": null,
+          "service_area_id": "1197",
           "characteristics": [
             "open"
           ],
@@ -59842,6 +60207,7 @@
           "longitude": -110.2711274,
           "onlineUrl": null,
           "onlineNotes": null,
+          "service_area_id": "1198",
           "characteristics": [],
           "sourceUpdatedAt": null,
           "timezone_assumption_note": "The source does not provide a timezone. We resolved America/Phoenix from the location of Sierra Vista, AZ, US using the meeting coordinates. Confirm the meeting time with the source.",
@@ -59872,6 +60238,7 @@
           "longitude": -110.9668645,
           "onlineUrl": null,
           "onlineNotes": null,
+          "service_area_id": "1198",
           "characteristics": [
             "open"
           ],
@@ -59904,6 +60271,7 @@
           "longitude": -110.0980087,
           "onlineUrl": null,
           "onlineNotes": null,
+          "service_area_id": "1199",
           "characteristics": [
             "open"
           ],
@@ -59929,6 +60297,7 @@
           "longitude": -114.7681886,
           "onlineUrl": null,
           "onlineNotes": null,
+          "service_area_id": "1196",
           "characteristics": [
             "open",
             "spanish"
@@ -59962,6 +60331,7 @@
           "longitude": -110.9121044,
           "onlineUrl": null,
           "onlineNotes": null,
+          "service_area_id": "1198",
           "characteristics": [
             "closed",
             "women",
@@ -59989,6 +60359,7 @@
           "longitude": -111.3214904,
           "onlineUrl": null,
           "onlineNotes": null,
+          "service_area_id": "1192",
           "characteristics": [
             "open"
           ],
@@ -60014,6 +60385,7 @@
           "longitude": -112.4795294,
           "onlineUrl": null,
           "onlineNotes": null,
+          "service_area_id": "1194",
           "characteristics": [
             "open",
             "wheelchair_accessible"
@@ -60047,6 +60419,7 @@
           "longitude": -112.0676886,
           "onlineUrl": null,
           "onlineNotes": null,
+          "service_area_id": "1195",
           "characteristics": [
             "open",
             "wheelchair_accessible"
@@ -60073,6 +60446,7 @@
           "longitude": -110.966488,
           "onlineUrl": null,
           "onlineNotes": null,
+          "service_area_id": "1198",
           "characteristics": [],
           "sourceUpdatedAt": null,
           "timezone_assumption_note": "The source does not provide a timezone. We resolved America/Phoenix from the location of Oro Valley, AZ, US using the meeting coordinates. Confirm the meeting time with the source.",
@@ -60103,6 +60477,7 @@
           "longitude": -110.9617945,
           "onlineUrl": null,
           "onlineNotes": null,
+          "service_area_id": "1198",
           "characteristics": [
             "open",
             "men"
@@ -60136,6 +60511,7 @@
           "longitude": -110.930275,
           "onlineUrl": null,
           "onlineNotes": null,
+          "service_area_id": "1198",
           "characteristics": [
             "open",
             "wheelchair_accessible"
@@ -60169,6 +60545,7 @@
           "longitude": -110.9319893,
           "onlineUrl": null,
           "onlineNotes": null,
+          "service_area_id": "1198",
           "characteristics": [
             "open",
             "wheelchair_accessible"
@@ -60202,6 +60579,7 @@
           "longitude": -114.0340735,
           "onlineUrl": null,
           "onlineNotes": null,
+          "service_area_id": "1133",
           "characteristics": [
             "open",
             "wheelchair_accessible"
@@ -60235,6 +60613,7 @@
           "longitude": -114.3281723,
           "onlineUrl": null,
           "onlineNotes": null,
+          "service_area_id": "1133",
           "characteristics": [
             "open",
             "wheelchair_accessible"
@@ -60268,6 +60647,7 @@
           "longitude": -114.3098274,
           "onlineUrl": null,
           "onlineNotes": null,
+          "service_area_id": "1133",
           "characteristics": [],
           "sourceUpdatedAt": null,
           "timezone_assumption_note": null,
@@ -60291,6 +60671,7 @@
           "longitude": -111.980825,
           "onlineUrl": null,
           "onlineNotes": null,
+          "service_area_id": "1191",
           "characteristics": [
             "open",
             "wheelchair_accessible"
@@ -60317,6 +60698,7 @@
           "longitude": -112.0834532,
           "onlineUrl": null,
           "onlineNotes": null,
+          "service_area_id": "1191",
           "characteristics": [
             "open",
             "wheelchair_accessible"
@@ -60350,6 +60732,7 @@
           "longitude": -111.849289,
           "onlineUrl": null,
           "onlineNotes": null,
+          "service_area_id": "1192",
           "characteristics": [
             "open",
             "wheelchair_accessible"
@@ -60376,6 +60759,7 @@
           "longitude": -111.8385076,
           "onlineUrl": null,
           "onlineNotes": null,
+          "service_area_id": "1192",
           "characteristics": [
             "open"
           ],
@@ -60401,6 +60785,7 @@
           "longitude": -111.6570053,
           "onlineUrl": null,
           "onlineNotes": null,
+          "service_area_id": "1192",
           "characteristics": [
             "open"
           ],
@@ -60433,6 +60818,7 @@
           "longitude": -111.8385076,
           "onlineUrl": null,
           "onlineNotes": null,
+          "service_area_id": "1192",
           "characteristics": [
             "beginner"
           ],
@@ -60458,6 +60844,7 @@
           "longitude": -111.8314724,
           "onlineUrl": null,
           "onlineNotes": null,
+          "service_area_id": "1192",
           "characteristics": [
             "open"
           ],
@@ -60483,6 +60870,7 @@
           "longitude": -112.2697438,
           "onlineUrl": null,
           "onlineNotes": null,
+          "service_area_id": "1193",
           "characteristics": [
             "open",
             "wheelchair_accessible"
@@ -60516,6 +60904,7 @@
           "longitude": -111.653208,
           "onlineUrl": null,
           "onlineNotes": null,
+          "service_area_id": "1195",
           "characteristics": [
             "open"
           ],
@@ -60541,6 +60930,7 @@
           "longitude": -114.6273855,
           "onlineUrl": null,
           "onlineNotes": null,
+          "service_area_id": "1196",
           "characteristics": [
             "open",
             "spanish"
@@ -60574,6 +60964,7 @@
           "longitude": -110.2500284,
           "onlineUrl": null,
           "onlineNotes": null,
+          "service_area_id": "1198",
           "characteristics": [
             "closed",
             "men"
@@ -60607,6 +60998,7 @@
           "longitude": -110.30401814,
           "onlineUrl": null,
           "onlineNotes": null,
+          "service_area_id": "1198",
           "characteristics": [
             "open"
           ],
@@ -60639,6 +61031,7 @@
           "longitude": -114.6017063,
           "onlineUrl": null,
           "onlineNotes": null,
+          "service_area_id": "1133",
           "characteristics": [
             "open",
             "wheelchair_accessible"
@@ -60672,6 +61065,7 @@
           "longitude": -111.92407,
           "onlineUrl": null,
           "onlineNotes": null,
+          "service_area_id": "1191",
           "characteristics": [
             "open",
             "beginner",
@@ -60706,6 +61100,7 @@
           "longitude": -111.692759,
           "onlineUrl": null,
           "onlineNotes": null,
+          "service_area_id": "1192",
           "characteristics": [
             "open",
             "wheelchair_accessible"
@@ -60732,6 +61127,7 @@
           "longitude": -111.8491787,
           "onlineUrl": null,
           "onlineNotes": null,
+          "service_area_id": "1192",
           "characteristics": [
             "open"
           ],
@@ -60757,6 +61153,7 @@
           "longitude": -111.8038293,
           "onlineUrl": null,
           "onlineNotes": null,
+          "service_area_id": "1195",
           "characteristics": [
             "open"
           ],
@@ -60789,6 +61186,7 @@
           "longitude": -111.9614015,
           "onlineUrl": null,
           "onlineNotes": null,
+          "service_area_id": "1191",
           "characteristics": [
             "open"
           ],
@@ -60821,6 +61219,7 @@
           "longitude": -114.6273855,
           "onlineUrl": null,
           "onlineNotes": null,
+          "service_area_id": "1196",
           "characteristics": [
             "open"
           ],
@@ -60853,6 +61252,7 @@
           "longitude": -112.2808518,
           "onlineUrl": null,
           "onlineNotes": null,
+          "service_area_id": "1193",
           "characteristics": [
             "open",
             "wheelchair_accessible"
@@ -60879,6 +61279,7 @@
           "longitude": -111.8385076,
           "onlineUrl": null,
           "onlineNotes": null,
+          "service_area_id": "1192",
           "characteristics": [
             "open"
           ],
@@ -60904,6 +61305,7 @@
           "longitude": -110.9617945,
           "onlineUrl": null,
           "onlineNotes": null,
+          "service_area_id": "1198",
           "characteristics": [
             "open"
           ],
@@ -60936,6 +61338,7 @@
           "longitude": -111.8314724,
           "onlineUrl": null,
           "onlineNotes": null,
+          "service_area_id": "1192",
           "characteristics": [
             "open"
           ],
@@ -60961,6 +61364,7 @@
           "longitude": -112.1425675,
           "onlineUrl": null,
           "onlineNotes": null,
+          "service_area_id": "1193",
           "characteristics": [
             "open",
             "wheelchair_accessible"
@@ -60994,6 +61398,7 @@
           "longitude": -111.7535685,
           "onlineUrl": null,
           "onlineNotes": null,
+          "service_area_id": "1197",
           "characteristics": [
             "open",
             "wheelchair_accessible"
@@ -61027,6 +61432,7 @@
           "longitude": -112.0458206,
           "onlineUrl": null,
           "onlineNotes": null,
+          "service_area_id": "1191",
           "characteristics": [
             "open"
           ],
@@ -61052,6 +61458,7 @@
           "longitude": -111.6532812,
           "onlineUrl": null,
           "onlineNotes": null,
+          "service_area_id": "1195",
           "characteristics": [
             "open"
           ],
@@ -61077,6 +61484,7 @@
           "longitude": -114.3281723,
           "onlineUrl": null,
           "onlineNotes": null,
+          "service_area_id": "1133",
           "characteristics": [
             "open",
             "wheelchair_accessible"
@@ -61110,6 +61518,7 @@
           "longitude": -111.8385076,
           "onlineUrl": null,
           "onlineNotes": null,
+          "service_area_id": "1192",
           "characteristics": [
             "open"
           ],
@@ -61135,6 +61544,7 @@
           "longitude": -111.8314724,
           "onlineUrl": null,
           "onlineNotes": null,
+          "service_area_id": "1192",
           "characteristics": [
             "open"
           ],
@@ -61160,6 +61570,7 @@
           "longitude": -111.9243495,
           "onlineUrl": null,
           "onlineNotes": null,
+          "service_area_id": "1190",
           "characteristics": [
             "wheelchair_accessible"
           ],
@@ -61192,6 +61603,7 @@
           "longitude": -110.9121044,
           "onlineUrl": null,
           "onlineNotes": null,
+          "service_area_id": "1198",
           "characteristics": [
             "open",
             "wheelchair_accessible"
@@ -61218,6 +61630,7 @@
           "longitude": -110.9741769,
           "onlineUrl": null,
           "onlineNotes": null,
+          "service_area_id": "1198",
           "characteristics": [
             "open"
           ],
@@ -61250,6 +61663,7 @@
           "longitude": -112.2119687,
           "onlineUrl": null,
           "onlineNotes": null,
+          "service_area_id": "1193",
           "characteristics": [
             "open",
             "wheelchair_accessible"
@@ -61283,6 +61697,7 @@
           "longitude": -111.9342238,
           "onlineUrl": null,
           "onlineNotes": null,
+          "service_area_id": "1192",
           "characteristics": [
             "open"
           ],
@@ -61315,6 +61730,7 @@
           "longitude": -112.0863874,
           "onlineUrl": null,
           "onlineNotes": null,
+          "service_area_id": "1191",
           "characteristics": [
             "open",
             "wheelchair_accessible"
@@ -61348,6 +61764,7 @@
           "longitude": -112.0994031,
           "onlineUrl": null,
           "onlineNotes": null,
+          "service_area_id": "1191",
           "characteristics": [
             "open",
             "wheelchair_accessible"
@@ -61381,6 +61798,7 @@
           "longitude": -112.1853563,
           "onlineUrl": null,
           "onlineNotes": null,
+          "service_area_id": "1193",
           "characteristics": [
             "open",
             "wheelchair_accessible"
@@ -61414,6 +61832,7 @@
           "longitude": -112.321911,
           "onlineUrl": null,
           "onlineNotes": null,
+          "service_area_id": "1193",
           "characteristics": [
             "open",
             "wheelchair_accessible"
@@ -61447,6 +61866,7 @@
           "longitude": -110.2772856,
           "onlineUrl": null,
           "onlineNotes": null,
+          "service_area_id": "1198",
           "characteristics": [
             "open"
           ],
@@ -61479,6 +61899,7 @@
           "longitude": -110.9617945,
           "onlineUrl": null,
           "onlineNotes": null,
+          "service_area_id": "1198",
           "characteristics": [
             "open"
           ],
@@ -61511,6 +61932,7 @@
           "longitude": -114.0383013,
           "onlineUrl": null,
           "onlineNotes": null,
+          "service_area_id": "1133",
           "characteristics": [
             "open",
             "wheelchair_accessible"
@@ -61544,6 +61966,7 @@
           "longitude": -112.06420666,
           "onlineUrl": null,
           "onlineNotes": null,
+          "service_area_id": "1191",
           "characteristics": [
             "open",
             "wheelchair_accessible"
@@ -61577,6 +62000,7 @@
           "longitude": -112.1855814,
           "onlineUrl": null,
           "onlineNotes": null,
+          "service_area_id": "1193",
           "characteristics": [],
           "sourceUpdatedAt": null,
           "timezone_assumption_note": "The source does not provide a timezone. We resolved America/Phoenix from the location of Glendale, AZ, US. Confirm the meeting time with the source.",
@@ -61607,6 +62031,7 @@
           "longitude": -114.3281723,
           "onlineUrl": null,
           "onlineNotes": null,
+          "service_area_id": "1133",
           "characteristics": [
             "open",
             "wheelchair_accessible"
@@ -61633,6 +62058,7 @@
           "longitude": -111.8385076,
           "onlineUrl": null,
           "onlineNotes": null,
+          "service_area_id": "1192",
           "characteristics": [
             "open"
           ],
@@ -61658,6 +62084,7 @@
           "longitude": -111.849289,
           "onlineUrl": null,
           "onlineNotes": null,
+          "service_area_id": "1192",
           "characteristics": [
             "open",
             "wheelchair_accessible"
@@ -61684,6 +62111,7 @@
           "longitude": -114.6255017,
           "onlineUrl": null,
           "onlineNotes": null,
+          "service_area_id": "1196",
           "characteristics": [],
           "sourceUpdatedAt": null,
           "timezone_assumption_note": "The source does not provide a timezone. We resolved America/Phoenix from the location of Yuma, AZ, US. Confirm the meeting time with the source.",
@@ -61714,6 +62142,7 @@
           "longitude": -111.7495419,
           "onlineUrl": null,
           "onlineNotes": null,
+          "service_area_id": "1197",
           "characteristics": [
             "open"
           ],
@@ -61739,6 +62168,7 @@
           "longitude": -111.0340211,
           "onlineUrl": null,
           "onlineNotes": null,
+          "service_area_id": "1198",
           "characteristics": [],
           "sourceUpdatedAt": null,
           "timezone_assumption_note": null,
@@ -61762,6 +62192,7 @@
           "longitude": -114.6345531,
           "onlineUrl": null,
           "onlineNotes": null,
+          "service_area_id": "1133",
           "characteristics": [
             "open",
             "wheelchair_accessible"
@@ -61788,6 +62219,7 @@
           "longitude": -112.04892155,
           "onlineUrl": null,
           "onlineNotes": null,
+          "service_area_id": "1191",
           "characteristics": [
             "open",
             "wheelchair_accessible"
@@ -61821,6 +62253,7 @@
           "longitude": -110.9694901,
           "onlineUrl": null,
           "onlineNotes": null,
+          "service_area_id": "1198",
           "characteristics": [
             "spanish"
           ],
@@ -61846,6 +62279,7 @@
           "longitude": -112.1573373,
           "onlineUrl": null,
           "onlineNotes": null,
+          "service_area_id": "1193",
           "characteristics": [
             "open"
           ],
@@ -61878,6 +62312,7 @@
           "longitude": -110.9617945,
           "onlineUrl": null,
           "onlineNotes": null,
+          "service_area_id": "1198",
           "characteristics": [
             "open"
           ],
@@ -61910,6 +62345,7 @@
           "longitude": -111.7439991,
           "onlineUrl": null,
           "onlineNotes": null,
+          "service_area_id": "1197",
           "characteristics": [],
           "sourceUpdatedAt": null,
           "timezone_assumption_note": "The source does not provide a timezone. We resolved America/Phoenix from the location of Casa Grande, AZ, US. Confirm the meeting time with the source.",
@@ -61940,6 +62376,7 @@
           "longitude": -111.6570053,
           "onlineUrl": null,
           "onlineNotes": null,
+          "service_area_id": "1192",
           "characteristics": [
             "open"
           ],
@@ -61972,6 +62409,7 @@
           "longitude": -114.0338877,
           "onlineUrl": null,
           "onlineNotes": null,
+          "service_area_id": "1133",
           "characteristics": [
             "closed",
             "men"
@@ -61998,6 +62436,7 @@
           "longitude": -111.9342247,
           "onlineUrl": null,
           "onlineNotes": null,
+          "service_area_id": "1192",
           "characteristics": [
             "open",
             "wheelchair_accessible"
@@ -62024,6 +62463,7 @@
           "longitude": -111.8385076,
           "onlineUrl": null,
           "onlineNotes": null,
+          "service_area_id": "1192",
           "characteristics": [
             "open"
           ],
@@ -62049,6 +62489,7 @@
           "longitude": -112.3404362,
           "onlineUrl": null,
           "onlineNotes": null,
+          "service_area_id": "1193",
           "characteristics": [
             "open",
             "beginner"
@@ -62082,6 +62523,7 @@
           "longitude": -114.6273855,
           "onlineUrl": null,
           "onlineNotes": null,
+          "service_area_id": "1196",
           "characteristics": [
             "open"
           ],
@@ -62114,6 +62556,7 @@
           "longitude": -112.4754466,
           "onlineUrl": null,
           "onlineNotes": null,
+          "service_area_id": "1194",
           "characteristics": [
             "closed",
             "wheelchair_accessible"
@@ -62147,6 +62590,7 @@
           "longitude": -112.0639465,
           "onlineUrl": null,
           "onlineNotes": null,
+          "service_area_id": "1191",
           "characteristics": [
             "open",
             "spanish"
@@ -62173,6 +62617,7 @@
           "longitude": -111.8382231,
           "onlineUrl": null,
           "onlineNotes": null,
+          "service_area_id": "1192",
           "characteristics": [
             "open"
           ],
@@ -62205,6 +62650,7 @@
           "longitude": -110.8157915,
           "onlineUrl": null,
           "onlineNotes": null,
+          "service_area_id": "1197",
           "characteristics": [
             "open"
           ],
@@ -62237,6 +62683,7 @@
           "longitude": -110.3026297,
           "onlineUrl": null,
           "onlineNotes": null,
+          "service_area_id": "1198",
           "characteristics": [
             "open"
           ],
@@ -62269,6 +62716,7 @@
           "longitude": -110.8624399,
           "onlineUrl": null,
           "onlineNotes": null,
+          "service_area_id": "1198",
           "characteristics": [
             "open",
             "wheelchair_accessible"
@@ -62295,6 +62743,7 @@
           "longitude": -110.0361727,
           "onlineUrl": null,
           "onlineNotes": null,
+          "service_area_id": "1199",
           "characteristics": [
             "open",
             "wheelchair_accessible"
@@ -62321,6 +62770,7 @@
           "longitude": -110.9964217,
           "onlineUrl": null,
           "onlineNotes": null,
+          "service_area_id": "1198",
           "characteristics": [
             "open"
           ],
@@ -62353,6 +62803,7 @@
           "longitude": -110.966488,
           "onlineUrl": null,
           "onlineNotes": null,
+          "service_area_id": "1198",
           "characteristics": [],
           "sourceUpdatedAt": null,
           "timezone_assumption_note": "The source does not provide a timezone. We resolved America/Phoenix from the location of Oro Valley, AZ, US using the meeting coordinates. Confirm the meeting time with the source.",
@@ -62383,6 +62834,7 @@
           "longitude": -110.9617945,
           "onlineUrl": null,
           "onlineNotes": null,
+          "service_area_id": "1198",
           "characteristics": [
             "closed",
             "open"
@@ -62416,6 +62868,7 @@
           "longitude": -111.0052207,
           "onlineUrl": null,
           "onlineNotes": null,
+          "service_area_id": "1198",
           "characteristics": [
             "open",
             "wheelchair_accessible"
@@ -62449,6 +62902,7 @@
           "longitude": -114.2221926,
           "onlineUrl": null,
           "onlineNotes": null,
+          "service_area_id": "1133",
           "characteristics": [
             "open",
             "wheelchair_accessible"
@@ -62482,6 +62936,7 @@
           "longitude": -114.3281723,
           "onlineUrl": null,
           "onlineNotes": null,
+          "service_area_id": "1133",
           "characteristics": [
             "open",
             "wheelchair_accessible"
@@ -62515,6 +62970,7 @@
           "longitude": -114.0338877,
           "onlineUrl": null,
           "onlineNotes": null,
+          "service_area_id": "1133",
           "characteristics": [],
           "sourceUpdatedAt": null,
           "timezone_assumption_note": null,
@@ -62538,6 +62994,7 @@
           "longitude": -112.0599329,
           "onlineUrl": null,
           "onlineNotes": null,
+          "service_area_id": "1191",
           "characteristics": [
             "wheelchair_accessible"
           ],
@@ -62563,6 +63020,7 @@
           "longitude": -111.8385076,
           "onlineUrl": null,
           "onlineNotes": null,
+          "service_area_id": "1192",
           "characteristics": [
             "open"
           ],
@@ -62588,6 +63046,7 @@
           "longitude": -111.849289,
           "onlineUrl": null,
           "onlineNotes": null,
+          "service_area_id": "1192",
           "characteristics": [
             "open",
             "wheelchair_accessible"
@@ -62614,6 +63073,7 @@
           "longitude": -111.8314724,
           "onlineUrl": null,
           "onlineNotes": null,
+          "service_area_id": "1192",
           "characteristics": [
             "open"
           ],
@@ -62639,6 +63099,7 @@
           "longitude": -112.2808518,
           "onlineUrl": null,
           "onlineNotes": null,
+          "service_area_id": "1193",
           "characteristics": [
             "open",
             "wheelchair_accessible"
@@ -62665,6 +63126,7 @@
           "longitude": -111.7439991,
           "onlineUrl": null,
           "onlineNotes": null,
+          "service_area_id": "1197",
           "characteristics": [
             "open",
             "wheelchair_accessible"
@@ -62698,6 +63160,7 @@
           "longitude": -114.6017063,
           "onlineUrl": null,
           "onlineNotes": null,
+          "service_area_id": "1133",
           "characteristics": [
             "open"
           ],
@@ -62730,6 +63193,7 @@
           "longitude": -111.92407,
           "onlineUrl": null,
           "onlineNotes": null,
+          "service_area_id": "1191",
           "characteristics": [
             "open",
             "beginner",
@@ -62764,6 +63228,7 @@
           "longitude": -111.9342553,
           "onlineUrl": null,
           "onlineNotes": null,
+          "service_area_id": "1192",
           "characteristics": [
             "spanish"
           ],
@@ -62789,6 +63254,7 @@
           "longitude": -112.0130527,
           "onlineUrl": null,
           "onlineNotes": null,
+          "service_area_id": "1195",
           "characteristics": [
             "open",
             "wheelchair_accessible"
@@ -62815,6 +63281,7 @@
           "longitude": -110.9319893,
           "onlineUrl": null,
           "onlineNotes": null,
+          "service_area_id": "1198",
           "characteristics": [
             "open"
           ],
@@ -62840,6 +63307,7 @@
           "longitude": -111.6881119,
           "onlineUrl": null,
           "onlineNotes": null,
+          "service_area_id": "1197",
           "characteristics": [
             "open"
           ],
@@ -62865,6 +63333,7 @@
           "longitude": -111.8385076,
           "onlineUrl": null,
           "onlineNotes": null,
+          "service_area_id": "1192",
           "characteristics": [
             "open"
           ],
@@ -62890,6 +63359,7 @@
           "longitude": -110.9617945,
           "onlineUrl": null,
           "onlineNotes": null,
+          "service_area_id": "1198",
           "characteristics": [
             "open"
           ],
@@ -62922,6 +63392,7 @@
           "longitude": -112.1425675,
           "onlineUrl": null,
           "onlineNotes": null,
+          "service_area_id": "1193",
           "characteristics": [
             "open",
             "wheelchair_accessible"
@@ -62955,6 +63426,7 @@
           "longitude": -110.8624399,
           "onlineUrl": null,
           "onlineNotes": null,
+          "service_area_id": "1198",
           "characteristics": [
             "open",
             "wheelchair_accessible"
@@ -62981,6 +63453,7 @@
           "longitude": -110.9617994,
           "onlineUrl": null,
           "onlineNotes": null,
+          "service_area_id": "1198",
           "characteristics": [
             "open"
           ],
