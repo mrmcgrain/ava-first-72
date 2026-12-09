@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import test from 'node:test';
 import { importedCatalogSchema } from '../src/resources/211-contracts.mjs';
 import { read211File, create211Pool, import211Catalog, load211PostgresCatalog } from '../src/resources/211-postgres.mjs';
-import { gateDefinitions, gateAssignments } from '../src/resources/211-policy.mjs';
+import { gateDefinitions, gateAssignments, resourceAccess } from '../src/resources/211-policy.mjs';
 import { createLuna } from '../src/luna/search.mjs';
 import { sessionConfig } from '../src/voice/realtime.mjs';
 import { readConfig } from '../src/config.mjs';
@@ -113,6 +113,9 @@ test('PostgreSQL import round-trips every field, is idempotent, and preserves ga
 });
 
 test('substance-use gate exposes only reviewed facts and matches specialty and verified service area', async () => {
+  const renamed = structuredClone(data);
+  renamed.resources.find((record) => record.id === 'R0630').name = 'Different provider';
+  assert(!resourceAccess({ ...renamed, gates: [{ key: 'substance-use', enabled: true }], resource_gates: gateAssignments(renamed) }).allowed.has('R0630'));
   const luna = service(['substance-use']);
   const search = (need, description = 'Phoenix') => luna.searchResources({
     ...input([need]), origin: { description, confidence: 'caller_reported' },

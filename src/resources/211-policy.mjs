@@ -30,9 +30,10 @@ export function gateAssignments(data) {
 export function resourceAccess(snapshot) {
   const enabled = new Set((snapshot.gates || []).filter((g) => g.enabled).map((g) => g.key));
   const allowed = new Map();
+  const records = new Map((snapshot.resources || []).map((record) => [record.id, record]));
   for (const row of snapshot.resource_gates || []) {
     if (!enabled.has(row.gate_key)) continue;
-    if (row.gate_key === 'substance-use' && !Object.hasOwn(substanceUseReviews, row.resource_id)) continue;
+    if (row.gate_key === 'substance-use' && !substanceUseReview(records.get(row.resource_id))) continue;
     if (!allowed.has(row.resource_id)) allowed.set(row.resource_id, new Set());
     allowed.get(row.resource_id).add(row.gate_key);
   }
@@ -40,8 +41,13 @@ export function resourceAccess(snapshot) {
 }
 
 // This overlay leaves the original 211 import available for provenance and audit.
+function substanceUseReview(record) {
+  if (!record || !Object.hasOwn(substanceUseReviews, record.id)) return null;
+  const { import_name, ...review } = substanceUseReviews[record.id];
+  return record.name === import_name ? review : null;
+}
+
 export function review211Resource(record, serviceScope) {
-  const review = serviceScope?.has('substance-use') && Object.hasOwn(substanceUseReviews, record.id)
-    ? substanceUseReviews[record.id] : null;
+  const review = serviceScope?.has('substance-use') ? substanceUseReview(record) : null;
   return review ? { ...record, ...review } : record;
 }

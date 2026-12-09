@@ -1,5 +1,6 @@
 {
   "R0630": {
+    "import_name": "CPLC Centro De La Familia",
     "name": "CPLC Centro de la Familia (Maryvale)",
     "description": "Outpatient substance-use services at CPLC Maryvale Community Service Center.",
     "intake_text": "Call to ask about intake, program fit and current availability.",
@@ -20,6 +21,7 @@
     }
   },
   "R0631": {
+    "import_name": "The Hopi Foundation",
     "name": "Hopi Substance Abuse Prevention Center",
     "description": "Community substance-use prevention, education and recovery-support activities on the Hopi reservation.",
     "intake_text": "Call the prevention center to confirm its programs and meeting locations.",
@@ -40,6 +42,7 @@
     }
   },
   "R0632": {
+    "import_name": "Navajo County Public Health Services Tobacco Cessation and Prevention Education",
     "name": "Navajo County Tobacco Cessation and Prevention Education",
     "description": "County tobacco cessation and education services.",
     "intake_text": "Call the tobacco program manager for current services and how to participate.",
@@ -60,6 +63,7 @@
     }
   },
   "R0633": {
+    "import_name": "Maricopa County SHIFT Program",
     "name": "Maricopa SHIFT",
     "description": "Connects pregnant individuals, parents and families affected by substance use in Maricopa County with coordinated care and support.",
     "intake_text": "Call the program for information or to make a referral.",
@@ -80,6 +84,7 @@
     }
   },
   "R0634": {
+    "import_name": "Arizona Opioid Assistance & Referral Line",
     "name": "Arizona Opioid Assistance & Referral Line",
     "description": "Arizona phone line for opioid-related information and referrals.",
     "intake_text": "Call the line for opioid-related resources.",
@@ -100,6 +105,7 @@
     }
   },
   "R0635": {
+    "import_name": "Arizona Smokers Helpline",
     "name": "Arizona Smokers’ Helpline (ASHLine)",
     "description": "Phone and online tobacco and nicotine quit support for people in Arizona.",
     "intake_text": "Call or use the website to learn about enrollment.",
@@ -120,6 +126,7 @@
     }
   },
   "R0636": {
+    "import_name": "Tucson Indian Center Wellness Department",
     "name": "Tucson Indian Center Wellness Department",
     "description": "Provides substance-use prevention, community support and connections to resources for urban American Indian and Alaska Native communities.",
     "intake_text": "Call to ask about the current programs and whether they fit your needs.",
@@ -140,6 +147,7 @@
     }
   },
   "R0626": {
+    "import_name": "SAMHSA Find Support Website",
     "name": "SAMHSA Find Support",
     "description": "Federal online guidance for finding help with drugs, alcohol, and mental health.",
     "intake_text": "Use the site for treatment and support search options.",
@@ -160,6 +168,7 @@
     }
   },
   "R0638": {
+    "import_name": "AHCCCS Opioid Service Locator",
     "name": "AHCCCS Opioid Services Locator",
     "description": "Arizona statewide directory for locating opioid treatment and related services.",
     "intake_text": "Open the AHCCCS treatment page and follow its locator link.",
