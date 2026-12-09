@@ -73,3 +73,21 @@ Terros's public University Health Center page explicitly lists substance-use tre
 | Intensive Treatment Systems Mesa Clinic | Outpatient addiction treatment | [Mesa Clinic](https://itsofaz.com/mesa-clinic/) |
 
 Crossroads residential records use the provider's separate central admissions office for directions after confirmation. Arcadia's current provider page identifies IOP. The provider publishes suite 125 on the Meadows Scottsdale location page and suite 145 in the parent company's location list, so the site was held pending confirmation. Terros Javelina advertises a probation-linked program and needs separate intake-scope verification. Additional directory records remain unreviewed.
+
+## Meadows Scottsdale intake suite
+
+The Scottsdale clinic page, its admissions flyer and SAMHSA identify **19120 N Pima Rd, Suite 125, Scottsdale, AZ 85255**. The parent company's locations page lists Suite 145 at the same street address. Suite 125 has the strongest site-specific support. The sources do not resolve whether Suite 145 is a separate entrance or whether everyone checks in at Suite 125. The location remains held for routing. The Scottsdale clinic publishes 833-755-7570 for confirmation. [Scottsdale clinic](https://meadowsoutpatient.com/locations/scottsdale-az/) · [Admissions flyer](https://meadowsoutpatient.com/wp-content/uploads/2025/04/IOP-Scottsdale-Flyer-2025-1-2.pdf) · [SAMHSA listing](https://www.samhsa.gov/data/sites/default/files/reports/rpt57009/National_Directory_SU_facilities_2025.pdf#page=80) · [Parent company listings](https://www.themeadows.com/locations/)
+
+## Terros Javelina probation intake
+
+Terros lists substance-use treatment and medication-assisted treatment at 222 E Javelina Ave, Mesa, AZ 85210, and publishes 480-364-0406 for new and existing patients. Its program page describes adults on Maricopa County probation receiving a direct handoff from Adult Probation officers. The public pages do not establish whether that referral is mandatory, whether this clinic accepts walk-ins or self-referrals for substance-use treatment, or which documents are required. The clinic remains held from general treatment search. [Clinic listing](https://terroshealth.org/facility-location/javelina-health-center/) · [Probation partnership](https://terroshealth.org/programs-services/javelina-health-center/) · [General appointments page](https://terroshealth.org/appointments/)
+
+## Five additional outpatient locations
+
+| Location | Published service | Evidence |
+| --- | --- | --- |
+| Awakening Recovery Center, Tempe | Intensive outpatient alcohol and drug treatment | [Tempe program](https://awakeningrecovery.com/tempe-intensive-outpatient-program/) |
+| Recovia Tempe and Mesa Baywood | Outpatient substance-use treatment | [Tempe](https://www.recovia.com/location/tempe/), [Mesa Baywood](https://www.recovia.com/location/mesa-baywood/), [clinic phone directory](https://www.recovia.com/locations/) |
+| Intensive Treatment Systems Central and North, Phoenix | Outpatient opioid treatment | [Central clinic](https://itsofaz.com/central-clinic/), [North clinic](https://itsofaz.com/north-clinic/), [AHCCCS report](https://www.azahcccs.gov/shared/Downloads/Reporting/2026/AnnualSubstanceUseTreatmentReport-SFY2025.pdf#page=42) |
+
+The Pathway Program remains under review. Its Tempe program and contact pages give different ZIP codes for the same street address and suite. [Program](https://thepathwayprogram.com/arizona-drug-treatment-programs/) · [Contact](https://thepathwayprogram.com/contact-the-pathway-progam-substance-abuse-treatment-center/)

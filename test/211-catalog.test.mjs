@@ -151,7 +151,7 @@ test('reviewed treatment directory distinguishes detox, outpatient and residenti
   const detox = await lookup('detox');
   assert.equal(detox.length, 5);
   assert(detox.every((row) => row.source.kind === 'official_treatment_directory' && row.provider_review.levels.includes('detox')));
-  assert((await lookup('outpatient treatment', 'Phoenix')).some((row) => row.id === 'treatment-metro-cms-cactus'));
+  assert((await lookup('Community Medical Services Phoenix Cactus', 'Phoenix')).some((row) => row.id === 'treatment-metro-cms-cactus'));
   const residential = await lookup('residential treatment');
   assert(residential.every((row) => row.provider_review.levels.includes('residential')));
   assert((await lookup('residential treatment', 'Glendale')).some((row) => row.id === 'treatment-metro-terros-maverick'));
@@ -180,6 +180,16 @@ test('reviewed treatment directory distinguishes detox, outpatient and residenti
   }
   const closed = includeTreatmentDirectory({ ...data, gates: [], resource_gates: membership });
   assert.equal(closed.resources.length, data.resources.length);
-  assert.equal(resourceAccess(snapshot).allowed.size, 50);
+  for (const [name, city, id] of [
+    ['Awakening Recovery Center', 'Tempe', 'awakening-tempe'],
+    ['Recovia Tempe', 'Tempe', 'recovia-tempe'],
+    ['Recovia Mesa Baywood', 'Mesa', 'recovia-mesa-baywood'],
+    ['Intensive Treatment Systems Central Clinic', 'Phoenix', 'its-central'],
+    ['Intensive Treatment Systems North Clinic', 'Phoenix', 'its-north'],
+  ]) {
+    const match = (await lookup(name, city)).find((row) => row.id === `treatment-metro-${id}`);
+    assert.deepEqual(match?.provider_review.levels, ['outpatient'], name);
+  }
+  assert.equal(resourceAccess(snapshot).allowed.size, 55);
   assert.equal(snapshot.imported_summary.resource_count, 712);
 });

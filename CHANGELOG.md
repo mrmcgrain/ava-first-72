@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Added five provider-verified outpatient locations in Tempe, Mesa and Phoenix. Documented the Meadows Scottsdale suite conflict and Terros Javelina’s published probation referral pathway.
+
 - Added Terros University Health Center and seven more verified metro Phoenix outpatient and residential locations.
 
 - Added Monte Vista Gardens with its phone-confirmed intake address and nine more provider-reviewed metro Phoenix treatment sites.

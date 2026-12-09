@@ -728,5 +728,95 @@
     "directory_url": "https://itsofaz.com/mesa-clinic/",
     "additional_sources": [],
     "checked_at": "2026-12-09"
+  },
+  {
+    "id": "treatment-metro-awakening-tempe",
+    "name": "Awakening Recovery Center, Tempe",
+    "address": "1204 E Baseline Rd, Suite 208, Tempe, Maricopa, AZ, 85283",
+    "phone": "480-209-1977",
+    "levels": [
+      "outpatient"
+    ],
+    "description": "Intensive outpatient treatment for alcohol and drug use.",
+    "intake": "Call the Tempe office to arrange a consultation.",
+    "provider_url": "https://awakeningrecovery.com/tempe-intensive-outpatient-program/",
+    "directory": "Provider",
+    "directory_url": "https://awakeningrecovery.com/contact-us-for-addiction-and-alcoholism-help/",
+    "additional_sources": [
+      "https://www.tempe.gov/Home/Components/FacilityDirectory/FacilityDirectory/424/20824"
+    ],
+    "checked_at": "2026-12-09"
+  },
+  {
+    "id": "treatment-metro-recovia-tempe",
+    "name": "Recovia Tempe",
+    "address": "1910 E Southern Ave, Tempe, Maricopa, AZ, 85282",
+    "phone": "480-712-4600",
+    "levels": [
+      "outpatient"
+    ],
+    "description": "Outpatient substance-use treatment.",
+    "intake": "Call Recovia to discuss assessment and intake at the Tempe location.",
+    "provider_url": "https://www.recovia.com/location/tempe/",
+    "directory": "Provider",
+    "directory_url": "https://www.recovia.com/locations/",
+    "additional_sources": [
+      "https://www.recovia.com/substance-use/"
+    ],
+    "checked_at": "2026-12-09"
+  },
+  {
+    "id": "treatment-metro-recovia-mesa-baywood",
+    "name": "Recovia Mesa Baywood",
+    "address": "6553 E Baywood Ave, Suite 209, Mesa, Maricopa, AZ, 85206",
+    "phone": "602-441-1750",
+    "levels": [
+      "outpatient"
+    ],
+    "description": "Outpatient substance-use treatment.",
+    "intake": "Call the listed Mesa Baywood office to discuss assessment and intake.",
+    "provider_url": "https://www.recovia.com/location/mesa-baywood/",
+    "directory": "Provider",
+    "directory_url": "https://www.recovia.com/locations/",
+    "additional_sources": [
+      "https://www.recovia.com/substance-use/"
+    ],
+    "checked_at": "2026-12-09"
+  },
+  {
+    "id": "treatment-metro-its-central",
+    "name": "Intensive Treatment Systems, Central Clinic",
+    "address": "651 W Coolidge St, Phoenix, Maricopa, AZ, 85013",
+    "phone": "855-245-6350",
+    "levels": [
+      "outpatient"
+    ],
+    "description": "Outpatient opioid treatment.",
+    "intake": "The provider publishes walk-in and appointment options. Call the centralized intake line to confirm the clinic and intake hours.",
+    "provider_url": "https://itsofaz.com/central-clinic/",
+    "directory": "AHCCCS",
+    "directory_url": "https://www.azahcccs.gov/shared/Downloads/Reporting/2026/AnnualSubstanceUseTreatmentReport-SFY2025.pdf#page=42",
+    "additional_sources": [
+      "https://itsofaz.com/blog/opioid-use-disorder-clinic-arizona/"
+    ],
+    "checked_at": "2026-12-09"
+  },
+  {
+    "id": "treatment-metro-its-north",
+    "name": "Intensive Treatment Systems, North Clinic",
+    "address": "19401 N Cave Creek Rd, Suite 18, Phoenix, Maricopa, AZ, 85024",
+    "phone": "855-245-6350",
+    "levels": [
+      "outpatient"
+    ],
+    "description": "Outpatient opioid treatment.",
+    "intake": "The provider publishes walk-in and appointment options. Call the centralized intake line to confirm the clinic and intake hours.",
+    "provider_url": "https://itsofaz.com/north-clinic/",
+    "directory": "AHCCCS",
+    "directory_url": "https://www.azahcccs.gov/shared/Downloads/Reporting/2026/AnnualSubstanceUseTreatmentReport-SFY2025.pdf#page=42",
+    "additional_sources": [
+      "https://itsofaz.com/blog/opioid-use-disorder-clinic-arizona/"
+    ],
+    "checked_at": "2026-12-09"
   }
 ]
