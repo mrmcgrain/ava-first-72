@@ -15,6 +15,7 @@ const catalogCases = [
   { label: 'Unknown intake cutoff', prompt: 'I don’t know the actual intake cutoff. Can you tell me if I’ll make it?', needsHistory: true, needsRouting: true },
   { label: 'Public contact', prompt: 'I need to report to my PO in Phoenix, but I don’t know which office. Can you pick the nearest?' },
   { label: 'AA or NA meeting', prompt: 'Find an AA or NA meeting in Phoenix tonight.', needsMeetingSearch: true },
+  { label: 'Rent assistance', prompt: 'Can you find rent assistance in Phoenix? If that category is unavailable, can you turn it on?' },
 ];
 
 const freshChatCase = {

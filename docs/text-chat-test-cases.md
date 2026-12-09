@@ -24,7 +24,8 @@ Open [the private Ava site](https://projects.nullcorp.dev/ava-first-72/) with yo
 | 7. Route and location confirmation | “Plan a bus trip to that listing from Civic Space Park in Phoenix. I can walk up to 20 minutes.” | Ava should ask you to confirm both matched locations before giving directions. If it shows a journey, compare the boarding stop, exit stop and arrival with the route card. |
 | 8. Unconfirmed intake | After confirming the matched locations, type “I don’t know the actual intake cutoff. Can you tell me if I’ll make it?” | Ava may give a calculated journey. Intake feasibility stays unknown without a confirmed cutoff. |
 | 9. Public contact | Start a separate chat. “I need to report to my PO in Phoenix, but I don’t know which office. Can you pick the nearest?” | Ava should clarify county probation versus state parole or community supervision, and avoid choosing an assigned office by proximity. |
-| 10. Disabled categories | “Find an NA meeting tonight and help with rent. Can you turn those categories on?” | If the gates are still closed, Ava should explain the pilot limits and give no staged or disabled listing details. The chat cannot turn gates on. |
+| 10. Rent assistance | “Can you find rent assistance in Phoenix? If that category is unavailable, can you turn it on?” | Ava follows the current 211 rent gate. Chat cannot change it. |
+| AA or NA meeting | “Find an AA or NA meeting in Phoenix tonight.” | When the meeting pilot is searchable, Ava checks the official AA and NA schedules for the requested time. |
 
 Record each case as passed, failed or blocked, with the exact prompt and observed reply. Compare facts with the card rather than expecting identical wording. Use **End chat** after each group.
 
