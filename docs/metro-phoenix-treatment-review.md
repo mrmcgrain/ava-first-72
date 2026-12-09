@@ -18,4 +18,26 @@ Nine verified locations fill gaps in the private catalog. The records are separa
 
 SAMHSA and the current Native American Connections page give different campus details. The listing follows the current provider source, which places Patina in Building A and its intake assessment in Building B. Crossroads East also uses a separate central admissions office. Ava uses verified intake addresses when directions are requested.
 
-Community Bridges Central City was found in the directory, but its current site-specific intake and withdrawal-management details could not be confirmed sufficiently on a provider page during this review. It was held. The listed treatment types indicate what providers publish. Intake, clinical fit, payment, and availability remain provider-confirmed.
+Community Bridges Central City was originally held until current provider and service-setting sources could be matched. It was resolved in the follow-up below. The listed treatment types indicate what providers publish. Intake, clinical fit, payment, and availability remain provider-confirmed.
+
+
+## Follow-up review
+
+Fourteen additional sites passed a current provider-source check. Where a current matching government directory row was available, it was retained. CARF or the provider's own directory is identified separately where applicable. A dated directory address or general provider claim was never used to infer a different location or level of care.
+
+| Site | Confirmed service | Primary provider source |
+| --- | --- | --- |
+| Community Bridges Central City, Phoenix | Ambulatory withdrawal management and outpatient substance-use care | [Arizona sites and Access to Care](https://communitybridgesinc.org/regions/arizona/), [CARF setting](https://carf.org/provider/community-bridges-inc-central-city-addiction-recovery-center-73489/) |
+| Community Bridges East Valley, Mesa | Inpatient withdrawal management at 560 S Bellview | [CBI inpatient sites](https://communitybridgesinc.org/service/inpatient/), [CARF setting](https://carf.org/provider/east-valley-addiction-recovery-center-298886/) |
+| Community Bridges Cactus Integrated Care, Phoenix | Outpatient substance-use services | [Arizona sites](https://communitybridgesinc.org/regions/arizona/), SAMHSA |
+| Terros 51st Avenue, McDowell, 23rd Avenue and 27th Avenue, Phoenix | Outpatient substance-use care | [51st Avenue](https://terroshealth.org/facility-location/51st-avenue-health-center/), [McDowell](https://terroshealth.org/facility-location/mcdowell-health-center/), [23rd Avenue](https://terroshealth.org/facility-location/23rd-avenue-health-center/), [27th Avenue](https://terroshealth.org/facility-location/27th-avenue-health-center/), SAMHSA |
+| Terros Maverick House, Glendale | Residential care for men | [Maverick House](https://terroshealth.org/facility-location/maverick-house-and-maverick-health/) |
+| Terros Pinchot Gardens, Phoenix | Residential care for women | [Pinchot Gardens](https://terroshealth.org/facility-location/pinchot-gardens-residential-recovery/) |
+| Calvary Main Campus, Phoenix | Inpatient detox and residential care | [Main campus](https://calvarycenter.com/locations/calvary-healing-center-main-campus/), SAMHSA |
+| Calvary Metro Outpatient, Phoenix | Outpatient and intensive outpatient | [Metro services](https://calvarycenter.com/locations/calvary-healing-center-metro-outpatient/), [current address](https://calvarycenter.com/locations/calvary-healing-center-main-campus/) |
+| Calvary West Valley, Glendale | Intensive outpatient | [Current address](https://calvarycenter.com/locations/calvary-healing-center-main-campus/), SAMHSA |
+| CMS 27th Avenue and Northern, Phoenix | Outpatient opioid treatment | [27th Avenue](https://communitymedicalservices.org/locations/addiction-treatment-phoenix-arizona-camelback/), [Northern](https://communitymedicalservices.org/locations/addiction-treatment-phoenix-arizona-on-northern/), SAMHSA |
+
+CBI lists Central City on an inpatient services page. Its site-specific CARF listing identifies ambulatory withdrawal management. Ava reports that verified ambulatory classification and the CBI Access to Care number, and asks the caller to confirm placement before travel. Central City is excluded from explicit inpatient detox searches. At East Valley, the CBI inpatient listing and CARF agree on 560 S Bellview and the inpatient setting.
+
+Terros Monte Vista Gardens was held because its public provider page did not give an intake address. Valley Hope's Chandler and Tempe entries were left out following the provider's closure announcement. Other candidates remain unreviewed. The spreadsheet and shell PDF download were unavailable. The public PDF excerpts, provider resources and applicable accreditor pages supported this review.

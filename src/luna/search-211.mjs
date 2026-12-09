@@ -68,6 +68,12 @@ export async function search211({ snapshot, request, routePlanner, at, destinati
       if (review && !destinationLookup && !exactId && !nameLookup && review.topic !== 'general'
         && !topics[review.topic]?.test(search.normalized)) continue;
       const requestedLevels = Object.keys(levels).filter((level) => levels[level].test(search.normalized));
+      const detoxSetting = requestedLevels.includes('detox')
+        ? /\b(inpatient|hospital|overnight)\b/.test(search.normalized) ? 'inpatient'
+          : /\b(outpatient|ambulatory)\b/.test(search.normalized) ? 'ambulatory' : null
+        : null;
+      if (search.gates.includes('substance-use') && detoxSetting && !exactId && !nameLookup
+        && (!review?.levels?.includes('detox') || review.detox_setting !== detoxSetting)) continue;
       if (search.gates.includes('substance-use') && requestedLevels.length && !exactId && !nameLookup
         && !requestedLevels.some((level) => review?.levels?.includes(level))) continue;
       const reviewedCoverage = review && (

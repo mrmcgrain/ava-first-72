@@ -15,7 +15,8 @@
     "additional_sources": [
       "https://www.auroraarizona.com/contact/arizona-contact-information"
     ],
-    "checked_at": "2026-12-09"
+    "checked_at": "2026-12-09",
+    "detox_setting": "inpatient"
   },
   {
     "id": "treatment-metro-aurora-west",
@@ -33,7 +34,8 @@
     "additional_sources": [
       "https://www.auroraarizona.com/contact/arizona-contact-information"
     ],
-    "checked_at": "2026-12-09"
+    "checked_at": "2026-12-09",
+    "detox_setting": "inpatient"
   },
   {
     "id": "treatment-metro-banner-scottsdale",
@@ -52,7 +54,8 @@
     "additional_sources": [
       "https://www.bannerhealth.com/locations/scottsdale/banner-behavioral-health-hospital"
     ],
-    "checked_at": "2026-12-09"
+    "checked_at": "2026-12-09",
+    "detox_setting": "inpatient"
   },
   {
     "id": "treatment-metro-cms-cactus",
@@ -160,5 +163,248 @@
     ],
     "checked_at": "2026-12-09",
     "intake_address": "2002 E Osborn Rd, Phoenix, Maricopa, AZ, 85016"
+  },
+  {
+    "id": "treatment-metro-cbi-central-city",
+    "name": "Community Bridges Central City Addiction Recovery Center",
+    "address": "2770 E Van Buren St, Phoenix, Maricopa, AZ, 85008",
+    "phone": "877-931-9142",
+    "levels": [
+      "detox",
+      "outpatient"
+    ],
+    "description": "Ambulatory withdrawal management and outpatient substance-use treatment.",
+    "intake": "Call Community Bridges Access to Care to confirm the care setting and intake location before going.",
+    "provider_url": "https://communitybridgesinc.org/regions/arizona/",
+    "directory": "SAMHSA",
+    "directory_url": "https://www.samhsa.gov/data/sites/default/files/reports/rpt57009/National_Directory_SU_facilities_2025.pdf#page=64",
+    "additional_sources": [
+      "https://communitybridgesinc.org/contact/",
+      "https://carf.org/provider/community-bridges-inc-central-city-addiction-recovery-center-73489/"
+    ],
+    "checked_at": "2026-12-09",
+    "detox_setting": "ambulatory"
+  },
+  {
+    "id": "treatment-metro-cbi-east-valley",
+    "name": "Community Bridges East Valley Addiction Recovery Center",
+    "address": "560 S Bellview, Mesa, Maricopa, AZ, 85204",
+    "phone": "877-931-9142",
+    "levels": [
+      "detox"
+    ],
+    "description": "Inpatient withdrawal management at the East Valley Addiction Recovery Center.",
+    "intake": "Call Community Bridges Access to Care for assessment, placement and travel instructions.",
+    "provider_url": "https://communitybridgesinc.org/service/inpatient/",
+    "directory": "CARF",
+    "directory_url": "https://carf.org/provider/east-valley-addiction-recovery-center-298886/",
+    "additional_sources": [
+      "https://communitybridgesinc.org/contact/"
+    ],
+    "checked_at": "2026-12-09",
+    "detox_setting": "inpatient"
+  },
+  {
+    "id": "treatment-metro-cbi-cactus",
+    "name": "Community Bridges Cactus Integrated Care",
+    "address": "1520 E Pima St, Phoenix, Maricopa, AZ, 85034",
+    "phone": "877-931-9142",
+    "levels": [
+      "outpatient"
+    ],
+    "description": "Integrated outpatient substance-use and behavioral health services.",
+    "intake": "Call Community Bridges Access to Care and ask about assessment at Cactus Integrated Care.",
+    "provider_url": "https://communitybridgesinc.org/regions/arizona/",
+    "directory": "SAMHSA",
+    "directory_url": "https://www.samhsa.gov/data/sites/default/files/reports/rpt57009/National_Directory_SU_facilities_2025.pdf#page=64",
+    "additional_sources": [
+      "https://communitybridgesinc.org/contact/"
+    ],
+    "checked_at": "2026-12-09"
+  },
+  {
+    "id": "treatment-metro-terros-51st",
+    "name": "Terros Health 51st Avenue Recovery Health Center",
+    "address": "4616 N 51st Ave, Suite 108, Phoenix, Maricopa, AZ, 85031",
+    "phone": "602-285-6800",
+    "levels": [
+      "outpatient"
+    ],
+    "description": "Outpatient substance-use treatment through the 51st Avenue health center.",
+    "intake": "Call the health center for the appropriate program and to confirm intake.",
+    "provider_url": "https://terroshealth.org/facility-location/51st-avenue-health-center/",
+    "directory": "SAMHSA",
+    "directory_url": "https://www.samhsa.gov/data/sites/default/files/reports/rpt57009/National_Directory_SU_facilities_2025.pdf#page=73",
+    "additional_sources": [],
+    "checked_at": "2026-12-09"
+  },
+  {
+    "id": "treatment-metro-terros-mcdowell",
+    "name": "Terros Health McDowell Health Center",
+    "address": "4909 E McDowell Rd, Phoenix, Maricopa, AZ, 85008",
+    "phone": "602-685-6000",
+    "levels": [
+      "outpatient"
+    ],
+    "description": "Outpatient substance-use services at the McDowell Health Center.",
+    "intake": "Call the Terros new-patient line for appointment and program details.",
+    "provider_url": "https://terroshealth.org/facility-location/mcdowell-health-center/",
+    "directory": "SAMHSA",
+    "directory_url": "https://www.samhsa.gov/data/sites/default/files/reports/rpt57009/National_Directory_SU_facilities_2025.pdf#page=73",
+    "additional_sources": [],
+    "checked_at": "2026-12-09"
+  },
+  {
+    "id": "treatment-metro-terros-23rd",
+    "name": "Terros Health 23rd Avenue Health Center",
+    "address": "8804 N 23rd Ave, Suites A1/A2, Phoenix, Maricopa, AZ, 85021",
+    "phone": "602-216-7000",
+    "levels": [
+      "outpatient"
+    ],
+    "description": "Outpatient substance-use services at the 23rd Avenue Health Center.",
+    "intake": "Call the health center to ask about current substance-use programs and intake.",
+    "provider_url": "https://terroshealth.org/facility-location/23rd-avenue-health-center/",
+    "directory": "SAMHSA",
+    "directory_url": "https://www.samhsa.gov/data/sites/default/files/reports/rpt57009/National_Directory_SU_facilities_2025.pdf#page=72",
+    "additional_sources": [],
+    "checked_at": "2026-12-09"
+  },
+  {
+    "id": "treatment-metro-terros-27th",
+    "name": "Terros Health 27th Avenue Health Center",
+    "address": "3864 N 27th Ave, Phoenix, Maricopa, AZ, 85017",
+    "phone": "602-685-6000",
+    "levels": [
+      "outpatient"
+    ],
+    "description": "Outpatient substance-use services at the 27th Avenue Health Center.",
+    "intake": "Call the Terros new-patient line for current services and intake.",
+    "provider_url": "https://terroshealth.org/facility-location/27th-avenue-health-center/",
+    "directory": "SAMHSA",
+    "directory_url": "https://www.samhsa.gov/data/sites/default/files/reports/rpt57009/National_Directory_SU_facilities_2025.pdf#page=72",
+    "additional_sources": [],
+    "checked_at": "2026-12-09"
+  },
+  {
+    "id": "treatment-metro-terros-maverick",
+    "name": "Terros Health Maverick House",
+    "address": "5801 N 51st Ave, Suite 109, Glendale, Maricopa, AZ, 85301",
+    "phone": "602-389-3640",
+    "levels": [
+      "residential"
+    ],
+    "description": "Residential substance-use treatment for men.",
+    "intake": "Call the Maverick House referral line to confirm program fit, intake and availability.",
+    "provider_url": "https://terroshealth.org/facility-location/maverick-house-and-maverick-health/",
+    "directory": "Provider",
+    "directory_url": "https://terroshealth.org/facility-location/maverick-house-and-maverick-health/",
+    "additional_sources": [],
+    "checked_at": "2026-12-09"
+  },
+  {
+    "id": "treatment-metro-terros-pinchot",
+    "name": "Terros Health Pinchot Gardens",
+    "address": "3301 E Pinchot Ave, Phoenix, Maricopa, AZ, 85018",
+    "phone": "602-808-2825",
+    "levels": [
+      "residential"
+    ],
+    "description": "Residential substance-use treatment for women, including women who are pregnant or parenting.",
+    "intake": "Call Terros for current referrals and to confirm program fit and intake.",
+    "provider_url": "https://terroshealth.org/facility-location/pinchot-gardens-residential-recovery/",
+    "directory": "Provider",
+    "directory_url": "https://terroshealth.org/facility-location/pinchot-gardens-residential-recovery/",
+    "additional_sources": [],
+    "checked_at": "2026-12-09"
+  },
+  {
+    "id": "treatment-metro-calvary-main",
+    "name": "Calvary Healing Center Main Campus",
+    "address": "720 E Montebello Ave, Phoenix, Maricopa, AZ, 85014",
+    "phone": "888-492-5113",
+    "levels": [
+      "detox",
+      "residential"
+    ],
+    "description": "Drug and alcohol detox and residential substance-use care at the main campus.",
+    "intake": "Call admissions to confirm the appropriate service, intake and current availability.",
+    "provider_url": "https://calvarycenter.com/locations/calvary-healing-center-main-campus/",
+    "directory": "SAMHSA",
+    "directory_url": "https://www.samhsa.gov/data/sites/default/files/reports/rpt57009/National_Directory_SU_facilities_2025.pdf#page=63",
+    "additional_sources": [
+      "https://calvarycenter.com/programs-and-services/detox-program/",
+      "https://calvarycenter.com/admissions/"
+    ],
+    "checked_at": "2026-12-09",
+    "detox_setting": "inpatient"
+  },
+  {
+    "id": "treatment-metro-calvary-metro",
+    "name": "Calvary Healing Center Metro Outpatient",
+    "address": "11022 N 28th Dr, Unit 185, Phoenix, Maricopa, AZ, 85029",
+    "phone": "888-492-5113",
+    "levels": [
+      "outpatient"
+    ],
+    "description": "Outpatient addiction treatment, including intensive outpatient care.",
+    "intake": "Call Calvary admissions to confirm the Metro Outpatient location and intake.",
+    "provider_url": "https://calvarycenter.com/locations/calvary-healing-center-metro-outpatient/",
+    "directory": "Provider",
+    "directory_url": "https://calvarycenter.com/locations/calvary-healing-center-metro-outpatient/",
+    "additional_sources": [
+      "https://calvarycenter.com/locations/calvary-healing-center-main-campus/"
+    ],
+    "checked_at": "2026-12-09"
+  },
+  {
+    "id": "treatment-metro-calvary-west",
+    "name": "Calvary Healing Center West Valley IOP",
+    "address": "18301 N 79th Ave, Suite C-128, Glendale, Maricopa, AZ, 85308",
+    "phone": "888-492-5113",
+    "levels": [
+      "outpatient"
+    ],
+    "description": "Intensive outpatient addiction treatment at the West Valley clinic.",
+    "intake": "Call Calvary admissions to confirm the West Valley location and intake.",
+    "provider_url": "https://calvarycenter.com/locations/calvary-healing-center-main-campus/",
+    "directory": "SAMHSA",
+    "directory_url": "https://www.samhsa.gov/data/sites/default/files/reports/rpt57009/National_Directory_SU_facilities_2025.pdf#page=51",
+    "additional_sources": [
+      "https://calvarycenter.com/admissions/"
+    ],
+    "checked_at": "2026-12-09"
+  },
+  {
+    "id": "treatment-metro-cms-camelback",
+    "name": "Community Medical Services, Phoenix 27th Avenue",
+    "address": "4527 N 27th Ave, Phoenix, Maricopa, AZ, 85017",
+    "phone": "602-775-5655",
+    "levels": [
+      "outpatient"
+    ],
+    "description": "Outpatient opioid treatment and counseling at the 27th Avenue clinic.",
+    "intake": "Call the clinic for opioid treatment intake and medication hours.",
+    "provider_url": "https://communitymedicalservices.org/locations/addiction-treatment-phoenix-arizona-camelback/",
+    "directory": "SAMHSA",
+    "directory_url": "https://www.samhsa.gov/data/sites/default/files/reports/rpt57009/National_Directory_SU_facilities_2025.pdf#page=64",
+    "additional_sources": [],
+    "checked_at": "2026-12-09"
+  },
+  {
+    "id": "treatment-metro-cms-northern",
+    "name": "Community Medical Services, Phoenix Northern",
+    "address": "2301 W Northern Ave, Phoenix, Maricopa, AZ, 85021",
+    "phone": "602-866-9378",
+    "levels": [
+      "outpatient"
+    ],
+    "description": "Outpatient opioid treatment and counseling at the Northern Avenue clinic.",
+    "intake": "Call the clinic for opioid treatment intake and medication hours.",
+    "provider_url": "https://communitymedicalservices.org/locations/addiction-treatment-phoenix-arizona-on-northern/",
+    "directory": "SAMHSA",
+    "directory_url": "https://www.samhsa.gov/data/sites/default/files/reports/rpt57009/National_Directory_SU_facilities_2025.pdf#page=64",
+    "additional_sources": [],
+    "checked_at": "2026-12-09"
   }
 ]

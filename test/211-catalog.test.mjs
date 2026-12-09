@@ -149,15 +149,22 @@ test('reviewed treatment directory distinguishes detox, outpatient and residenti
     ...input([need]), origin: { description, confidence: 'caller_reported' },
   })).candidates;
   const detox = await lookup('detox');
-  assert.equal(detox.length, 3);
+  assert.equal(detox.length, 5);
   assert(detox.every((row) => row.source.kind === 'official_treatment_directory' && row.provider_review.levels.includes('detox')));
   assert((await lookup('outpatient treatment', 'Phoenix')).some((row) => row.id === 'treatment-metro-cms-cactus'));
   const residential = await lookup('residential treatment');
-  assert.deepEqual(residential.map((row) => row.id).sort(), ['treatment-metro-cplc-corazon', 'treatment-metro-crossroads-east', 'treatment-metro-nac-patina']);
+  assert(residential.every((row) => row.provider_review.levels.includes('residential')));
+  assert((await lookup('residential treatment', 'Glendale')).some((row) => row.id === 'treatment-metro-terros-maverick'));
+  const inpatient = await lookup('inpatient detox');
+  assert(inpatient.some((row) => row.id === 'treatment-metro-cbi-east-valley'));
+  assert(inpatient.every((row) => row.provider_review.detox_setting === 'inpatient'));
+  const ambulatory = await lookup('outpatient detox in Phoenix', 'Phoenix');
+  assert.deepEqual(ambulatory.map((row) => row.id), ['treatment-metro-cbi-central-city']);
+  assert.equal(ambulatory[0].contact.phone, '877-931-9142');
   assert.match((await luna.resolveJourneyDestination('treatment-metro-nac-patina')).address, /Building B/);
   assert.deepEqual(await lookup('detox', 'Tucson'), []);
   const closed = includeTreatmentDirectory({ ...data, gates: [], resource_gates: membership });
   assert.equal(closed.resources.length, data.resources.length);
-  assert.equal(resourceAccess(snapshot).allowed.size, 18);
+  assert.equal(resourceAccess(snapshot).allowed.size, 32);
   assert.equal(snapshot.imported_summary.resource_count, 712);
 });

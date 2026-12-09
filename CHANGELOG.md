@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Added fourteen provider-reviewed metro Phoenix treatment sites and distinguished inpatient detox from ambulatory withdrawal management.
+
 - Added nine provider-verified AHCCCS and SAMHSA metro Phoenix treatment sites, with level-of-care filtering and a separate verified intake address where applicable.
 
 - Prepared the 211 substance-use gate with nine provider-reviewed records, current contact details, and record-level exclusions.
