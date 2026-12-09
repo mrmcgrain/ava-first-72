@@ -195,6 +195,11 @@ test('private meeting search hands only a selected, fresh occurrence to the bus 
   assert(result.candidates.every((row) => row.fellowship === 'NA' && row.address.includes('Phoenix') && row.source.fetched_at));
   assert.equal((await luna.searchResources({ ...lookup, origin: { ...lookup.origin, description: 'Tucson' } })).status, 'needs_location');
   assert.equal((await luna.searchResources({ ...lookup, origin: { ...lookup.origin, description: '85701' } })).status, 'no_match');
+  const zipPlusFour = structuredClone(snapshot);
+  for (const row of zipPlusFour.sources[1].meetings) if (row.city === 'Phoenix') row.postalCode = '85051-1234';
+  const zipSearch = createLuna({ catalog, meetingSearch: createMeetingSearch(zipPlusFour, () => clock) });
+  const byZip = await zipSearch.searchResources({ ...lookup, origin: { ...lookup.origin, description: '85051' } });
+  assert(byZip.candidates.some((row) => row.address.endsWith('85051-1234')));
   assert.equal(await createLuna({ catalog }).resolveJourneyDestination(result.candidates[0].id), null);
 
   const meeting = result.candidates[0];

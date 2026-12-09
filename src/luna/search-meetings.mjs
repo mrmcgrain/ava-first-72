@@ -41,7 +41,7 @@ export function createMeetingSearch(raw, now = Date.now) {
       id: `meeting:${source.key}:${row.sourceMeetingId}`,
       name: row.name, venue: row.venueName,
       address: [row.address, row.city, `AZ ${row.postalCode || ''}`.trim()].join(', '),
-      city: normalize(row.city), zip: row.postalCode,
+      city: normalize(row.city), zip: row.postalCode?.match(/^\d{5}(?=-|$)/)?.[0],
       weekday: row.dayOfWeek, start: row.startTime, fellowship: row.fellowship,
       format: row.format, tags: row.characteristics.filter((tag) => tags.has(tag)),
       source: { kind: 'official_meeting_directory', name: source.name, url: source.directory_url, fetched_at: source.fetched_at },
