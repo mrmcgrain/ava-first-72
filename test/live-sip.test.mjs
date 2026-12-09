@@ -1,0 +1,115 @@
+import { createHmac } from 'node:crypto';
+import { EventEmitter, once } from 'node:events';
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { createApp } from '../src/app.mjs';
+import { readConfig } from '../src/config.mjs';
+import { createLuna } from '../src/luna/search.mjs';
+import { gateAssignments, gateDefinitions } from '../src/resources/211-policy.mjs';
+import { read211File } from '../src/resources/211-postgres.mjs';
+import { createLiveProvider } from '../src/voice/live.mjs';
+import { createSessionService } from '../src/voice/sessions.mjs';
+import { createLiveSip, LIVE_SIP_PATH } from '../src/phone/live-sip.mjs';
+
+test('signed inbound GPT-Live SIP selects marin and runs gated Luna over one sideband', async (t) => {
+  const key = Buffer.alloc(32, 7);
+  const config = readConfig({
+    OPENAI_API_KEY: 'test-only',
+    AVA_OPENAI_LIVE_SIP_WEBHOOK_SECRET: 'whsec_' + key.toString('base64'),
+    AVA_PUBLIC_ORIGIN: 'https://ava.example',
+    CATALOG_BACKEND: '211-postgres',
+  });
+  const source = await read211File();
+  const snapshot = { ...source, gates: gateDefinitions.map((gate) => ({ ...gate, enabled: gate.key === 'meals' })), resource_gates: gateAssignments(source) };
+  const luna = createLuna({ catalog: { snapshot: async () => snapshot }, scenarioTime: null });
+  const decisions = [];
+  const provider = createLiveProvider({ ...config, fetchImpl: async (url, options) => {
+    decisions.push({ url, body: options.body && JSON.parse(options.body) });
+    return new Response(null, { status: 200 });
+  } });
+  const sessions = createSessionService({ ...config, provider, luna });
+  const socketCreated = new EventEmitter();
+  class Socket extends EventEmitter {
+    static OPEN = 1;
+    readyState = 1;
+    sent = [];
+    constructor(url, options) {
+      super();
+      this.url = url;
+      this.options = options;
+      queueMicrotask(() => socketCreated.emit('socket', this));
+    }
+    send(raw, callback) {
+      const event = JSON.parse(raw);
+      this.sent.push(event);
+      this.emit('sent', event);
+      callback();
+    }
+    receive(event) { this.emit('message', Buffer.from(JSON.stringify(event))); }
+    close() { this.emit('close'); }
+  }
+  const liveSip = createLiveSip({ config, provider, sessions, Socket });
+  const server = createApp({ config, liveSip }).listen(0, '127.0.0.1');
+  await once(server, 'listening');
+  t.after(async () => {
+    await liveSip.close();
+    await sessions.close();
+    server.close();
+  });
+
+  const callId = 'live_ava_phone_test';
+  async function webhook({ signed = true, age = 0, id = 'hook_test' } = {}) {
+    const body = JSON.stringify({ type: 'live.transport.incoming', data: { type: 'sip', session_id: callId } });
+    const timestamp = String(Math.floor(Date.now() / 1000) - age);
+    const digest = createHmac('sha256', key).update(`${id}.${timestamp}.${body}`).digest('base64');
+    return fetch(`http://127.0.0.1:${server.address().port}${LIVE_SIP_PATH}`, {
+      method: 'POST',
+      headers: { 'content-type': 'application/json', 'webhook-id': id, 'webhook-timestamp': timestamp,
+        'webhook-signature': signed ? `v1,${digest}` : 'v1,invalid' },
+      body,
+    });
+  }
+
+  assert.equal((await webhook({ signed: false })).status, 403);
+  assert.equal((await webhook({ age: 360 })).status, 403);
+  assert.equal(decisions.length, 0);
+  const connected = once(socketCreated, 'socket');
+  assert.equal((await webhook()).status, 204);
+  const [socket] = await connected;
+  assert.equal((await webhook({ id: 'another_delivery' })).status, 204);
+  assert.equal(decisions.length, 1);
+  assert.equal(decisions[0].url, `https://api.openai.com/v1/live/sessions/${callId}/accept`);
+  const setup = decisions[0].body.session;
+  assert.equal(setup.model, 'gpt-live-1.1');
+  assert.equal(setup.type, 'live');
+  assert.deepEqual(setup.audio, { output: { voice: 'marin' } });
+  assert.equal(setup.store, false);
+  assert.match(setup.input[0].content[0].text, /Hi, this is Ava First 72/);
+  assert.deepEqual(setup.delegation.responses.tools.map((tool) => tool.name), ['luna_search_resources']);
+  assert.equal(socket.url, `wss://api.openai.com/v1/live/sessions/${callId}/attach`);
+  assert.equal(socket.options.headers.Authorization, 'Bearer test-only');
+  assert.deepEqual(socket.sent, []); // Attaching does not start or overwrite the SIP conversation.
+
+  function nested(event) { socket.receive({ type: 'response.event', event }); }
+  nested({ type: 'response.created' });
+  const tool = {
+    type: 'function_call', call_id: 'call_meal', name: 'luna_search_resources',
+    arguments: JSON.stringify({ needs: ['André House', 'meals'], origin: { description: 'Phoenix, Arizona', confidence: 'caller_reported' }, constraints: {} }),
+  };
+  nested({ type: 'response.output_item.done', item: tool });
+  nested({ type: 'response.output_item.done', item: tool });
+  const continued = new Promise((resolve) => socket.on('sent', (event) => {
+    if (event.type === 'response.create') resolve();
+  }));
+  nested({ type: 'response.completed' });
+  await continued;
+  assert.equal(socket.sent.length, 2);
+  assert.equal(socket.sent[0].item.call_id, 'call_meal');
+  const findings = JSON.parse(socket.sent[0].item.output);
+  assert.equal(findings.fictional, false);
+  assert.equal(findings.candidates[0].id, 'R0592');
+  assert.ok(findings.sources.length);
+  socket.receive({ type: 'session.closed' });
+  assert.equal(sessions.diagnostics().active_sessions, 0);
+  assert.match(decisions.at(-1).url, /\/hangup$/);
+});

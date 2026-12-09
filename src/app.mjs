@@ -3,8 +3,9 @@ import { fileURLToPath } from 'node:url';
 import { PublicError } from './voice/realtime.mjs';
 import { capabilities } from './scope.mjs';
 import { createTwilioVoice, TWILIO_VOICE_PATH } from './phone/twilio.mjs';
+import { LIVE_SIP_PATH } from './phone/live-sip.mjs';
 
-export function createApp({ sessions, config, catalogKind, catalogSummary = null, knowledge, phoneSessions }) {
+export function createApp({ sessions, config, catalogKind, catalogSummary = null, knowledge, phoneSessions, liveSip }) {
   const app = express();
   app.disable('x-powered-by');
   app.use((req, res, next) => {
@@ -33,6 +34,7 @@ export function createApp({ sessions, config, catalogKind, catalogSummary = null
     }
     next();
   });
+  if (liveSip) app.post(LIVE_SIP_PATH, express.raw({ type: 'application/json', limit: '32kb' }), liveSip.handle);
   if (config.twilioVoice && phoneSessions) {
     app.post(TWILIO_VOICE_PATH, express.urlencoded({ extended: false, limit: '12kb', parameterLimit: 64 }), createTwilioVoice({ sessions: phoneSessions, config }));
   }

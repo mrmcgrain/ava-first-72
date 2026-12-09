@@ -34,8 +34,13 @@ export function readConfig(env = process.env) {
   if (engine.protocol !== 'http:' || !['127.0.0.1', 'localhost', '[::1]'].includes(engine.hostname) || engine.username || engine.password || engine.pathname !== '/' || engine.search || engine.hash) throw new Error('AVA_TRANSIT_URL must be a loopback HTTP origin.');
   const geocoderUrl = new URL(env.AVA_GEOCODER_URL || 'https://nominatim.openstreetmap.org/search');
   if ((geocoderUrl.protocol !== 'https:' && !(geocoderUrl.protocol === 'http:' && ['127.0.0.1','localhost','[::1]'].includes(geocoderUrl.hostname))) || geocoderUrl.username || geocoderUrl.password || geocoderUrl.search || geocoderUrl.hash) throw new Error('AVA_GEOCODER_URL must be an HTTPS or loopback Nominatim-compatible endpoint without credentials.');
+  const liveSipSecret = env.AVA_OPENAI_LIVE_SIP_WEBHOOK_SECRET?.trim() || '';
+  if (liveSipSecret && (!apiKey || !publicOrigin || !/^whsec_[A-Za-z0-9+/_-]{24,}={0,2}$/.test(liveSipSecret))) {
+    throw new Error('OpenAI Live SIP requires the inbound webhook signing secret, public origin and model access.');
+  }
   return {
     apiKey,
+    liveSipSecret,
     port,
     voiceApi,
     model: voiceApi === 'live' ? env.OPENAI_LIVE_MODEL || 'gpt-live-1.1' : env.OPENAI_REALTIME_MODEL || 'gpt-realtime-2.1',

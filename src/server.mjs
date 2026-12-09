@@ -11,6 +11,7 @@ import { readFile } from 'node:fs/promises';
 import { createTransitFeeds, startTransitFeedBridge } from './routing/feeds.mjs';
 import { createJourneyPlanner } from './routing/journey.mjs';
 import { createGeocoder } from './routing/geocode.mjs';
+import { createLiveSip } from './phone/live-sip.mjs';
 
 const config = readConfig();
 const catalog = config.catalogBackend === '211-postgres'
@@ -31,8 +32,11 @@ const provider = config.voiceApi === 'live' ? createLiveProvider(config) : creat
 const textProvider = config.apiKey && createTextProvider(config);
 const sessions = createSessionService({ ...config, provider, textProvider, luna, journeyPlanner });
 const phoneSessions = config.twilioVoice && createSessionService({ ...config, textProvider, luna, journeyPlanner });
+const sipProvider = config.liveSipSecret && createLiveProvider(config);
+const sipSessions = sipProvider && createSessionService({ ...config, provider: sipProvider, luna, journeyPlanner });
+const liveSip = sipSessions && createLiveSip({ sessions: sipSessions, provider: sipProvider, config });
 const knowledge = createKnowledgeService({ catalog, config });
-const app = createApp({ sessions, config, catalogKind: catalog.kind, catalogSummary: catalog.summary, knowledge, phoneSessions });
+const app = createApp({ sessions, config, catalogKind: catalog.kind, catalogSummary: catalog.summary, knowledge, phoneSessions, liveSip });
 const server = app.listen(config.port, '127.0.0.1', () => {
   console.log(`Ava First 72: http://localhost:${config.port}. Catalog: ${catalog.kind}.`);
   console.log(`Guest mode. Voice ${config.apiKey ? 'configured' : 'not configured'}. Transit ${config.transitEnabled ? 'configured' : 'disabled'}. Saving unavailable.`);
@@ -44,6 +48,7 @@ async function shutdown() {
   server.close();
   await sessions.close();
   await phoneSessions?.close();
+  if (liveSip) { await liveSip.close(); await sipSessions.close(); }
   await feedBridge?.close();
   await catalog.close();
 }

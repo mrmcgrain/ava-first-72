@@ -5,16 +5,16 @@ import { GREETING } from './prompt.mjs';
 import { buildLiveInstructions, buildLiveBackendInstructions } from './live-prompt.mjs';
 
 const SESSIONS_URL = 'https://api.openai.com/v1/live/sessions';
-const validId = (id) => typeof id === 'string' && /^[A-Za-z0-9_-]{1,256}$/.test(id);
+export const validLiveId = (id) => typeof id === 'string' && /^[A-Za-z0-9_-]{1,256}$/.test(id);
 
-export function liveSessionConfig({ model = 'gpt-live-1.1', backendModel = 'gpt-6-sol', scenarioTime, fictional = true, transitEnabled = false }, safetyId) {
+export function liveSessionConfig({ model = 'gpt-live-1.1', backendModel = 'gpt-6-sol', scenarioTime, fictional = true, transitEnabled = false, greeting = GREETING }, safetyId) {
   const options = { fictional, transitEnabled };
   return {
     model,
     store: false,
     safety_identifier: safetyId,
     instructions: buildLiveInstructions(options),
-    input: [{ type: 'message', role: 'developer', content: [{ type: 'input_text', text: `Speak first. Say exactly: "${GREETING}" Then listen to the caller.` }] }],
+    input: [{ type: 'message', role: 'developer', content: [{ type: 'input_text', text: `Speak first. Say exactly: "${greeting}" Then listen to the caller.` }] }],
     audio: { output: { voice: 'marin' } },
     client: { data_channel: { allowed_client_events: ['response.item.create', 'response.create', 'session.close'] } },
     delegation: {
@@ -33,6 +33,18 @@ export function liveSessionConfig({ model = 'gpt-live-1.1', backendModel = 'gpt-
 }
 
 export function createLiveProvider({ apiKey, fetchImpl = fetch, setupTimeoutMs = 20_000, ...config }) {
+  async function sipDecision(action, callId, body) {
+    if (!apiKey || !validLiveId(callId)) throw new PublicError(503, 'sip_not_configured', 'OpenAI SIP is unavailable.');
+    const response = await fetchImpl(`${SESSIONS_URL}/${encodeURIComponent(callId)}/${action}`, {
+      method: 'POST',
+      headers: { Authorization: `Bearer ${apiKey}`, 'Content-Type': 'application/json' },
+      body: JSON.stringify(body),
+      signal: AbortSignal.timeout(setupTimeoutMs),
+    });
+    await response.body?.cancel().catch(() => {});
+    if (!response.ok) throw new PublicError(502, 'sip_decision_failed', 'OpenAI could not apply the SIP call decision.');
+  }
+
   return Object.freeze({
     async open(sdp, safetyId) {
       if (!apiKey) throw new PublicError(503, 'voice_not_configured', 'OpenAI voice is not configured on this server.');
@@ -53,14 +65,27 @@ export function createLiveProvider({ apiKey, fetchImpl = fetch, setupTimeoutMs =
       try { result = await response.json(); } catch { /* Expose no upstream body. */ }
       const callId = result?.session?.id;
       const answerSdp = result?.transport?.sdp;
-      if (!validId(callId) || result?.transport?.type !== 'webrtc' || typeof answerSdp !== 'string' || !answerSdp.startsWith('v=0') || answerSdp.length > 65536) {
-        if (validId(callId)) await this.hangup(callId);
+      if (!validLiveId(callId) || result?.transport?.type !== 'webrtc' || typeof answerSdp !== 'string' || !answerSdp.startsWith('v=0') || answerSdp.length > 65536) {
+        if (validLiveId(callId)) await this.hangup(callId);
         throw new PublicError(502, 'invalid_provider_response', 'The voice service returned an incomplete connection.');
       }
       return { answerSdp, callId, protocol: 'live' };
     },
+    async acceptSip(callId, safetyId) {
+      const { client, ...session } = liveSessionConfig({
+        ...config,
+        model: 'gpt-live-1.1',
+        greeting: 'Hi, this is Ava First 72. I’m an AI assistant for finding local resources. What can I help you find today?',
+      }, safetyId);
+      session.instructions = session.instructions.replace('browser test', 'phone pilot');
+      await sipDecision('accept', callId, { session: { ...session, type: 'live' } });
+      return { callId, protocol: 'live' };
+    },
+    async rejectSip(callId, statusCode) {
+      await sipDecision('reject', callId, { status_code: statusCode });
+    },
     async hangup(callId) {
-      if (!validId(callId)) return false;
+      if (!validLiveId(callId)) return false;
       try {
         const response = await fetchImpl(`${SESSIONS_URL}/${encodeURIComponent(callId)}/hangup`, {
           method: 'POST', headers: { Authorization: `Bearer ${apiKey}` }, signal: AbortSignal.timeout(5000),

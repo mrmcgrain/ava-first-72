@@ -32,7 +32,7 @@ export function createSessionService({ provider, textProvider, luna, journeyPlan
     return entry.chat ? true : provider.hangup(entry.callId);
   }
 
-  async function startSession(sdp) {
+  async function startSession(connect) {
     creationTimes = creationTimes.filter((at) => now() - at < creationWindowMs);
     if (creationTimes.length >= creationLimit || sessions.size + starting >= maxSessions) throw new PublicError(429, 'session_limit', 'The guest test limit has been reached. End an active test or wait before trying again.');
     creationTimes.push(now());
@@ -41,7 +41,7 @@ export function createSessionService({ provider, textProvider, luna, journeyPlan
       const id = randomUUID();
       const token = randomBytes(32).toString('base64url');
       const safetyId = digest(id).toString('hex');
-      const connection = sdp ? await provider.open(sdp, safetyId) : null;
+      const connection = connect ? await connect(safetyId) : null;
       const chat = connection ? null : { history: [], responses: 0, pending: false, abort: new AbortController() };
       const expiresAt = now() + sessionTtlMs;
       const entry = { id, tokenHash: digest(token), callId: connection?.callId, chat, safetyId, expiresAt, toolCalls: new Map(), journeyContext: { allowedResourceIds: new Set() } };
@@ -56,7 +56,11 @@ export function createSessionService({ provider, textProvider, luna, journeyPlan
   return Object.freeze({
     async start(sdp) {
       if (typeof sdp !== 'string' || !sdp.startsWith('v=0\r\n') || !sdp.includes('m=audio ') || sdp.length > 65536) throw new PublicError(400, 'invalid_sdp', 'A valid browser audio connection offer is required.');
-      return startSession(sdp);
+      return startSession((safetyId) => provider.open(sdp, safetyId));
+    },
+
+    async startSip(callId) {
+      return startSession((safetyId) => provider.acceptSip(callId, safetyId));
     },
 
     async startText() {
