@@ -24,23 +24,23 @@ const catalog = config.catalogBackend === '211-postgres'
   ? await (await import('./resources/prisma-catalog.mjs')).loadPrismaCatalog(config.databaseUrl)
   : await loadFixtureCatalog();
 const luna = createLuna({ catalog, scenarioTime: config.scenarioTime });
-const browserLuna = meetingSearch ? createLuna({ catalog, meetingSearch, scenarioTime: config.scenarioTime }) : luna;
-let journeyPlanner, browserJourneyPlanner, feedBridge;
+const meetingLuna = meetingSearch ? createLuna({ catalog, meetingSearch, scenarioTime: config.scenarioTime }) : luna;
+let journeyPlanner, meetingJourneyPlanner, feedBridge;
 if (config.transitEnabled) {
   const directory = config.transitDataDirectory || new URL('../.local/transit/graph/', import.meta.url).pathname;
   const manifest = JSON.parse(await readFile(`${directory}/manifest.json`, 'utf8'));
   const feeds = createTransitFeeds();
   const routing = { manifest, engineUrl: config.transitUrl, feeds, geocoder: createGeocoder({bounds:manifest.bounds,endpoint:config.geocoderUrl}) };
   journeyPlanner = createJourneyPlanner({ ...routing, luna });
-  browserJourneyPlanner = meetingSearch ? createJourneyPlanner({ ...routing, luna: browserLuna }) : journeyPlanner;
+  meetingJourneyPlanner = meetingSearch ? createJourneyPlanner({ ...routing, luna: meetingLuna }) : journeyPlanner;
   feedBridge = await startTransitFeedBridge(feeds);
 }
 const provider = config.voiceApi === 'live' ? createLiveProvider(config) : createRealtimeProvider(config);
 const textProvider = config.apiKey && createTextProvider(config);
-const sessions = createSessionService({ ...config, provider, textProvider, luna: browserLuna, journeyPlanner: browserJourneyPlanner });
+const sessions = createSessionService({ ...config, provider, textProvider, luna: meetingLuna, journeyPlanner: meetingJourneyPlanner });
 const phoneSessions = config.twilioVoice && createSessionService({ ...config, textProvider, luna, journeyPlanner });
 const sipProvider = config.liveSipSecret && createLiveProvider(config);
-const sipSessions = sipProvider && createSessionService({ ...config, provider: sipProvider, luna, journeyPlanner });
+const sipSessions = sipProvider && createSessionService({ ...config, provider: sipProvider, luna: meetingLuna, journeyPlanner: meetingJourneyPlanner });
 const liveSip = sipSessions && createLiveSip({ sessions: sipSessions, provider: sipProvider, config });
 const knowledge = createKnowledgeService({ catalog, config: browserConfig });
 const app = createApp({ sessions, config: browserConfig, catalogKind: catalog.kind, catalogSummary: catalog.summary, knowledge, phoneSessions, liveSip });

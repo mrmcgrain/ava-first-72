@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Enabled metro Phoenix AA and NA meeting search on inbound GPT-Live SIP calls using the existing pilot catalog and freshness gate.
+
 - Added four verified outpatient opioid treatment locations in Phoenix and Mesa.
 
 - Added five verified outpatient opioid treatment locations in Glendale, Peoria, Tempe and Phoenix.

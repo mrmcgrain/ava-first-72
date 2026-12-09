@@ -1,9 +1,11 @@
 import { createHmac } from 'node:crypto';
+import { readFile } from 'node:fs/promises';
 import { EventEmitter, once } from 'node:events';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { createApp } from '../src/app.mjs';
 import { readConfig } from '../src/config.mjs';
+import { createMeetingSearch } from '../src/luna/search-meetings.mjs';
 import { createLuna } from '../src/luna/search.mjs';
 import { gateAssignments, gateDefinitions } from '../src/resources/211-policy.mjs';
 import { read211File } from '../src/resources/211-postgres.mjs';
@@ -11,7 +13,7 @@ import { createLiveProvider } from '../src/voice/live.mjs';
 import { createSessionService } from '../src/voice/sessions.mjs';
 import { createLiveSip, LIVE_SIP_PATH } from '../src/phone/live-sip.mjs';
 
-test('signed inbound GPT-Live SIP selects marin and runs gated Luna over one sideband', async (t) => {
+test('signed inbound GPT-Live SIP selects marin and runs meal and AA/NA searches over one sideband', async (t) => {
   const key = Buffer.alloc(32, 7);
   const config = readConfig({
     OPENAI_API_KEY: 'test-only',
@@ -21,7 +23,9 @@ test('signed inbound GPT-Live SIP selects marin and runs gated Luna over one sid
   });
   const source = await read211File();
   const snapshot = { ...source, gates: gateDefinitions.map((gate) => ({ ...gate, enabled: gate.key === 'meals' })), resource_gates: gateAssignments(source) };
-  const luna = createLuna({ catalog: { snapshot: async () => snapshot }, scenarioTime: null });
+  const meetings = JSON.parse(await readFile(new URL('../catalog/phoenix-meetings.json', import.meta.url), 'utf8'));
+  const meetingSearch = createMeetingSearch(meetings, () => Math.max(...meetings.sources.map((source) => Date.parse(source.fetched_at))));
+  const luna = createLuna({ catalog: { snapshot: async () => snapshot }, meetingSearch, scenarioTime: null });
   const decisions = [];
   const provider = createLiveProvider({ ...config, fetchImpl: async (url, options) => {
     decisions.push({ url, body: options.body && JSON.parse(options.body) });
@@ -116,6 +120,25 @@ test('signed inbound GPT-Live SIP selects marin and runs gated Luna over one sid
   assert.equal(findings.fictional, false);
   assert.equal(findings.candidates[0].id, 'R0592');
   assert.ok(findings.sources.length);
+  for (const fellowship of ['AA', 'NA']) {
+    const callId = `call_${fellowship}`;
+    const response = new Promise((resolve) => socket.once('sent', resolve));
+    nested({ type: 'response.created' });
+    nested({
+      type: 'response.output_item.done',
+      item: {
+        type: 'function_call', call_id: callId, name: 'luna_search_resources',
+        arguments: JSON.stringify({ needs: [fellowship], origin: { description: 'Mesa, Arizona', confidence: 'caller_reported' }, constraints: {} }),
+      },
+    });
+    nested({ type: 'response.completed' });
+    const result = await response;
+    assert.equal(result.item.call_id, callId);
+    const lookup = JSON.parse(result.item.output);
+    assert.equal(lookup.kind, 'recovery_meetings');
+    assert.ok(lookup.candidates.length > 0);
+    assert.ok(lookup.candidates.every((meeting) => meeting.fellowship === fellowship));
+  }
   socket.receive({ type: 'session.closed' });
   assert.equal(sessions.diagnostics().active_sessions, 0);
   assert.match(decisions.at(-1).url, /\/hangup$/);

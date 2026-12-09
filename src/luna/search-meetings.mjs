@@ -114,7 +114,7 @@ export function createMeetingSearch(raw, now = Date.now) {
 }
 
 export async function loadMeetingSearch(config) {
-  // This release gate is restricted to the authenticated private browser deployment.
+  // This release gate is restricted to the private Projects deployment.
   if (config.catalogBackend !== '211-postgres' || config.publicOrigin !== 'https://projects.nullcorp.dev'
     || process.env.AVA_PHOENIX_MEETINGS === '0') return null;
   try {
