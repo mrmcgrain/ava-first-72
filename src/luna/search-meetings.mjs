@@ -8,6 +8,8 @@ const cities = new Set([
   'peoria', 'phoenix', 'queen creek', 'scottsdale', 'sun city', 'sun city west', 'surprise',
   'tempe', 'tolleson', 'youngtown',
 ]);
+// Official metro Phoenix directory: Phoenix, East Valley, and West Valley.
+const metroNaAreas = new Set(['1191', '1192', '1193']);
 const tags = new Set(['open', 'closed', 'spanish', 'wheelchair_accessible', 'beginner', 'men', 'women', 'lgbtq', 'young_people']);
 const freshnessMs = 7 * 24 * 60 * 60_000;
 const normalize = (value) => value.trim().toLowerCase().replace(/[^a-z0-9 ]/g, ' ').replace(/ +/g, ' ').trim();
@@ -36,7 +38,8 @@ export function createMeetingSearch(raw, now = Date.now) {
     .filter((row) => row.fellowship === pilotSources.get(source.key) && row.format !== 'online'
       && row.timezone === 'America/Phoenix' && row.address && /^\d+\s+\S/.test(row.address.trim())
       && !/\b(?:p\.?\s*o\.?\s*box|confidential|undisclosed)\b/i.test(row.address)
-      && cities.has(normalize(row.city || '')))
+      && normalize(row.city || '')
+      && (cities.has(normalize(row.city)) || (row.fellowship === 'NA' && metroNaAreas.has(row.service_area_id))))
     .map((row) => ({
       id: `meeting:${source.key}:${row.sourceMeetingId}`,
       name: row.name, venue: row.venueName,
@@ -79,7 +82,8 @@ export function createMeetingSearch(raw, now = Date.now) {
       const locality = normalize(request.origin.description);
       const zip = locality.match(/\b\d{5}\b/)?.[0];
       const cityName = locality.replace(/\b\d{5}\b/, '').trim().replace(/ (?:az|arizona)$/, '');
-      const city = cities.has(cityName) ? cityName : null;
+      const knownCity = cities.has(cityName) || rows.some((row) => row.city === cityName && wanted.has(row.fellowship));
+      const city = knownCity ? cityName : null;
       const selected = sources.filter((source) => wanted.has(pilotSources.get(source.key)));
       const listed = selected.filter((source) => isFresh(source, at));
       const fallback = selected.map((source) => ({ name: source.name, url: source.directory_url }));
@@ -87,7 +91,7 @@ export function createMeetingSearch(raw, now = Date.now) {
         uncertainties: ['Confirm the schedule, entrance and any accessibility needs with the source before leaving.'] };
       if (!listed.length) return { ...base, status: 'unavailable', reason: 'The saved meeting schedule has expired. Check the official directory for current options.' };
       if (request.origin.confidence !== 'caller_reported' || (!city && (!zip || cityName))) {
-        return { ...base, status: 'needs_location', reason: 'What metro Phoenix city or ZIP should I search?' };
+        return { ...base, status: 'needs_location', reason: 'What city or ZIP should I search in the Phoenix-area meeting directories?' };
       }
       const window = request.meeting_window || 'next';
       const candidates = freshRows(at)

@@ -17,7 +17,7 @@ const meeting = z.object({
     try { decoded=decodeURIComponent(value); } catch { return false; }
     return !/password|passcode|\bpwd\b/i.test(decoded) && ['http:','https:'].includes(url.protocol) && !url.username && !url.password && !url.hash && ![...url.searchParams.keys()].some((key) => /pwd|pass|token|secret|auth|key/i.test(key));
   }),
-  onlineNotes: z.null(), characteristics: z.array(z.string()), sourceUpdatedAt: z.iso.datetime().nullable(),
+  onlineNotes: z.null(), service_area_id: z.string().regex(/^\d{1,12}$/).optional(), characteristics: z.array(z.string()), sourceUpdatedAt: z.iso.datetime().nullable(),
   timezone_assumption_note: text, timezone_resolution: z.record(z.string(),z.unknown()).nullable(),
 }).strict().refine((m) => (m.latitude === null) === (m.longitude === null));
 

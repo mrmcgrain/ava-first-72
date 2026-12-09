@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Added official Phoenix, East Valley and West Valley NA service-area coverage to the daily snapshot and private meeting search.
+
 - Automated the daily private Phoenix AA and NA refresh with validation before publication and last-good snapshot retention.
 
 - Added private metro Phoenix AA and NA meeting search with source freshness, directory fallback, and bus arrival estimates against the published meeting start.

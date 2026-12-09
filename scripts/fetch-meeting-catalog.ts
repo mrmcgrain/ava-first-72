@@ -17,7 +17,8 @@ const output = resolve(new URL(pilot ? '../catalog/phoenix-meetings.json' : '../
 const selected = pilot ? ['phoenix-aa','arizona-na'] : ['phoenix-aa','tucson-aa','arizona-na','arizona-cma','arizona-ma'];
 const sources = await Promise.all(selected.map(async (key) => {
   const definition = sourceRegistry[key];
-  const base = { key, name: definition.name, directory_url: definition.url, attribution: definition.attribution, fetched_at: new Date().toISOString(), luna_enabled: false };
+  const directory = pilot && key === 'arizona-na' ? 'https://arizona-na.org/meetings/metro-phoenix-area-meetings/' : definition.url;
+  const base = { key, name: definition.name, directory_url: directory, attribution: definition.attribution, fetched_at: new Date().toISOString(), luna_enabled: false };
   try {
     const input = await definition.adapter.fetch();
     const normalized = (await definition.adapter.normalize(input)).map(fillTimezone);
@@ -39,7 +40,9 @@ const sources = await Promise.all(selected.map(async (key) => {
         try { if (/password|passcode|\bpwd\b/i.test(decodeURIComponent(m.onlineUrl))) m.onlineUrl = null; }
         catch { m.onlineUrl = null; }
       }
-      meetings.push({ ...m, onlineNotes: null, timezone_assumption_note: rawSourceData?.timezoneAssumptionNote || null, timezone_resolution: rawSourceData?.timezoneResolution || null });
+      const area = pilot && key === 'arizona-na' ? String(rawSourceData?.service_body_bigint ?? '') : null;
+      if (area !== null && !/^\d{1,12}$/.test(area)) throw new Error('Published NA row has no valid service-area ID.');
+      meetings.push({ ...m, onlineNotes: null, ...(area === null ? {} : { service_area_id: area }), timezone_assumption_note: rawSourceData?.timezoneAssumptionNote || null, timezone_resolution: rawSourceData?.timezoneResolution || null });
     }
     const ids = meetings.map((m: any) => m.sourceMeetingId);
     if (!meetings.length || new Set(ids).size !== ids.length) throw new Error('Invalid complete source batch.');
