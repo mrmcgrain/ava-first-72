@@ -23,7 +23,7 @@ OPENAI_API_KEY_FILE='/mnt/dev/23/AI_Receptionist/ai-receptionist/.env' npm start
 
 Open [Ava on localhost](http://localhost:3072). The user authorized reuse of the existing key. `OPENAI_API_KEY_FILE` reads only that variable at startup, without modifying or copying the external file or importing its other settings. An existing `OPENAI_API_KEY` in the process environment takes precedence. Keep the key out of browser/Vite variables, command arguments, source control and logs. No `.env` file containing a credential was created in this project.
 
-Microphone permission requires localhost or HTTPS. Click **Start microphone**, use an invented caller, and end the conversation with the same button. The app clears the temporary transcript and findings on end. Five-minute session limits and bounded tool calls apply. OpenAI processes audio and context in the cloud; usage is billable. App guest mode does not establish the provider's retention policy.
+Microphone permission requires localhost or HTTPS. Click **Start microphone**, use an invented caller, and end the conversation with the same button. The app clears the temporary transcript and findings on end. Text chats have a five-minute limit. Voice calls have provider and response limits. OpenAI processes audio and context in the cloud; usage is billable. App guest mode does not establish the provider's retention policy.
 
 For a silent walkthrough on a build with text chat, open **Conversation → Text chat**, type a message, and select **Send** or press Enter. Ava replies in writing and Luna's sourced results appear beside the chat. Follow-up questions stay in the same temporary guest session. **End chat** clears the transcript and findings. Text chat uses the existing server credential and backend model, plus the same resource gates and optional transit planner. Messages and tool context go to OpenAI. No browser microphone permission is required.
 
@@ -34,6 +34,14 @@ Suggested test caller:
 With `CATALOG_BACKEND=211-postgres`, Ava searches only enabled meal listings and attributes facts to the downloaded 211 source. Current hours, eligibility, availability and travel need confirmation. Other categories and the staged meeting data remain gated. Real searches use current time. With the default fictional fixture backend, provider details are invented and the November 20 scenario clock still applies. See [catalog import and gate operations](docs/catalog-import.md).
 
 For development, run `AVA_DEV_ORIGIN=http://localhost:5172 npm run dev` with the same authorized credential configuration, and run `npm run web:dev` in another terminal. Use `http://localhost:5172`. Keep the default built app on port 3072 for the review session.
+
+## Private debug history
+
+Set both `AVA_DEBUG_HISTORY_PATH` and `AVA_DEBUG_ADMIN_TOKEN` to enable capture. Use a random token of at least 32 characters and store it in the private runtime environment. Open **Admin dashboard** on the Ava page or go directly to `/admin` under the app base path. Enter the debug token after the private site sign-in. Pick a conversation to read its transcript. **Refresh transcript** loads new turns from an active call.
+
+The dashboard lists incoming OpenAI SIP and Twilio calls, browser voice sessions and text chats captured after activation. It stores transcripts and call metadata in a separate SQLite file. It does not record audio, import past calls or expire saved rows automatically. Phone greetings disclose transcript saving during debug.
+
+Use an ignored private location such as an absolute path under `.local` for local tests. On the VPS, install the updated systemd unit so it creates a private `/var/lib/ava-first-72` directory, reload systemd and set the history path there before restarting. To stop capture and disable the dashboard, remove both variables and restart. The SQLite file persists until explicitly removed.
 
 ## Validate
 

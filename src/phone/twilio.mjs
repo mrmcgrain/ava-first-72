@@ -22,7 +22,7 @@ export function readTwilioVoiceConfig(env, publicOrigin, apiKey) {
   return { accountSid, authToken, number };
 }
 
-export function createTwilioVoice({ sessions, config }) {
+export function createTwilioVoice({ sessions, config, history }) {
   const { accountSid, authToken, number } = config.twilioVoice;
   const publicUrl = config.publicOrigin + externalPrefix + TWILIO_VOICE_PATH;
   const calls = new Map();
@@ -50,6 +50,9 @@ export function createTwilioVoice({ sessions, config }) {
   function finish(call) {
     if (call.closed) return;
     call.closed = true;
+    clearTimeout(call.timer);
+    call.forgetAt = Date.now() + 60_000;
+    call.record?.finish();
     call.work = null;
     call.replies.clear();
     if (call.session) {
@@ -57,6 +60,13 @@ export function createTwilioVoice({ sessions, config }) {
       call.session = null;
       void sessions.end(id, token, 'text').catch(() => {});
     }
+  }
+
+  function renewLease(call) {
+    if (!call.idleLease) return;
+    clearTimeout(call.timer);
+    call.timer = setTimeout(() => finish(call), 120_000);
+    call.timer.unref();
   }
 
   return async (req, res) => {
@@ -75,28 +85,43 @@ export function createTwilioVoice({ sessions, config }) {
     let call = calls.get(sid);
 
     if (query === '?status') {
-      if (call && ['completed', 'canceled', 'busy', 'failed', 'no-answer'].includes(fields.CallStatus)) finish(call);
+      if (call && ['completed', 'canceled', 'busy', 'failed', 'no-answer'].includes(fields.CallStatus)) {
+        call.record?.finish(fields.CallStatus);
+        finish(call);
+      }
       return res.sendStatus(204);
     }
 
     if (!query && !call) {
       // Reserve before creating a session, so concurrent retries share one greeting.
-      if (calls.size >= 100) return respond(say('Ava is busy. Please call back shortly.') + end);
-      call = { sequence: 0, replies: new Map(), forgetAt: now + config.sessionTtlMs + 60_000 };
+      const record = history?.start('twilio', sid);
+      if (calls.size >= 100) {
+        record?.finish('busy');
+        return respond(say('Ava is busy. Please call back shortly.') + end);
+      }
+      call = { sequence: 0, replies: new Map(), forgetAt: Infinity, record };
       calls.set(sid, call);
       call.starting = (async () => {
         try {
-          const session = await sessions.startText();
+          const session = await sessions.startText(record, true);
           if (call.closed) {
             await sessions.end(session.id, session.token, 'text');
             return expired;
           }
           call.session = session;
-          const timer = setTimeout(() => finish(call), Math.max(0, session.expiresAt - Date.now()));
-          timer.unref();
+          if (session.expiresAt != null) {
+            call.timer = setTimeout(() => finish(call), Math.max(0, session.expiresAt - Date.now()));
+            call.timer.unref();
+          } else {
+            call.idleLease = true;
+            renewLease(call);
+          }
           const catalogNotice = session.fictional ? 'This is a practice call. The resources are fictional. ' : '';
-          return gather(call, `${catalogNotice}Hi, this is Ava First 72. I’m an AI assistant for finding local resources. What can I help you find today?`);
+          const greeting = `${catalogNotice}Hi, this is Ava First 72. I’m an AI assistant for finding local resources. ${history ? 'This call is transcribed and saved for debugging. ' : ''}What can I help you find today?`;
+          record?.turn('ava', greeting);
+          return gather(call, greeting);
         } catch {
+          record?.finish('failed');
           finish(call);
           return say('Ava is unavailable right now. Please try again later.') + end;
         }
@@ -105,12 +130,13 @@ export function createTwilioVoice({ sessions, config }) {
 
     if (!call || call.closed) return respond(expired);
     if (!query) return respond(await call.starting);
-    const match = /^\?(turn|wait)=([1-9]\d{0,2})$/.exec(query);
+    const match = /^\?(turn|wait)=([1-9]\d{0,14})$/.exec(query);
     if (!match) return res.sendStatus(404);
     const [, operation, sequenceText] = match;
     const sequence = Number(sequenceText);
     if (operation === 'wait' && call.replies.has(sequence)) return respond(call.replies.get(sequence));
     if (sequence !== call.sequence || !call.session) return respond(expired);
+    renewLease(call);
     if (operation === 'wait') {
       if (!call.work) return respond(expired);
       if (call.work.reply === undefined) return respond(waiting(sequence));

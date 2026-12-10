@@ -3,14 +3,14 @@ import WebSocket from 'ws';
 import { validLiveId } from '../voice/live.mjs';
 
 export const LIVE_SIP_PATH = '/api/openai/live-sip';
-const fiveMinutes = 300_000;
+const webhookWindowMs = 300_000;
 
 function webhookIsValid(body, request, key, now) {
   const id = request.get('webhook-id');
   const timestamp = request.get('webhook-timestamp');
   const signatures = request.get('webhook-signature');
   if (!Buffer.isBuffer(body) || !id || !/^\d{10}$/.test(timestamp || '') || !signatures ||
-      Math.abs(now() - Number(timestamp) * 1000) > fiveMinutes) return false;
+      Math.abs(now() - Number(timestamp) * 1000) > webhookWindowMs) return false;
   const expected = createHmac('sha256', key).update(`${id}.${timestamp}.`).update(body).digest();
   return signatures.split(/\s+/).some((signature) => {
     const [version, encoded, extra] = signature.split(',');
@@ -20,13 +20,13 @@ function webhookIsValid(body, request, key, now) {
   });
 }
 
-export function createLiveSip({ sessions, provider, config, Socket = WebSocket, now = Date.now, log = console }) {
+export function createLiveSip({ sessions, provider, config, history, Socket = WebSocket, now = Date.now, log = console }) {
   const signingKey = Buffer.from(config.liveSipSecret.slice('whsec_'.length), 'base64');
   const seen = new Map();
   const active = new Map();
   let closing = false;
 
-  function attach(callId, session) {
+  function attach(callId, session, record) {
     const socket = new Socket(`wss://api.openai.com/v1/live/sessions/${encodeURIComponent(callId)}/attach`, {
       headers: { Authorization: `Bearer ${config.apiKey}` },
       handshakeTimeout: 8000,
@@ -37,9 +37,10 @@ export function createLiveSip({ sessions, provider, config, Socket = WebSocket, 
     let continuing = false;
     let responses = 0;
 
-    function finish() {
+    function finish(state = 'ended') {
       if (!active.delete(callId)) return;
       clearTimeout(expiry);
+      record?.finish(state);
       calls.clear();
       seenTools.clear();
       socket.close();
@@ -88,24 +89,32 @@ export function createLiveSip({ sessions, provider, config, Socket = WebSocket, 
       }
     }
 
-    const expiry = setTimeout(finish, Math.max(0, session.expiresAt - now()));
-    expiry.unref();
+    const expiry = session.expiresAt == null ? null : setTimeout(finish, Math.max(0, session.expiresAt - now()));
+    expiry?.unref();
     active.set(callId, finish);
     socket.on('error', () => {
       log.warn('Ava Live SIP sideband connection failed.');
-      finish();
+      finish('connection_error');
     });
-    socket.on('close', finish);
+    socket.on('close', () => finish());
     socket.on('message', (raw) => {
       let event;
       try { event = JSON.parse(raw.toString()); } catch { return; }
       if (event?.type === 'session.closed' || event?.type === 'transport.failed') {
-        finish();
+        finish(event.type === 'transport.failed' ? 'connection_error' : 'ended');
         return;
       }
       if (event?.type === 'error') {
         log.warn('Ava Live SIP sideband reported a protocol error.');
-        finish();
+        finish('connection_error');
+        return;
+      }
+      if (record && ['session.input_transcript.delta', 'session.output_transcript.delta'].includes(event?.type)) {
+        if (typeof event.delta === 'string' && event.delta.length) {
+          const speaker = event.type === 'session.input_transcript.delta' ? 'caller' : 'ava';
+          const key = event.event_id || `${event.type}:${event.start_ms}:${event.end_ms}:${event.delta}`;
+          record.turn(speaker, event.delta, `delta:${key}`);
+        }
         return;
       }
       if (event?.type !== 'response.event') return;
@@ -113,7 +122,7 @@ export function createLiveSip({ sessions, provider, config, Socket = WebSocket, 
       switch (response?.type) {
         case 'response.created':
           responses += 1;
-          if (responses > session.maxResponses) finish();
+          if (responses > session.maxResponses) finish('response_limit');
           break;
         case 'response.output_item.done': {
           const item = response.item;
@@ -123,7 +132,7 @@ export function createLiveSip({ sessions, provider, config, Socket = WebSocket, 
           break;
         }
         case 'response.completed':
-          void continueWithTools().catch(finish);
+          void continueWithTools().catch(() => finish('application_error'));
           break;
         case 'response.failed':
         case 'response.incomplete':
@@ -143,18 +152,20 @@ export function createLiveSip({ sessions, provider, config, Socket = WebSocket, 
       if (!validLiveId(callId)) return res.sendStatus(400);
       const time = now();
       for (const [id, expiry] of seen) if (time >= expiry) seen.delete(id);
-      if (seen.has(callId)) return res.sendStatus(204);
+      if (active.has(callId) || seen.has(callId)) return res.sendStatus(204);
       if (closing) return res.sendStatus(503);
       if (seen.size >= 1000) return res.sendStatus(503);
-      seen.set(callId, time + config.sessionTtlMs + fiveMinutes);
+      seen.set(callId, time + webhookWindowMs * 2);
+      const record = history?.start('sip', callId);
       res.sendStatus(204);
       void (async () => {
         let session;
         try {
-          session = await sessions.startSip(callId);
+          session = await sessions.startSip(callId, record);
           if (closing) await sessions.end(session.id, session.token, 'voice');
-          else attach(callId, session);
+          else attach(callId, session, record);
         } catch (error) {
+          record?.finish(error.code === 'session_limit' ? 'busy' : 'failed');
           log.warn(error.code === 'session_limit' ? 'Ava Live SIP call limit reached.' : 'Ava Live SIP call could not start.');
           if (session) await sessions.end(session.id, session.token, 'voice').catch(() => {});
           else await provider.rejectSip(callId, error.code === 'session_limit' ? 486 : 503).catch(() => {});

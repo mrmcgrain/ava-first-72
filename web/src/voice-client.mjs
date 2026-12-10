@@ -24,6 +24,7 @@ export class VoiceClient {
 
   releaseMedia(run) {
     clearTimeout(run.expiryTimer);
+    clearInterval(run.heartbeat);
     clearTimeout(run.connectionTimer);
     run.channel?.close();
     run.peer?.close();
@@ -42,6 +43,10 @@ export class VoiceClient {
     if (!run.session || run.ending) return;
     run.ending = true;
     try {
+      if (run.saving) await Promise.race([run.saving, new Promise((resolve) => {
+        const timer = setTimeout(resolve, 2000);
+        void run.saving.finally(() => clearTimeout(timer));
+      })]);
       const result = await this.api(`/api/voice/sessions/${run.session.id}`, { method: 'DELETE', session: run.session, keepalive: true, signal: AbortSignal.timeout(6000) });
       if (!result.provider_ended && !run.finalized && !this.active) this.onError('The microphone is off. Remote shutdown was not confirmed; the voice service may take time to close.');
     } catch { if (!run.finalized && !this.active) this.onError('The microphone is off. Remote shutdown was not confirmed; the server will attempt cleanup at expiry.'); }
@@ -55,6 +60,7 @@ export class VoiceClient {
     this.active = null;
     run.abort.abort();
     clearTimeout(run.expiryTimer);
+    clearInterval(run.heartbeat);
     clearTimeout(run.connectionTimer);
     run.stream?.getTracks().forEach((track) => track.stop());
     this.audioElement.pause?.();
@@ -140,9 +146,17 @@ export class VoiceClient {
       // The server also cleans up when an aborted HTTP connection is detected.
       run.session = await this.api('/api/voice/sessions', { method: 'POST', headers: { 'Content-Type': 'application/sdp' }, body: run.peer.localDescription.sdp, signal: AbortSignal.timeout(25_000) });
       if (!current()) { await this.endRemote(run); return; }
-      run.expiryTimer = setTimeout(() => {
-        if (current()) { this.onError('The five-minute practice session has ended.'); this.stop(); }
-      }, Math.max(0, run.session.expiresAt - Date.now()));
+      if (run.session.expiresAt != null) {
+        run.expiryTimer = setTimeout(() => {
+          if (current()) { this.onError('The practice session has ended.'); this.stop(); }
+        }, Math.max(0, run.session.expiresAt - Date.now()));
+      } else {
+        run.heartbeat = setInterval(() => {
+          void this.api(`/api/voice/sessions/${run.session.id}/heartbeat`, {
+            method: 'POST', session: run.session, signal: AbortSignal.timeout(5000),
+          }).catch(() => {});
+        }, 25_000);
+      }
       run.connectionTimer = setTimeout(() => {
         if (current()) { this.onError('The audio connection timed out. Try again.'); this.stop('error'); }
       }, 20_000);
@@ -159,7 +173,18 @@ export class VoiceClient {
     const key = `${role}:${id || text}`;
     if (run.seenTurns.has(key)) return;
     run.seenTurns.add(key);
+    this.saveTurn(run, role, String(text).slice(0, 4000));
     this.onTranscript({ role, text: String(text).slice(0, 4000), id: key });
+  }
+
+  saveTurn(run, role, text, kind = 'turn') {
+    const session = run.session;
+    if (!session?.debugHistory || !text) return;
+    const payload = JSON.stringify({ speaker: role === 'You' ? 'caller' : 'ava', text, key: `${kind}:${run.seenTurns.size}` });
+    run.saving = Promise.resolve(run.saving).then(() => this.api(`/api/voice/sessions/${session.id}/transcript`, {
+      method: 'POST', session, headers: { 'Content-Type': 'application/json' }, body: payload,
+      keepalive: true, signal: AbortSignal.timeout(5000),
+    })).catch(() => this.onError('A voice transcript update could not be saved.'));
   }
 
   handleMessage(run, data) {
@@ -193,7 +218,7 @@ export class VoiceClient {
       if (this.active === run && !run.cancelled) this.stop();
       return;
     }
-    if (run.cancelled) return;
+    if (run.cancelled && !['session.input_transcript.delta', 'session.output_transcript.delta'].includes(event.type)) return;
     if (event.type === 'session.started') {
       if (run.started) return;
       run.started = true;
@@ -205,6 +230,8 @@ export class VoiceClient {
       if (run.seenTurns.has(eventKey)) return;
       run.seenTurns.add(eventKey);
       const role = event.type === 'session.input_transcript.delta' ? 'You' : 'Ava';
+      this.saveTurn(run, role, event.delta.slice(0, 4000), 'delta');
+      if (run.cancelled) return;
       let caption = run.captions.get(role);
       if (!caption || event.start_ms - caption.end > 1500 || caption.text.length + event.delta.length > 4000) {
         caption = { id: `live-${role}-${run.seenTurns.size}`, text: '', end: event.end_ms };

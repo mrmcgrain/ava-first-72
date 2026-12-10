@@ -8,7 +8,7 @@ import { journeyRequestSchema } from '../routing/contracts.mjs';
 const digest = (input) => createHash('sha256').update(input).digest();
 const notFound = () => new PublicError(404, 'session_not_found', 'This guest session has ended or could not be found.');
 
-export function createSessionService({ provider, textProvider, luna, journeyPlanner, transitEnabled = false, fictional = true, sessionTtlMs = 300_000, maxSessions = 2, maxTools = 8, maxResponses = 20, now = Date.now, creationLimit = 4, creationWindowMs = 900_000 }) {
+export function createSessionService({ provider, textProvider, luna, journeyPlanner, transitEnabled = false, fictional = true, sessionTtlMs = 300_000, callTtlMs = sessionTtlMs, history, now = Date.now, maxSessions = 2, maxTools = 8, maxResponses = 20, creationLimit = 4, creationWindowMs = 900_000 }) {
   const sessions = new Map();
   let starting = 0;
   let creationTimes = [];
@@ -16,13 +16,14 @@ export function createSessionService({ provider, textProvider, luna, journeyPlan
   function requireSession(id, token) {
     const entry = sessions.get(id);
     const hash = digest(typeof token === 'string' ? token : '');
-    if (!entry || !timingSafeEqual(hash, entry.tokenHash) || now() >= entry.expiresAt) throw notFound();
+    if (!entry || !timingSafeEqual(hash, entry.tokenHash) || (entry.expiresAt !== null && now() >= entry.expiresAt)) throw notFound();
     return entry;
   }
 
   async function discard(entry) {
+    if (!sessions.delete(entry.id)) return true;
     clearTimeout(entry.timer);
-    sessions.delete(entry.id);
+    entry.record?.finish();
     entry.toolCalls.clear();
     entry.journeyContext.allowedResourceIds.clear();
     entry.journeyContext.locations?.clear();
@@ -32,7 +33,7 @@ export function createSessionService({ provider, textProvider, luna, journeyPlan
     return entry.chat ? true : provider.hangup(entry.callId);
   }
 
-  async function startSession(connect) {
+  async function startSession(connect, channel, record, ttl = sessionTtlMs) {
     creationTimes = creationTimes.filter((at) => now() - at < creationWindowMs);
     if (creationTimes.length >= creationLimit || sessions.size + starting >= maxSessions) throw new PublicError(429, 'session_limit', 'The guest test limit has been reached. End an active test or wait before trying again.');
     creationTimes.push(now());
@@ -43,29 +44,34 @@ export function createSessionService({ provider, textProvider, luna, journeyPlan
       const safetyId = digest(id).toString('hex');
       const connection = connect ? await connect(safetyId) : null;
       const chat = connection ? null : { history: [], responses: 0, pending: false, abort: new AbortController() };
-      const expiresAt = now() + sessionTtlMs;
-      const entry = { id, tokenHash: digest(token), callId: connection?.callId, chat, safetyId, expiresAt, toolCalls: new Map(), journeyContext: { allowedResourceIds: new Set() } };
-      entry.timer = setTimeout(() => { discard(entry).catch(() => {}); }, sessionTtlMs);
-      entry.timer.unref?.();
+      const expiresAt = ttl === null ? null : now() + ttl;
+      record ??= history?.start(channel);
+      record?.active();
+      const entry = { id, tokenHash: digest(token), callId: connection?.callId, chat, record, safetyId, expiresAt, toolCalls: new Map(), journeyContext: { allowedResourceIds: new Set() } };
+      if (ttl !== null) {
+        entry.timer = setTimeout(() => { discard(entry).catch(() => {}); }, ttl);
+        entry.timer.unref();
+      }
       sessions.set(id, entry);
+      if (channel === 'browser_voice' && ttl === null) refreshBrowserLease(entry);
       const session = { id, token, fictional, greeting: GREETING, expiresAt, maxResponses };
-      return connection ? { ...session, answerSdp: connection.answerSdp, protocol: connection.protocol || 'realtime' } : session;
+      return connection ? { ...session, debugHistory: Boolean(record), answerSdp: connection.answerSdp, protocol: connection.protocol || 'realtime' } : session;
     } finally { starting -= 1; }
   }
 
   return Object.freeze({
     async start(sdp) {
       if (typeof sdp !== 'string' || !sdp.startsWith('v=0\r\n') || !sdp.includes('m=audio ') || sdp.length > 65536) throw new PublicError(400, 'invalid_sdp', 'A valid browser audio connection offer is required.');
-      return startSession((safetyId) => provider.open(sdp, safetyId));
+      return startSession((safetyId) => provider.open(sdp, safetyId), 'browser_voice', undefined, callTtlMs);
     },
 
-    async startSip(callId) {
-      return startSession((safetyId) => provider.acceptSip(callId, safetyId));
+    async startSip(callId, record) {
+      return startSession((safetyId) => provider.acceptSip(callId, safetyId), 'sip', record, callTtlMs);
     },
 
-    async startText() {
+    async startText(record, phone = false) {
       if (!textProvider) throw new PublicError(503, 'text_not_configured', 'Text chat is unavailable on this server.');
-      return startSession();
+      return startSession(undefined, phone ? 'twilio' : 'text', record, phone ? callTtlMs : sessionTtlMs);
     },
 
     async sendText(id, token, message) {
@@ -77,6 +83,7 @@ export function createSessionService({ provider, textProvider, luna, journeyPlan
       if (chat.responses >= maxResponses) throw new PublicError(429, 'response_limit', 'This chat reached its reply limit. End it to start over.');
       chat.pending = true;
       chat.responses += 1;
+      entry.record?.turn('caller', message.trim());
       try {
         const turn = await textProvider.reply({
           input: [...chat.history, { role: 'user', content: message.trim() }],
@@ -86,9 +93,28 @@ export function createSessionService({ provider, textProvider, luna, journeyPlan
         });
         requireSession(id, token);
         chat.history = turn.history;
+        entry.record?.turn('ava', turn.reply);
         return { reply: turn.reply, result: turn.result };
       } finally {
         chat.pending = false;
+      }
+    },
+
+    keepVoiceAlive(id, token) {
+      const entry = requireSession(id, token);
+      if (entry.chat) throw notFound();
+      if (entry.expiresAt === null) refreshBrowserLease(entry);
+    },
+
+    saveVoiceTurn(id, token, { speaker, text, key } = {}) {
+      const entry = requireSession(id, token);
+      if (entry.chat) throw notFound();
+      if (!['caller', 'ava'].includes(speaker) || typeof text !== 'string' || !text ||
+          text.length > 4000 || typeof key !== 'string' || !key || key.length > 256) {
+        throw new PublicError(400, 'invalid_transcript', 'Invalid voice transcript event.');
+      }
+      if (entry.record?.turn(speaker, text, key) === undefined) {
+        throw new PublicError(503, 'transcript_unavailable', 'Voice transcript storage is unavailable.');
       }
     },
 
@@ -106,6 +132,13 @@ export function createSessionService({ provider, textProvider, luna, journeyPlan
     async close() { await Promise.allSettled([...sessions.values()].map(discard)); },
     diagnostics() { return { active_sessions: sessions.size, starting_sessions: starting, cached_tool_calls: [...sessions.values()].reduce((sum, entry) => sum + entry.toolCalls.size, 0), stored_transcripts: 0, stored_plans: 0 }; },
   });
+
+  // Clean up abandoned tabs without capping the length of a connected call.
+  function refreshBrowserLease(entry) {
+    clearTimeout(entry.timer);
+    entry.timer = setTimeout(() => { discard(entry).catch(() => {}); }, 120_000);
+    entry.timer.unref();
+  }
 
   async function executeTool(id, token, input) {
     const entry = requireSession(id, token);

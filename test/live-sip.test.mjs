@@ -53,8 +53,14 @@ test('signed inbound GPT-Live SIP selects marin and runs meal and AA/NA searches
     close() { this.emit('close'); }
   }
   const logs = [];
+  const captured = [];
+  const history = { start: () => ({
+    active() {},
+    turn: (...event) => captured.push(event),
+    finish: () => captured.push('ended'),
+  }) };
   const liveSip = createLiveSip({
-    config, provider, sessions, Socket,
+    config, provider, sessions, Socket, history,
     log: { info: (...entry) => logs.push(entry), warn: (...entry) => logs.push(entry) },
   });
   const server = createApp({ config, liveSip }).listen(0, '127.0.0.1');
@@ -139,7 +145,14 @@ test('signed inbound GPT-Live SIP selects marin and runs meal and AA/NA searches
     assert.ok(lookup.candidates.length > 0);
     assert.ok(lookup.candidates.every((meeting) => meeting.fellowship === fellowship));
   }
+  socket.receive({ type: 'session.input_transcript.delta', event_id: 'input-1', delta: 'Example caller.' });
+  socket.receive({ type: 'session.output_transcript.delta', event_id: 'output-1', delta: 'Example reply.' });
   socket.receive({ type: 'session.closed' });
+  assert.deepEqual(captured.slice(0, 3), [
+    ['caller', 'Example caller.', 'delta:input-1'],
+    ['ava', 'Example reply.', 'delta:output-1'],
+    'ended',
+  ]);
   assert.equal(sessions.diagnostics().active_sessions, 0);
   assert.match(decisions.at(-1).url, /\/hangup$/);
 });

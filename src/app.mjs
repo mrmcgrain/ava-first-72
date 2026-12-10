@@ -1,3 +1,4 @@
+import { createHash, timingSafeEqual } from 'node:crypto';
 import express from 'express';
 import { fileURLToPath } from 'node:url';
 import { PublicError } from './voice/realtime.mjs';
@@ -6,7 +7,7 @@ import { createTwilioVoice, TWILIO_VOICE_PATH } from './phone/twilio.mjs';
 import { gateChange } from './resources/channel-gates.mjs';
 import { LIVE_SIP_PATH } from './phone/live-sip.mjs';
 
-export function createApp({ sessions, config, catalogKind, catalogSummary = null, knowledge, phoneSessions, liveSip, channelGates }) {
+export function createApp({ sessions, config, catalogKind, catalogSummary = null, knowledge, phoneSessions, liveSip, channelGates, history }) {
   const app = express();
   app.disable('x-powered-by');
   app.use((req, res, next) => {
@@ -37,7 +38,27 @@ export function createApp({ sessions, config, catalogKind, catalogSummary = null
   });
   if (liveSip) app.post(LIVE_SIP_PATH, express.raw({ type: 'application/json', limit: '32kb' }), liveSip.handle);
   if (config.twilioVoice && phoneSessions) {
-    app.post(TWILIO_VOICE_PATH, express.urlencoded({ extended: false, limit: '12kb', parameterLimit: 64 }), createTwilioVoice({ sessions: phoneSessions, config }));
+    app.post(TWILIO_VOICE_PATH, express.urlencoded({ extended: false, limit: '12kb', parameterLimit: 64 }), createTwilioVoice({ sessions: phoneSessions, config, history }));
+  }
+  if (history && config.debugAdminToken) {
+    const hash = (value) => createHash('sha256').update(value).digest();
+    const expected = hash(config.debugAdminToken);
+    app.use('/api/admin', (req, res, next) => {
+      if (!timingSafeEqual(expected, hash(req.get('x-ava-debug-admin-token') || ''))) {
+        return res.status(401).json({ error: 'Enter the debug admin token.' });
+      }
+      next();
+    });
+    app.get('/api/admin/conversations', (req, res) => {
+      const offset = Number(req.query.offset ?? 0);
+      if (!Number.isSafeInteger(offset) || offset < 0) throw new PublicError(400, 'invalid_offset', 'Invalid history offset.');
+      res.json(history.list(offset));
+    });
+    app.get('/api/admin/conversations/:id', (req, res) => {
+      const conversation = history.detail(req.params.id);
+      if (!conversation) throw new PublicError(404, 'conversation_not_found', 'Conversation not found.');
+      res.json(conversation);
+    });
   }
   app.get('/api/health', (req, res) => res.json({
     status: 'ok', project: 'ava-first-72', fictional: config.fictional !== false, voice_configured: Boolean(config.apiKey), text_configured: Boolean(config.apiKey),
@@ -45,7 +66,8 @@ export function createApp({ sessions, config, catalogKind, catalogSummary = null
     voice: { api: config.voiceApi || 'realtime', model: config.model, backend_model: config.voiceApi === 'live' ? config.backendModel : null },
     catalog: catalogKind, catalog_summary: catalogSummary, scenario_time: config.scenarioTime,
     capabilities: {...capabilities,meeting_search:config.meetingSearch?.available() || false, sip_meeting_search:Boolean(liveSip && config.meetingSearch?.available()),public_contacts:capabilities.public_contacts && config.fictional === false,routing:Boolean(config.transitEnabled) && config.fictional === false},
-    limits: { session_seconds: config.sessionTtlMs / 1000, unique_tool_calls: config.maxTools, responses: config.maxResponses },
+    debug_history: Boolean(history),
+    limits: { call_seconds: null, session_seconds: config.sessionTtlMs / 1000, unique_tool_calls: config.maxTools, responses: config.maxResponses },
   }));
   if (channelGates) app.put('/api/knowledge/channel-gates', express.json({ limit: '1kb' }), async (req, res) => {
     if (!config.publicOrigin || req.get('origin') !== config.publicOrigin || !channelGates.authorized(req.get('x-ava-admin-key'))) {
@@ -88,8 +110,21 @@ export function createApp({ sessions, config, catalogKind, catalogSummary = null
   app.post('/api/voice/sessions/:id/tools', express.json({ limit: '12kb' }), async (req, res) => {
     res.json(await sessions.execute(req.params.id, token(req), req.body));
   });
+  app.post('/api/voice/sessions/:id/heartbeat', (req, res) => {
+    sessions.keepVoiceAlive(req.params.id, token(req));
+    res.sendStatus(204);
+  });
+  if (history) {
+    app.post('/api/voice/sessions/:id/transcript', express.json({ limit: '32kb' }), (req, res) => {
+      sessions.saveVoiceTurn(req.params.id, token(req), req.body || {});
+      res.sendStatus(204);
+    });
+  }
   app.delete('/api/voice/sessions/:id', async (req, res) => res.json(await sessions.end(req.params.id, token(req), 'voice')));
   app.use('/api', (req, res) => res.status(404).json({ error: 'This feature is not enabled in the first slice.', code: 'not_available' }));
+  if (history) {
+    app.get('/admin', (req, res) => res.sendFile(fileURLToPath(new URL('../web/dist/index.html', import.meta.url))));
+  }
   app.use(express.static(fileURLToPath(new URL('../web/dist', import.meta.url))));
   app.use((req, res) => res.status(404).send('Build the browser client with npm run build, then open the root URL.'));
   app.use((error, req, res, next) => {

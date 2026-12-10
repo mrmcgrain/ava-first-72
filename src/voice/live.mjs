@@ -75,7 +75,9 @@ export function createLiveProvider({ apiKey, fetchImpl = fetch, setupTimeoutMs =
       const { client, ...session } = liveSessionConfig({
         ...config,
         model: 'gpt-live-1.1',
-        greeting: 'Hi, this is Ava First 72. I’m an AI assistant for finding local resources. What can I help you find today?',
+        greeting: 'Hi, this is Ava First 72. I’m an AI assistant for finding local resources. ' +
+          (config.debugHistoryPath ? 'This call is transcribed and saved for debugging. ' : '') +
+          'What can I help you find today?',
       }, safetyId);
       session.instructions = session.instructions.replace('browser test', 'phone pilot');
       await sipDecision('accept', callId, { session: { ...session, type: 'live' } });

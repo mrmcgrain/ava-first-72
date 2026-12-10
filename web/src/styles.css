@@ -173,3 +173,9 @@
 .channel-toggle input {
   accent-color: #386043;
 }
+
+.debug-admin { max-width: 55rem; margin: 2rem auto; padding: 0 1rem; }
+.debug-admin button, .debug-admin input { font: inherit; margin: .25rem; }
+.debug-admin button[aria-pressed="true"] { outline: 2px solid currentColor; }
+.debug-admin section { border-top: 1px solid #b9c8bf; margin-top: 1rem; }
+.debug-transcript p { white-space: pre-wrap; overflow-wrap: anywhere; }

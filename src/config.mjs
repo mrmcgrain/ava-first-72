@@ -38,7 +38,14 @@ export function readConfig(env = process.env) {
   if (liveSipSecret && (!apiKey || !publicOrigin || !/^whsec_[A-Za-z0-9+/_-]{24,}={0,2}$/.test(liveSipSecret))) {
     throw new Error('OpenAI Live SIP requires the inbound webhook signing secret, public origin and model access.');
   }
+  const debugHistoryPath = env.AVA_DEBUG_HISTORY_PATH || '';
+  const debugAdminToken = env.AVA_DEBUG_ADMIN_TOKEN || '';
+  if (Boolean(debugHistoryPath) !== Boolean(debugAdminToken) || (debugAdminToken && debugAdminToken.length < 32)) {
+    throw new Error('Debug history requires AVA_DEBUG_HISTORY_PATH and an admin token of at least 32 characters.');
+  }
   return {
+    debugHistoryPath,
+    debugAdminToken,
     apiKey,
     liveSipSecret,
     port,

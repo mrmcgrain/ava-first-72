@@ -11,6 +11,7 @@ import { readFile } from 'node:fs/promises';
 import { createTransitFeeds, startTransitFeedBridge } from './routing/feeds.mjs';
 import { createJourneyPlanner } from './routing/journey.mjs';
 import { createGeocoder } from './routing/geocode.mjs';
+import { openDebugHistory } from './phone/debug-history.mjs';
 import { createLiveSip } from './phone/live-sip.mjs';
 
 import { openChannelGates, channelCatalog, channelMeetings } from './resources/channel-gates.mjs';
@@ -19,6 +20,7 @@ import { loadMeetingSearch } from './luna/search-meetings.mjs';
 const config = readConfig();
 const meetingSearch = await loadMeetingSearch(config);
 const browserConfig = { ...config, meetingSearch };
+const history = config.debugHistoryPath && openDebugHistory(config.debugHistoryPath);
 const catalog = config.catalogBackend === '211-postgres'
   ? await (await import('./resources/211-postgres.mjs')).load211PostgresCatalog(config.databaseUrl)
   : config.catalogBackend === 'postgres'
@@ -51,27 +53,29 @@ if (config.transitEnabled) {
 }
 const provider = config.voiceApi === 'live' ? createLiveProvider(config) : createRealtimeProvider(config);
 const textProvider = config.apiKey && createTextProvider(config);
-const sessions = createSessionService({ ...config, provider, textProvider, luna: webLuna, journeyPlanner: webJourneyPlanner });
-const phoneSessions = config.twilioVoice && createSessionService({ ...config, textProvider, luna, journeyPlanner });
+const sessions = createSessionService({ ...config, callTtlMs: null, history, provider, textProvider, luna: webLuna, journeyPlanner: webJourneyPlanner });
+const phoneSessions = config.twilioVoice && createSessionService({ ...config, callTtlMs: null, history, textProvider, luna, journeyPlanner });
 const sipProvider = config.liveSipSecret && createLiveProvider(config);
-const sipSessions = sipProvider && createSessionService({ ...config, provider: sipProvider, luna: sipLuna, journeyPlanner: sipJourneyPlanner });
-const liveSip = sipSessions && createLiveSip({ sessions: sipSessions, provider: sipProvider, config });
+const sipSessions = sipProvider && createSessionService({ ...config, callTtlMs: null, history, provider: sipProvider, luna: sipLuna, journeyPlanner: sipJourneyPlanner });
+const liveSip = sipSessions && createLiveSip({ sessions: sipSessions, provider: sipProvider, config, history });
 const knowledge = createKnowledgeService({ catalog, config: browserConfig, sipConfigured: Boolean(liveSip), channelGates });
-const app = createApp({ sessions, config: browserConfig, catalogKind: catalog.kind, catalogSummary: catalog.summary, knowledge, phoneSessions, liveSip, channelGates });
+const app = createApp({ sessions, config: browserConfig, catalogKind: catalog.kind, catalogSummary: catalog.summary, knowledge, phoneSessions, liveSip, channelGates, history });
 const server = app.listen(config.port, '127.0.0.1', () => {
   console.log(`Ava First 72: http://localhost:${config.port}. Catalog: ${catalog.kind}.`);
-  console.log(`Guest mode. Voice ${config.apiKey ? 'configured' : 'not configured'}. Transit ${config.transitEnabled ? 'configured' : 'disabled'}. Saving unavailable.`);
+  console.log(`Guest mode. Voice ${config.apiKey ? 'configured' : 'not configured'}. Transit ${config.transitEnabled ? 'configured' : 'disabled'}. Debug history ${history ? 'enabled' : 'disabled'}.`);
 });
 let closing = false;
 async function shutdown() {
   if (closing) return;
   closing = true;
-  server.close();
+  const drained = new Promise((resolve) => server.close(resolve));
   await sessions.close();
   await phoneSessions?.close();
   if (liveSip) { await liveSip.close(); await sipSessions.close(); }
   await feedBridge?.close();
   await catalog.close();
+  await drained;
+  history?.close?.();
 }
 process.on('SIGTERM', shutdown);
 process.on('SIGINT', shutdown);
