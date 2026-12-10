@@ -105,6 +105,10 @@ test('PostgreSQL import round-trips every field, is idempotent, and preserves ga
   await import211Catalog(pool,data);
   catalog=await load211PostgresCatalog(process.env.AVA_211_TEST_DATABASE_URL);t.after(()=>catalog.close());
   assert.deepEqual(catalog.summary.enabled_gates,['meals']);assert.equal(catalog.summary.enabled_resource_count,127);
+  const pilot = await load211PostgresCatalog(process.env.AVA_211_TEST_DATABASE_URL, { shelterPilot: true });
+  t.after(() => pilot.close());
+  assert.equal((await pilot.snapshot()).gates.find(({ key }) => key === 'shelter').enabled, false);
+
   const stored=await catalog.snapshot();
   assert.deepEqual(stored.resources,data.resources);assert.equal(stored.memberships.length,896);
   const r=await createLuna({catalog,scenarioTime:null}).searchResources(input(['meals']));assert(r.call_first);assert.equal(r.fictional,false);
@@ -204,4 +208,31 @@ test('reviewed treatment directory distinguishes detox, outpatient and residenti
   }
   assert.equal(resourceAccess(snapshot).allowed.size, 67);
   assert.equal(snapshot.imported_summary.resource_count, 712);
+});
+
+test('the shelter gate exposes only reviewed emergency referrals and keeps availability unknown', async () => {
+  const search = (luna, need, city) => luna.searchResources({
+    ...input([need]), origin: { description: city, confidence: 'caller_reported' },
+  });
+  const disabled = await search(service(['housing']), 'emergency shelter', 'Phoenix');
+  assert.deepEqual(disabled.candidates, []);
+
+  const luna = service(['shelter']);
+  const phoenix = await search(luna, 'emergency shelter tonight', 'Phoenix');
+  assert.deepEqual(phoenix.candidates.map(({ id }) => id), ['R0115']);
+  const [halle] = phoenix.candidates;
+  assert.deepEqual(halle.enabled_service_scope, ['shelter']);
+  assert.equal(halle.contact.phone, '602-362-5833');
+  assert.equal(halle.address, null);
+  assert.equal(halle.source.provider.url, 'https://www.umom.org/find-help');
+  assert.equal(halle.screening.intake_status, 'unknown');
+  assert.equal(phoenix.primary, null);
+
+  const mesa = await search(luna, 'place to sleep', '85201');
+  assert.deepEqual(mesa.candidates.map(({ id }) => id), ['R0136']);
+  assert.match(mesa.candidates[0].intake_text, /online prescreen/);
+  for (const need of ['housing', 'rent assistance']) {
+    assert.deepEqual((await search(luna, need, 'Phoenix')).candidates, []);
+  }
+  assert.deepEqual((await search(luna, 'shelter', 'Tucson')).candidates, []);
 });

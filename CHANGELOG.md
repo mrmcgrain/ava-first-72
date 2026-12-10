@@ -1,6 +1,9 @@
 # Changelog
 
 ## Unreleased
+
+- Open the private emergency shelter pilot with provider-reviewed Phoenix and Mesa referrals.
+- Give the published probation and parole office address first. Plan from a supplied public starting point without repeating location confirmation for a named Phoenix or Mesa office.
 - Add administrator-controlled category overrides for private web and inbound SIP, with independent persisted switches.
 
 - Show separate private web and 480 phone access, current gates, and operator enablement steps in Knowledge & scope.

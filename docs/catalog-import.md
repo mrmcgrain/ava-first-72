@@ -61,6 +61,17 @@ CATALOG_BACKEND=211-postgres npm start
 
 Importing never enables another service. Gates are operator commands and are not exposed as HTTP or model tools. The default fixture mode remains available for repeatable synthetic tests. The production runtime uses the read-only `ava_luna` database role; imports and gate changes use a separate administrator credential.
 
+## Emergency shelter pilot
+
+The private Projects release opens the reviewed shelter pilot on existing 211
+databases that have no explicit shelter switch yet. Per-channel overrides still
+apply. Set `AVA_SHELTER_PILOT=0` to disable this release default. A catalog
+import registers a persistent switch. Once registered, the database setting
+takes precedence over the release default and the operator can set it with
+`npm run catalog:gate -- shelter on` or `off`. The shelter switch covers the two provider-reviewed Phoenix
+and Mesa entries in `catalog/211-shelter-reviewed.json`. Current bed availability
+is unknown. Confirm the program’s intake process before traveling.
+
 ## VPS operation
 
 The dedicated `ava-first-72-catalog` PostgreSQL 17 container uses its own persistent Docker volume and binds only `127.0.0.1:55472`. It restarts with Docker. Credentials are root-only under `/etc/ava-first-72/`; they never enter releases, GitHub or records. `deploy/catalog-db.py <installed-full-SHA> --activate-meals` provisions only this container/database, takes a pre-import dump under `/var/backups/ava-first-72`, imports as the unprivileged Ava user, grants read-only access to `luna211`, activates meals, and verifies health. A failed catalog activation restores the former runtime environment.

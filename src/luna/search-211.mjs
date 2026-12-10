@@ -62,6 +62,7 @@ export async function search211({ snapshot, request, routePlanner, at, destinati
       if (search.blocked) continue;
       const exactId = normalize(record.id) === search.normalized;
       const categoryMatch = search.gates.some((key) => allowed.get(record.id).has(key));
+      if (search.gates.includes('shelter') && !allowed.get(record.id).has('shelter')) continue;
       const textMatch = search.gates.length > 0 && search.words.length > 0 && search.words.every((w) => contains(content, w));
       const nameLookup = search.words.length > 1 && contains(name, search.normalized);
       if (!exactId && !categoryMatch && !textMatch && !nameLookup) continue;

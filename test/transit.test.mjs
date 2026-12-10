@@ -259,3 +259,18 @@ test('private meeting search hands only a selected, fresh occurrence to the bus 
   assert.equal((await luna.searchResources(lookup)).status, 'unavailable');
   assert.equal((await planner.plan(args, ctx)).status, 'unavailable');
 });
+
+test('a named public Mesa reporting office routes from a specific origin without a second confirmation', async () => {
+  for (const kind of ['probation_office', 'community_supervision_office']) {
+    const office = { ...resource, kind, city: 'Mesa', source: { kind: 'official_public_contact' } };
+    const s = setup({ luna: { resolveJourneyDestination: async () => office } });
+    const cityOnly = await s.planner.plan({ ...s.args, origin: 'Mesa, AZ' }, context());
+    assert.equal(cityOnly.status, 'needs_clarification');
+    assert.equal(s.calls.length, 0);
+    const directions = await s.planner.plan(s.args, context());
+    assert.equal(directions.status, 'planned');
+    assert.equal(directions.resource.address, office.address);
+    assert.equal(directions.resource.confirmation_required, false);
+    assert.equal(s.calls.length, 1);
+  }
+});

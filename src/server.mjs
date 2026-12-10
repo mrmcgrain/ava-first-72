@@ -22,7 +22,9 @@ const meetingSearch = await loadMeetingSearch(config);
 const browserConfig = { ...config, meetingSearch };
 const history = config.debugHistoryPath && openDebugHistory(config.debugHistoryPath);
 const catalog = config.catalogBackend === '211-postgres'
-  ? await (await import('./resources/211-postgres.mjs')).load211PostgresCatalog(config.databaseUrl)
+  ? await (await import('./resources/211-postgres.mjs')).load211PostgresCatalog(config.databaseUrl, {
+    shelterPilot: config.publicOrigin === 'https://projects.nullcorp.dev' && process.env.AVA_SHELTER_PILOT !== '0',
+  })
   : config.catalogBackend === 'postgres'
   ? await (await import('./resources/prisma-catalog.mjs')).loadPrismaCatalog(config.databaseUrl)
   : await loadFixtureCatalog();

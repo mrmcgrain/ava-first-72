@@ -1,0 +1,41 @@
+{
+  "R0115": {
+    "import_name": "UMOM Halle Women's Center",
+    "description": "Emergency shelter for single women without children.",
+    "eligibility_text": "Published population is single women without children. Confirm individual eligibility directly.",
+    "intake_text": "Call the center to ask about the shelter waiting list and next steps. Confirm where to go before traveling.",
+    "hours_text": null,
+    "address": null,
+    "contact": {
+      "phone": "602-362-5833",
+      "website": "https://www.umom.org/find-help",
+      "email": null
+    },
+    "provider_review": {
+      "checked_at": "2026-12-10",
+      "url": "https://www.umom.org/find-help",
+      "scope": "local",
+      "locality": "Phoenix",
+      "topic": "general"
+    }
+  },
+  "R0136": {
+    "import_name": "A New Leaf - East Valley Men's Center",
+    "description": "Emergency shelter for men experiencing homelessness.",
+    "eligibility_text": "Published population is men age 18 and older. Confirm individual eligibility directly.",
+    "intake_text": "Use the online prescreen linked on the provider page. Call the general placement line for help. Confirm intake and bed availability before traveling.",
+    "hours_text": null,
+    "contact": {
+      "phone": "877-211-8661",
+      "website": "https://turnanewleaf.org/services/housing-and-shelter/east-valley-mens-center/",
+      "email": null
+    },
+    "provider_review": {
+      "checked_at": "2026-12-10",
+      "url": "https://turnanewleaf.org/services/housing-and-shelter/east-valley-mens-center/",
+      "scope": "local",
+      "locality": "Mesa",
+      "topic": "general"
+    }
+  }
+}

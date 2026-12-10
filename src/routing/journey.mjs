@@ -125,9 +125,15 @@ export function createJourneyPlanner({ luna, manifest, engineUrl, feeds, fetchIm
       const serviceDay = `${p.year}${p.month}${p.day}`;
       base.local_date = `${p.year}-${p.month}-${p.day}`;
       if (serviceDay < manifest.feed_start_date || serviceDay > manifest.feed_end_date) return { ...base, status: 'unavailable', reason: 'The loaded transit schedule does not cover today. It must be refreshed before giving directions.' };
-      base.resource = { id: resource.id, name: resource.name, address: resource.address, phone: resource.contact?.phone, intake_instructions: resource.intake_text || null, source: resource.source, confirmation_required: true };
+      const publicReportingOffice = ['probation_office', 'community_supervision_office'].includes(resource.kind)
+        && resource.source?.kind === 'official_public_contact'
+        && ['Mesa', 'Phoenix'].includes(resource.city);
+      base.resource = { id: resource.id, name: resource.name, address: resource.address, phone: resource.contact?.phone, intake_instructions: resource.intake_text || null, source: resource.source, confirmation_required: !publicReportingOffice };
       if (resource.kind === 'recovery_meeting') base.meeting = { starts_at: resource.starts_at, source: resource.source };
       if (/enter\s+(?:through|at|on)|entrance\s+(?:at|on|is)/i.test(resource.intake_text || '') && !args.destination_entrance) return { ...base, status:'needs_clarification', reason:'The listing has specific entrance instructions. Confirm that physical entrance address or cross streets and pass destination_entrance before planning. Do not route to a different side of the site.' };
+      if (publicReportingOffice && /^(?:phoenix|mesa)(?:\s*,?\s+(?:az|arizona))?$/i.test(args.origin)) {
+        return { ...base, status: 'needs_clarification', reason: 'A public starting landmark or intersection is needed for bus directions.' };
+      }
       if (!context.locations) context.locations = new Map();
       const mesaAverhealth = resource.id === MESA_AVERHEALTH.id && resource.address === MESA_AVERHEALTH.address;
       let origin, destination;
@@ -148,7 +154,7 @@ export function createJourneyPlanner({ luna, manifest, engineUrl, feeds, fetchIm
       if (origin.status !== 'matched' || destination.status !== 'matched') return { ...base, status: 'needs_clarification', origin, destination, reason: origin.status !== 'matched' ? origin.reason : 'The resource address needs clarification before directions can be given.' };
       const key = JSON.stringify([args.origin, args.resource_id, resource.address, origin.lat, origin.lon, destination.lat, destination.lon]);
       base.locations = { origin, destination };
-      if (!args.confirm_locations || context.confirmation?.key !== key || now() - context.confirmation.at > 300_000) {
+      if (!publicReportingOffice && (!args.confirm_locations || context.confirmation?.key !== key || now() - context.confirmation.at > 300_000)) {
         context.confirmation = { key, at: now() };
         return { ...base, status: 'needs_confirmation', reason: 'Read both matched locations and any listed entrance/intake instructions to the caller. Ask whether these are the correct starting point and physical destination, including the assigned office when relevant. If the entrance differs from the matched address, do not give directions until the physical entrance is confirmed. Only after confirmation repeat this tool with confirm_locations=true.' };
       }

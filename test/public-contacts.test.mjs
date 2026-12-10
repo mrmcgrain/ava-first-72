@@ -185,10 +185,10 @@ test('database import preserves gate choices, excludes review holds and keeps ra
     await assert.rejects(() => client.query('SELECT * FROM luna_contacts.records'),(error) => error.code === '42501');
   } finally { await client.query('ROLLBACK');client.release(); }
   // Same runtime adapter gives the dashboard an explicit preview without adding
-  // contacts to the model's 211 snapshot or changing its nine existing gates.
+  // contacts to the model's 211 snapshot or changing its 211 gates.
   await import211Catalog(pool,data);
   const catalog = await load211PostgresCatalog(url);t.after(() => catalog.close());
   assert.equal((await catalog.contactInventory()).records.length,17);
   assert.equal((await catalog.snapshot()).resources.length,712);
-  assert.equal((await catalog.snapshot()).gates.length,9);
+  assert.deepEqual((await catalog.snapshot()).gates.map(({ key }) => key), gateDefinitions.map(({ key }) => key).sort());
 });

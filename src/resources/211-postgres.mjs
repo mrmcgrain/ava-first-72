@@ -65,7 +65,7 @@ async function snapshot211(client) {
   return importedCatalogSchema.parse(data);
 }
 
-export async function load211PostgresCatalog(url) {
+export async function load211PostgresCatalog(url, { shelterPilot = false } = {}) {
   const pool = create211Pool(url);
   const snapshot = async (gateOverrides = {}) => {
     const client = await pool.connect();
@@ -75,6 +75,11 @@ export async function load211PostgresCatalog(url) {
       const gates = (await client.query('SELECT key, label, enabled FROM luna211.gates ORDER BY key')).rows;
       const resource_gates = (await client.query('SELECT resource_id, gate_key FROM luna211.resource_gates ORDER BY resource_id, gate_key')).rows;
       await client.query('COMMIT');
+      if (shelterPilot && !gates.some(({ key }) => key === 'shelter')) {
+        const { key, label } = gateDefinitions.find(({ key }) => key === 'shelter');
+        gates.push({ key, label, enabled: true });
+        resource_gates.push(...gateAssignments(data, key));
+      }
       return includeTreatmentDirectory({ ...data, gates: gates.map((gate) => ({ ...gate, enabled: gateOverrides[gate.key] ?? gate.enabled })), resource_gates });
     } catch (error) { await client.query('ROLLBACK').catch(() => {}); throw error; }
     finally { client.release(); }
