@@ -55,7 +55,7 @@ export function channelCatalog(catalog, current) {
   });
   return {
     ...catalog,
-    snapshot: async () => apply(await catalog.snapshot()),
+    snapshot: () => catalog.snapshot(current()),
     contactInventory: catalog.contactInventory && (async () => apply(await catalog.contactInventory())),
   };
 }

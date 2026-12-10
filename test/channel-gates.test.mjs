@@ -35,7 +35,7 @@ test('channel overrides require admin authorization, persist, and isolate lookup
   assert(replies.every((response) => response.ok));
   const reopened = await openChannelGates(dir, hash);
   assert.deepEqual(reopened.current(), { web: { NA: false }, sip: { meals: false } });
-  const base = { snapshot: async () => ({ gates: [{ key: 'meals', enabled: true }] }) };
+  const base = { snapshot: async (overrides) => ({ gates: [{ key: 'meals', enabled: overrides.meals ?? true }] }) };
   assert.equal((await channelCatalog(base, () => reopened.current().web).snapshot()).gates[0].enabled, true);
   assert.equal((await channelCatalog(base, () => reopened.current().sip).snapshot()).gates[0].enabled, false);
   const search = { search: (_request, wanted) => [...wanted], resolve: () => ({ fellowship: 'NA' }) };
