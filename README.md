@@ -41,7 +41,7 @@ Set both `AVA_DEBUG_HISTORY_PATH` and `AVA_DEBUG_ADMIN_TOKEN` to enable capture.
 
 The dashboard lists incoming OpenAI SIP and Twilio calls, browser voice sessions and text chats captured after activation. It stores transcripts and call metadata in a separate SQLite file. It does not record audio, import past calls or expire saved rows automatically. Phone greetings disclose transcript saving during debug.
 
-Use an ignored private location such as an absolute path under `.local` for local tests. On the VPS, install the updated systemd unit so it creates a private `/var/lib/ava-first-72` directory, reload systemd and set the history path there before restarting. To stop capture and disable the dashboard, remove both variables and restart. The SQLite file persists until explicitly removed.
+Use an ignored private location such as an absolute path under `.local` for local tests. On the VPS, create an owner-only `/var/lib/ava-first-72-debug` directory owned by the Ava service account. Allow writes to that directory in the systemd service drop-in, set the history path there and restart the service. To stop capture and disable the dashboard, remove both variables and restart. The SQLite file persists until explicitly removed.
 
 ## Validate
 
