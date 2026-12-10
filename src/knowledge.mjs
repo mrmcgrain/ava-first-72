@@ -1,6 +1,7 @@
 import { z } from 'zod';
 import { resourceAccess, review211Resource } from './resources/211-policy.mjs';
 import { catalogSummary } from './resources/211-contracts.mjs';
+import { channelCatalog } from './resources/channel-gates.mjs';
 import { scopeFeatures } from './scope.mjs';
 import { PublicError } from './voice/realtime.mjs';
 import { contactGroups, contactAccess } from './resources/public-contacts.mjs';
@@ -66,7 +67,9 @@ function displayContact(record) {
   };
 }
 
-export function createKnowledgeService({ catalog, config, sipConfigured = false, now = () => new Date().toISOString() }) {
+export function createKnowledgeService({ catalog, config, sipConfigured = false, channelGates, now = () => new Date().toISOString() }) {
+  const baseCatalog = catalog;
+  if (channelGates) catalog = channelCatalog(catalog, () => channelGates.current().web);
   return Object.freeze({
     async overview() {
       const [snapshot, meetings, contacts] = await Promise.all([
@@ -82,7 +85,20 @@ export function createKnowledgeService({ catalog, config, sipConfigured = false,
         stored:contacts.status === 'available' ? contacts.records.filter((r) => r.group === group.key).length : null,
         available:contactsKnown ? allowedContacts.filter((r) => r.group === group.key).length : null,
       }));
-      const gates = [...gatesFor(snapshot, access), ...contactGates];
+      let gates = [...gatesFor(snapshot, access), ...contactGates];
+      if (channelGates) {
+        const sipCatalog = channelCatalog(baseCatalog, () => channelGates.current().sip);
+        const [sipSnapshot, sipContacts] = await Promise.all([sipCatalog.snapshot(), contactsFor(sipCatalog)]);
+        const sipGates = new Map(gatesFor(sipSnapshot, accessTo(sipSnapshot)).map((gate) => [gate.key, gate]));
+        const sipContactAccess = contactAccess(sipContacts);
+        gates = gates.map((gate) => {
+          const phone = sipGates.get(gate.key);
+          return { ...gate,
+            sip_enabled: gate.kind === 'contact' ? sipContacts.status === 'available' ? Boolean(sipContacts.gates?.find((entry) => entry.key === gate.key)?.enabled) : null : phone.enabled,
+            sip_available: gate.kind === 'contact' ? sipContactAccess.filter((record) => record.group === gate.key).length : phone.available,
+          };
+        });
+      }
       const pilotSources = config.meetingSearch?.summary() || [];
       const sources = meetings.sources.map((row) => ({
         key: row.source_key, label: meetingLabels[row.source_key]?.[0] || row.source_name || row.source_key,
@@ -96,6 +112,7 @@ export function createKnowledgeService({ catalog, config, sipConfigured = false,
         : { ...(snapshot.imported_summary || catalogSummary(snapshot)), enabled_resource_count: access.allowed.size, enabled_gates: [...access.enabled] };
       return {
         checked_at: now(), instance: config.publicOrigin ? 'hosted' : 'local', fictional: snapshot.fictional,
+        channel_controls: Boolean(channelGates), overrides: channelGates?.current(),
         channels: { web_configured: Boolean(config.apiKey), sip_configured: sipConfigured },
         catalog_summary: summary, enabled_listing_count: catalog.contactInventory && !contactsKnown ? null : access.allowed.size + allowedContacts.length, gates,
         meetings: { status: meetings.status, stored: meetings.status === 'available' ? sources.reduce((sum,s) => sum+s.stored,0) : null, available: pilotAvailable, search_enabled: pilotAvailable > 0, sources, pilot_sources: pilotSources },

@@ -151,3 +151,25 @@
     display: none;
   }
 }
+
+.channel-admin {
+  display: grid;
+  gap: 7px;
+  max-width: 340px;
+  margin-bottom: 18px;
+}
+.channel-admin input {
+  padding: 9px;
+  border: 1px solid #d6decf;
+  border-radius: 6px;
+  font: inherit;
+}
+.channel-toggle {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  margin-top: 8px;
+}
+.channel-toggle input {
+  accent-color: #386043;
+}

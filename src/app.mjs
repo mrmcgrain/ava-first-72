@@ -3,9 +3,10 @@ import { fileURLToPath } from 'node:url';
 import { PublicError } from './voice/realtime.mjs';
 import { capabilities } from './scope.mjs';
 import { createTwilioVoice, TWILIO_VOICE_PATH } from './phone/twilio.mjs';
+import { gateChange } from './resources/channel-gates.mjs';
 import { LIVE_SIP_PATH } from './phone/live-sip.mjs';
 
-export function createApp({ sessions, config, catalogKind, catalogSummary = null, knowledge, phoneSessions, liveSip }) {
+export function createApp({ sessions, config, catalogKind, catalogSummary = null, knowledge, phoneSessions, liveSip, channelGates }) {
   const app = express();
   app.disable('x-powered-by');
   app.use((req, res, next) => {
@@ -46,6 +47,14 @@ export function createApp({ sessions, config, catalogKind, catalogSummary = null
     capabilities: {...capabilities,meeting_search:config.meetingSearch?.available() || false, sip_meeting_search:Boolean(liveSip && config.meetingSearch?.available()),public_contacts:capabilities.public_contacts && config.fictional === false,routing:Boolean(config.transitEnabled) && config.fictional === false},
     limits: { session_seconds: config.sessionTtlMs / 1000, unique_tool_calls: config.maxTools, responses: config.maxResponses },
   }));
+  if (channelGates) app.put('/api/knowledge/channel-gates', express.json({ limit: '1kb' }), async (req, res) => {
+    if (!config.publicOrigin || req.get('origin') !== config.publicOrigin || !channelGates.authorized(req.get('x-ava-admin-key'))) {
+      return res.sendStatus(403);
+    }
+    const change = gateChange.safeParse(req.body);
+    if (!change.success) return res.sendStatus(400);
+    res.json({ overrides: await channelGates.set(change.data) });
+  });
   app.get('/api/knowledge', async (req, res) => {
     if (!knowledge) throw new PublicError(503, 'knowledge_unavailable', 'Knowledge status is unavailable.');
     res.json(await knowledge.overview());

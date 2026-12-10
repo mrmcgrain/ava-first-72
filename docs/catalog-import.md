@@ -79,3 +79,32 @@ The release reads `catalog/phoenix-meetings.json` only with the real 211 backend
 Search returns up to two upcoming listings with physical addresses. AA uses the supported metro Phoenix cities. NA also includes the Phoenix, East Valley and West Valley service areas named by the official metro directory, including East Valley venues in Apache Junction and Payson. The NA importer retains only the public service-area ID from the raw metadata. Valley Metro route coverage is checked separately. It matches the supplied city or ZIP and does not estimate proximity. Today, tonight from 5 p.m., and tomorrow use Phoenix time. If a source snapshot is older than seven days, its listings are suppressed and the official directory remains available as a fallback.
 
 For bus directions, the selected meeting has to come from the same guest session. Ava asks for a public origin and confirms both map matches first. The route leaves now and compares estimated arrival with the published meeting start using the ten-minute planning buffer. The directory remains the place to confirm the current meeting schedule and entrance.
+
+## Dashboard category switches
+
+The private dashboard uses separate overrides for browser Voice/Text and inbound
+GPT-Live SIP. The initial setting for each category comes from the existing
+catalog configuration. Overrides apply to new lookups and destination validation
+in existing sessions. They cannot add meeting feeds or bypass stale data and
+record-level eligibility rules.
+
+The VPS administrator provisions the feature. Generate a random administrator
+key with `openssl rand -hex 32` and save it in a password manager. Compute its
+SHA-256 hash without a trailing newline and set
+`AVA_GATE_ADMIN_KEY_SHA256` to the 64-character lowercase hash in
+`/etc/ava-first-72/runtime.env`. Only the hash belongs in the environment file.
+
+Add the following systemd drop-in with `sudo systemctl edit ava-first-72`:
+
+```ini
+[Service]
+StateDirectory=ava-first-72
+StateDirectoryMode=0700
+```
+
+Run `sudo systemctl daemon-reload` and `sudo systemctl restart ava-first-72`.
+Sign in to the private dashboard, open **Knowledge & scope**, and enter the
+administrator key in **Access by channel**. Switch changes are saved immediately
+in `/var/lib/ava-first-72/channel-gates.json`. Back up this state with the app's
+operator records. Keep the private HTTPS authentication and the signed SIP
+webhook in place.

@@ -1,6 +1,7 @@
 # Changelog
 
 ## Unreleased
+- Add administrator-controlled category overrides for private web and inbound SIP, with independent persisted switches.
 
 - Show separate private web and 480 phone access, current gates, and operator enablement steps in Knowledge & scope.
 

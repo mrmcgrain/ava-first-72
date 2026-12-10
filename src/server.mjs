@@ -13,6 +13,7 @@ import { createJourneyPlanner } from './routing/journey.mjs';
 import { createGeocoder } from './routing/geocode.mjs';
 import { createLiveSip } from './phone/live-sip.mjs';
 
+import { openChannelGates, channelCatalog, channelMeetings } from './resources/channel-gates.mjs';
 import { loadMeetingSearch } from './luna/search-meetings.mjs';
 
 const config = readConfig();
@@ -23,27 +24,40 @@ const catalog = config.catalogBackend === '211-postgres'
   : config.catalogBackend === 'postgres'
   ? await (await import('./resources/prisma-catalog.mjs')).loadPrismaCatalog(config.databaseUrl)
   : await loadFixtureCatalog();
+const channelGates = config.catalogBackend === '211-postgres'
+  ? await openChannelGates(process.env.STATE_DIRECTORY, process.env.AVA_GATE_ADMIN_KEY_SHA256)
+  : null;
 const luna = createLuna({ catalog, scenarioTime: config.scenarioTime });
-const meetingLuna = meetingSearch ? createLuna({ catalog, meetingSearch, scenarioTime: config.scenarioTime }) : luna;
-let journeyPlanner, meetingJourneyPlanner, feedBridge;
+function pilotLuna(channel) {
+  const current = () => channelGates.current()[channel];
+  return createLuna({
+    catalog: channelGates ? channelCatalog(catalog, current) : catalog,
+    meetingSearch: channelGates ? channelMeetings(meetingSearch, current) : meetingSearch,
+    scenarioTime: config.scenarioTime,
+  });
+}
+const webLuna = channelGates || meetingSearch ? pilotLuna('web') : luna;
+const sipLuna = channelGates ? pilotLuna('sip') : webLuna;
+let journeyPlanner, webJourneyPlanner, sipJourneyPlanner, feedBridge;
 if (config.transitEnabled) {
   const directory = config.transitDataDirectory || new URL('../.local/transit/graph/', import.meta.url).pathname;
   const manifest = JSON.parse(await readFile(`${directory}/manifest.json`, 'utf8'));
   const feeds = createTransitFeeds();
   const routing = { manifest, engineUrl: config.transitUrl, feeds, geocoder: createGeocoder({bounds:manifest.bounds,endpoint:config.geocoderUrl}) };
   journeyPlanner = createJourneyPlanner({ ...routing, luna });
-  meetingJourneyPlanner = meetingSearch ? createJourneyPlanner({ ...routing, luna: meetingLuna }) : journeyPlanner;
+  webJourneyPlanner = webLuna === luna ? journeyPlanner : createJourneyPlanner({ ...routing, luna: webLuna });
+  sipJourneyPlanner = sipLuna === webLuna ? webJourneyPlanner : createJourneyPlanner({ ...routing, luna: sipLuna });
   feedBridge = await startTransitFeedBridge(feeds);
 }
 const provider = config.voiceApi === 'live' ? createLiveProvider(config) : createRealtimeProvider(config);
 const textProvider = config.apiKey && createTextProvider(config);
-const sessions = createSessionService({ ...config, provider, textProvider, luna: meetingLuna, journeyPlanner: meetingJourneyPlanner });
+const sessions = createSessionService({ ...config, provider, textProvider, luna: webLuna, journeyPlanner: webJourneyPlanner });
 const phoneSessions = config.twilioVoice && createSessionService({ ...config, textProvider, luna, journeyPlanner });
 const sipProvider = config.liveSipSecret && createLiveProvider(config);
-const sipSessions = sipProvider && createSessionService({ ...config, provider: sipProvider, luna: meetingLuna, journeyPlanner: meetingJourneyPlanner });
+const sipSessions = sipProvider && createSessionService({ ...config, provider: sipProvider, luna: sipLuna, journeyPlanner: sipJourneyPlanner });
 const liveSip = sipSessions && createLiveSip({ sessions: sipSessions, provider: sipProvider, config });
-const knowledge = createKnowledgeService({ catalog, config: browserConfig, sipConfigured: Boolean(liveSip) });
-const app = createApp({ sessions, config: browserConfig, catalogKind: catalog.kind, catalogSummary: catalog.summary, knowledge, phoneSessions, liveSip });
+const knowledge = createKnowledgeService({ catalog, config: browserConfig, sipConfigured: Boolean(liveSip), channelGates });
+const app = createApp({ sessions, config: browserConfig, catalogKind: catalog.kind, catalogSummary: catalog.summary, knowledge, phoneSessions, liveSip, channelGates });
 const server = app.listen(config.port, '127.0.0.1', () => {
   console.log(`Ava First 72: http://localhost:${config.port}. Catalog: ${catalog.kind}.`);
   console.log(`Guest mode. Voice ${config.apiKey ? 'configured' : 'not configured'}. Transit ${config.transitEnabled ? 'configured' : 'disabled'}. Saving unavailable.`);

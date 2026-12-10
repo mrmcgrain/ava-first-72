@@ -16,7 +16,41 @@ function AccessStatus({ available, blocked = 'Gated' }) {
   return <Status enabled={available === true}>{available === null ? 'Unknown' : available ? 'Enabled' : blocked}</Status>;
 }
 
-function ChannelAccess({ snapshot }) {
+function ChannelAccess({ snapshot, onGateChange }) {
+  const [adminKey, setAdminKey] = useState('');
+  const [saving, setSaving] = useState(false);
+  const [message, setMessage] = useState('');
+  async function change(channel, key, enabled) {
+    setSaving(true);
+    setMessage('');
+    try {
+      const response = await fetch(`${import.meta.env.BASE_URL}api/knowledge/channel-gates`, {
+        method: 'PUT',
+        headers: { 'Content-Type': 'application/json', 'X-Ava-Admin-Key': adminKey },
+        body: JSON.stringify({ channel, key, enabled }),
+      });
+      if (!response.ok) throw new Error(response.status === 403 ? 'The administrator key was rejected.' : 'The change could not be saved.');
+      onGateChange();
+      setMessage('Saved. Refreshing access status.');
+    } catch (error) {
+      setMessage(error.message);
+    } finally {
+      setSaving(false);
+    }
+  }
+  function channelCell(channel, configured, row) {
+    const policy = snapshot.overrides?.[channel]?.[row.key] ?? row[channel === 'sip' ? 'sipPolicy' : 'webPolicy'];
+    const available = channel === 'sip' && 'sipAvailable' in row ? row.sipAvailable : row.available;
+    const count = channel === 'web' ? row.webCount : row.sipCount;
+    return <td>
+      <AccessStatus available={configured && policy !== false && available} blocked={!configured ? 'Unconfigured' : policy === false ? 'Gated' : row.blocked || (available === undefined ? 'Not offered' : 'Gated')}/>
+      {configured && available && count != null && <small> {number(count)} searchable</small>}
+      {snapshot.channel_controls && row.editable && <label className="channel-toggle">
+        <input type="checkbox" role="switch" aria-label={`${channel === 'web' ? 'Private web' : '480 phone'} ${row.label}`} checked={policy === true} disabled={!adminKey || saving} onChange={(event) => change(channel, row.key, event.target.checked)}/>
+        {policy === true ? 'On' : 'Off'}
+      </label>}
+    </td>;
+  }
   const { channels, fictional, gates, meetings, scope } = snapshot;
   const web = channels.web_configured;
   const sip = channels.sip_configured;
@@ -24,7 +58,7 @@ function ChannelAccess({ snapshot }) {
   const meetingRows = ['AA', 'NA'].map((program) => {
     const source = meetings.pilot_sources.find((entry) => entry.program === program);
     return {
-      key: program, label: `${program} meetings`, detail: `${number(source?.available ?? 0)} searchable schedules`,
+      key: program, editable: true, webPolicy: true, sipPolicy: true, label: `${program} meetings`, detail: `${number(source?.available ?? 0)} searchable schedules`,
       available: Boolean(source?.available), blocked: source?.status === 'stale' ? 'Refresh overdue' : 'Unavailable',
       instructions: 'On the hosted VPS, use the real 211 catalog and private Projects origin. Remove AVA_PHOENIX_MEETINGS=0 from /etc/ava-first-72/runtime.env if present and restart ava-first-72. For an overdue or missing snapshot, run “Refresh private Phoenix meetings” in GitHub Actions and wait for deployment.',
     };
@@ -36,12 +70,18 @@ function ChannelAccess({ snapshot }) {
       { key: 'routing', label: 'Walking and bus directions', available: route, blocked: 'Off', instructions: 'Configure the private OpenTripPlanner service and graph, set AVA_TRANSIT_ENABLED=1 in /etc/ava-first-72/runtime.env, and restart ava-first-72.' },
     ] },
     { label: 'Resource and contact gates', rows: gates.map((gate) => ({
-      key: gate.key, label: gate.label, available: gate.enabled,
-      detail: gate.stored === null ? '' : `${number(gate.available)} searchable · ${number(gate.stored)} stored`,
+      key: gate.key, label: gate.label, editable: true, available: gate.enabled,
+      webPolicy: gate.enabled, sipPolicy: gate.sip_enabled ?? gate.enabled,
+      sipAvailable: 'sip_enabled' in gate ? gate.sip_enabled : gate.enabled,
+      detail: gate.stored === null ? '' : snapshot.channel_controls
+        ? `${number(gate.stored)} stored`
+        : `${number(gate.available)} searchable · ${number(gate.stored)} stored`,
+      webCount: snapshot.channel_controls ? gate.available : undefined,
+      sipCount: gate.sip_available,
       command: !fictional && `npm run catalog:${gate.kind === 'contact' ? 'contact-gate' : 'gate'} -- ${gate.key} on`,
       instructions: fictional ? 'This instance uses practice data.' : gate.kind === 'contact'
         ? 'Use the Ava catalog administrator connection. Records on review hold stay excluded.'
-        : 'Review this category, then run with the Ava catalog administrator connection. The gate applies to both channels.',
+        : 'Review this category, then run with the Ava catalog administrator connection. Catalog defaults apply where an administrator has not set a channel override.',
     })) },
     { label: 'Outside the current release', rows: [
       { key: 'broader-meetings', label: 'Other meeting directories', instructions: 'Stored meeting imports outside the metro Phoenix AA and NA pilot need source review and a code rollout.' },
@@ -53,7 +93,12 @@ function ChannelAccess({ snapshot }) {
   ];
   return <section className="knowledge-card channel-access" aria-labelledby="channel-access-title">
     <div className="knowledge-card-heading"><h2 id="channel-access-title">Access by channel</h2></div>
-    <p className="knowledge-description">{fictional ? 'This instance uses fictional practice data. Check the hosted dashboard for live access.' : 'The private web app and 480 line share the catalog gates. Phone status reflects the server’s SIP configuration. A handset call verifies carrier routing and audio.'}</p>
+    <p className="knowledge-description">{fictional ? 'This instance uses fictional practice data. Check the hosted dashboard for live access.' : 'The private web app and 480 line inherit the catalog defaults until an administrator sets a channel override. Phone status reflects the server’s SIP configuration.'}</p>
+    {snapshot.channel_controls ? <div className="channel-admin">
+      <label htmlFor="channel-admin-key">Administrator key</label>
+      <input id="channel-admin-key" type="password" value={adminKey} onChange={(event) => setAdminKey(event.target.value)} autoComplete="off"/>
+      {message && <p role="status">{message}</p>}
+    </div> : !fictional && <p className="knowledge-description">Dashboard switches require administrator setup on the VPS.</p>}
     <div className="channel-access-table">
       <table>
         <thead><tr><th scope="col">Access</th><th scope="col">Private web <small>Voice and text</small></th><th scope="col">Phone <small>(480) 418-7739</small></th><th scope="col">How to enable</th></tr></thead>
@@ -61,8 +106,8 @@ function ChannelAccess({ snapshot }) {
           <tr className="channel-access-group"><th scope="rowgroup" colSpan={4}>{group.label}</th></tr>
           {group.rows.map((row) => <tr key={row.key}>
             <th scope="row">{row.label}{row.detail && <small>{row.detail}</small>}</th>
-            <td><AccessStatus available={web && row.available} blocked={!web ? 'Unconfigured' : row.blocked || (row.available === undefined ? 'Not offered' : 'Gated')}/></td>
-            <td><AccessStatus available={sip && row.available} blocked={!sip ? 'Unconfigured' : row.blocked || (row.available === undefined ? 'Not offered' : 'Gated')}/></td>
+            {channelCell('web', web, row)}
+            {channelCell('sip', sip, row)}
             <td><details><summary>{row.command ? 'Catalog admin' : 'Setup'}</summary><p>{row.instructions}</p>{row.command && <code>{row.command}</code>}</details></td>
           </tr>)}
         </tbody>)}
@@ -153,7 +198,7 @@ export default function KnowledgeScope({ visible, onSnapshot }) {
     {!snapshot && loading && <div className="knowledge-loading" role="status">Reading the catalog and current service gates…</div>}
     {!snapshot && !loading && <div className="knowledge-loading">The catalog status is unavailable. Refresh to try again.</div>}
     {snapshot && <>
-      <ChannelAccess snapshot={snapshot}/>
+      <ChannelAccess snapshot={snapshot} onGateChange={() => setRevision((n) => n + 1)}/>
       <div className="knowledge-metrics">
         <div className="knowledge-metric is-primary"><span>Available to Ava</span><strong>{number(snapshot.enabled_listing_count)}</strong><p>Listings in enabled services</p></div>
         <div className="knowledge-metric"><span>211 catalog stored</span><strong>{number(snapshot.catalog_summary.resource_count)}</strong><p>{snapshot.fictional ? 'Synthetic practice records' : 'Distinct downloaded listings'}</p></div>
