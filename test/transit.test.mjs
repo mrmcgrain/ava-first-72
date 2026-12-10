@@ -262,8 +262,15 @@ test('private meeting search hands only a selected, fresh occurrence to the bus 
 
 test('a named public Mesa reporting office routes from a specific origin without a second confirmation', async () => {
   for (const kind of ['probation_office', 'community_supervision_office']) {
-    const office = { ...resource, kind, city: 'Mesa', source: { kind: 'official_public_contact' } };
-    const s = setup({ luna: { resolveJourneyDestination: async () => office } });
+    const office = {
+      ...resource, kind, city: 'Mesa', address: '222 E Javelina Ave., Suite 100, Mesa, AZ 85210',
+      source: { kind: 'official_public_contact' },
+    };
+    const lookups = [];
+    const s = setup({
+      luna: { resolveJourneyDestination: async () => office },
+      geocoder: { locate: async (address) => { lookups.push(address); return location; } },
+    });
     const cityOnly = await s.planner.plan({ ...s.args, origin: 'Mesa, AZ' }, context());
     assert.equal(cityOnly.status, 'needs_clarification');
     assert.equal(s.calls.length, 0);
@@ -271,6 +278,7 @@ test('a named public Mesa reporting office routes from a specific origin without
     assert.equal(directions.status, 'planned');
     assert.equal(directions.resource.address, office.address);
     assert.equal(directions.resource.confirmation_required, false);
+    assert.deepEqual(lookups, [s.args.origin, '222 E Javelina Ave., Mesa, AZ 85210']);
     assert.equal(s.calls.length, 1);
   }
 });

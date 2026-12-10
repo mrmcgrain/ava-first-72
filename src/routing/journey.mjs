@@ -141,9 +141,13 @@ export function createJourneyPlanner({ luna, manifest, engineUrl, feeds, fetchIm
         // Sequential calls also preserve Nominatim's service-wide rate limit.
         origin = await geocoder.locate(args.origin, context.locations, {purpose:'origin'});
         if (origin.status !== 'matched') return { ...base, status:'needs_clarification',origin,reason:origin.reason };
+        // A suite is part of the spoken reporting address. The map indexes the street address.
+        const destinationAddress = publicReportingOffice
+          ? resource.address.replace(/,\s*(?:suite|ste\.?)\s+[\w-]+(?=,)/i, '')
+          : resource.address;
         destination = mesaAverhealth && withinBounds(MESA_AVERHEALTH, manifest.bounds)
           ? { status: 'matched', label: resource.address, lat: MESA_AVERHEALTH.lat, lon: MESA_AVERHEALTH.lon, source: 'Averhealth location directory map pin' }
-          : await geocoder.locate(resource.address, context.locations, {purpose:'destination'});
+          : await geocoder.locate(destinationAddress, context.locations, {purpose:'destination'});
         if (args.destination_entrance && destination.status === 'matched') {
           const entrance = await geocoder.locate(args.destination_entrance, context.locations, {purpose:'origin'});
           if (entrance.status !== 'matched' || Math.hypot((entrance.lat-destination.lat)*111000,(entrance.lon-destination.lon)*93000) > 750) return { ...base,status:'needs_clarification',reason:'The entrance could not be matched near the selected resource. Confirm the physical entrance with the provider; do not choose a different office.' };
