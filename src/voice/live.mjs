@@ -41,8 +41,15 @@ export function createLiveProvider({ apiKey, fetchImpl = fetch, setupTimeoutMs =
       body: JSON.stringify(body),
       signal: AbortSignal.timeout(setupTimeoutMs),
     });
+    if (!response.ok) {
+      const error = new PublicError(502, 'sip_decision_failed', 'OpenAI could not apply the SIP call decision.');
+      error.providerStatus = response.status;
+      const body = await response.json().catch(() => null);
+      const code = body?.error?.code;
+      if (typeof code === 'string' && /^[a-z][a-z_]{1,60}$/.test(code)) error.providerCode = code;
+      throw error;
+    }
     await response.body?.cancel().catch(() => {});
-    if (!response.ok) throw new PublicError(502, 'sip_decision_failed', 'OpenAI could not apply the SIP call decision.');
   }
 
   return Object.freeze({

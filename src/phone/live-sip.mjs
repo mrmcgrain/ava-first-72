@@ -165,8 +165,13 @@ export function createLiveSip({ sessions, provider, config, history, Socket = We
           if (closing) await sessions.end(session.id, session.token, 'voice');
           else attach(callId, session, record);
         } catch (error) {
-          record?.finish(error.code === 'session_limit' ? 'busy' : 'failed');
-          log.warn(error.code === 'session_limit' ? 'Ava Live SIP call limit reached.' : 'Ava Live SIP call could not start.');
+          let status = session ? 'attach_failed' : 'setup_failed';
+          if (error.code === 'session_limit') status = 'busy';
+          if (error.code === 'sip_decision_failed') {
+            status = ['provider', error.providerStatus, error.providerCode].filter(Boolean).join('_');
+          }
+          record?.finish(status);
+          log.warn('Ava Live SIP call could not start.', { status });
           if (session) await sessions.end(session.id, session.token, 'voice').catch(() => {});
           else await provider.rejectSip(callId, error.code === 'session_limit' ? 486 : 503).catch(() => {});
         }
