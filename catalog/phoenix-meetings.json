@@ -42,10 +42,10 @@
       "name": "Salt River Intergroup / Phoenix AA",
       "directory_url": "https://aaphoenix.org/meetings/",
       "attribution": "Salt River Intergroup — https://aaphoenix.org/meetings/",
-      "fetched_at": "2026-12-10T10:33:00.961Z",
+      "fetched_at": "2026-12-11T10:32:57.208Z",
       "luna_enabled": false,
       "status": "partial",
-      "normalized_count": 1890,
+      "normalized_count": 1889,
       "rejected_count": 2,
       "meetings": [
         {
@@ -10229,6 +10229,32 @@
           "timezone_resolution": null
         },
         {
+          "sourceMeetingId": "404070:1",
+          "fellowship": "AA",
+          "name": "Way Out West",
+          "dayOfWeek": 1,
+          "startTime": "18:00",
+          "endTime": "19:00",
+          "timezone": "America/Phoenix",
+          "format": "in_person",
+          "venueName": "Festival Foothills Elem.",
+          "address": "26252 W Desert Vista Blvd",
+          "city": "Buckeye",
+          "state": "AZ",
+          "postalCode": "85396",
+          "latitude": 33.666582,
+          "longitude": -112.6134399,
+          "onlineUrl": null,
+          "onlineNotes": null,
+          "characteristics": [
+            "discussion",
+            "open"
+          ],
+          "sourceUpdatedAt": "2026-12-11T01:01:06.000Z",
+          "timezone_assumption_note": null,
+          "timezone_resolution": null
+        },
+        {
           "sourceMeetingId": "403434:1",
           "fellowship": "AA",
           "name": "6pm Happy Hour",
@@ -11138,32 +11164,6 @@
             "open",
             "discussion",
             "women"
-          ],
-          "sourceUpdatedAt": "2024-11-28T08:35:14.000Z",
-          "timezone_assumption_note": null,
-          "timezone_resolution": null
-        },
-        {
-          "sourceMeetingId": "404070:1",
-          "fellowship": "AA",
-          "name": "Way Out West",
-          "dayOfWeek": 1,
-          "startTime": "19:00",
-          "endTime": null,
-          "timezone": "America/Phoenix",
-          "format": "in_person",
-          "venueName": "Festival Foothills Elem.",
-          "address": "26252 W Desert Vista Blvd",
-          "city": "Buckeye",
-          "state": "AZ",
-          "postalCode": "85396",
-          "latitude": 33.666582,
-          "longitude": -112.6134399,
-          "onlineUrl": null,
-          "onlineNotes": null,
-          "characteristics": [
-            "open",
-            "discussion"
           ],
           "sourceUpdatedAt": "2024-11-28T08:35:14.000Z",
           "timezone_assumption_note": null,
@@ -27165,11 +27165,11 @@
           "onlineUrl": null,
           "onlineNotes": null,
           "characteristics": [
-            "open",
             "discussion",
+            "open",
             "wheelchair_accessible"
           ],
-          "sourceUpdatedAt": "2024-11-28T08:35:14.000Z",
+          "sourceUpdatedAt": "2026-12-11T01:42:44.000Z",
           "timezone_assumption_note": null,
           "timezone_resolution": null
         },
@@ -27376,6 +27376,33 @@
             "open"
           ],
           "sourceUpdatedAt": "2025-11-05T00:45:06.000Z",
+          "timezone_assumption_note": null,
+          "timezone_resolution": null
+        },
+        {
+          "sourceMeetingId": "403664:3",
+          "fellowship": "AA",
+          "name": "Granite Reefers",
+          "dayOfWeek": 3,
+          "startTime": "19:15",
+          "endTime": "20:15",
+          "timezone": "America/Phoenix",
+          "format": "in_person",
+          "venueName": "St Maria Goretti Roman Catholic Church",
+          "address": "6261 N Granite Reef Rd",
+          "city": "Scottsdale",
+          "state": "AZ",
+          "postalCode": "85250",
+          "latitude": 33.5284872,
+          "longitude": -111.8997101,
+          "onlineUrl": null,
+          "onlineNotes": null,
+          "characteristics": [
+            "beginner",
+            "closed",
+            "discussion"
+          ],
+          "sourceUpdatedAt": "2026-12-11T00:52:27.000Z",
           "timezone_assumption_note": null,
           "timezone_resolution": null
         },
@@ -27791,33 +27818,6 @@
             "open"
           ],
           "sourceUpdatedAt": "2025-05-09T03:34:43.000Z",
-          "timezone_assumption_note": null,
-          "timezone_resolution": null
-        },
-        {
-          "sourceMeetingId": "403664:3",
-          "fellowship": "AA",
-          "name": "Granite Reefers",
-          "dayOfWeek": 3,
-          "startTime": "19:30",
-          "endTime": "20:30",
-          "timezone": "America/Phoenix",
-          "format": "in_person",
-          "venueName": "Valley Alano",
-          "address": "2310 N 56th St a",
-          "city": "Phoenix",
-          "state": "AZ",
-          "postalCode": "85008",
-          "latitude": 33.4737694,
-          "longitude": -111.9614015,
-          "onlineUrl": null,
-          "onlineNotes": null,
-          "characteristics": [
-            "beginner",
-            "closed",
-            "discussion"
-          ],
-          "sourceUpdatedAt": "2026-07-08T23:26:38.000Z",
           "timezone_assumption_note": null,
           "timezone_resolution": null
         },
@@ -31889,7 +31889,7 @@
             "step",
             "women"
           ],
-          "sourceUpdatedAt": "2026-12-05T00:45:01.000Z",
+          "sourceUpdatedAt": "2026-12-11T00:57:22.000Z",
           "timezone_assumption_note": null,
           "timezone_resolution": null
         },
@@ -34265,6 +34265,33 @@
           "timezone_resolution": null
         },
         {
+          "sourceMeetingId": "403553:4",
+          "fellowship": "AA",
+          "name": "Male Chauvinists",
+          "dayOfWeek": 4,
+          "startTime": "19:00",
+          "endTime": "20:00",
+          "timezone": "America/Phoenix",
+          "format": "in_person",
+          "venueName": "Shepherd of the Valley",
+          "address": "3039 W Cactus Rd",
+          "city": "Phoenix",
+          "state": "AZ",
+          "postalCode": "85029",
+          "latitude": 33.59546,
+          "longitude": -112.124774,
+          "onlineUrl": null,
+          "onlineNotes": null,
+          "characteristics": [
+            "closed",
+            "discussion",
+            "men"
+          ],
+          "sourceUpdatedAt": "2026-12-11T01:44:14.000Z",
+          "timezone_assumption_note": null,
+          "timezone_resolution": null
+        },
+        {
           "sourceMeetingId": "405632:4",
           "fellowship": "AA",
           "name": "S.O.S. Serious Over Sobriety",
@@ -35071,33 +35098,6 @@
             "open",
             "beginner",
             "discussion"
-          ],
-          "sourceUpdatedAt": "2024-11-28T08:35:14.000Z",
-          "timezone_assumption_note": null,
-          "timezone_resolution": null
-        },
-        {
-          "sourceMeetingId": "403553:4",
-          "fellowship": "AA",
-          "name": "Male Chauvinists",
-          "dayOfWeek": 4,
-          "startTime": "19:30",
-          "endTime": null,
-          "timezone": "America/Phoenix",
-          "format": "in_person",
-          "venueName": "Shepherd of the Valley",
-          "address": "3039 W Cactus Rd",
-          "city": "Phoenix",
-          "state": "AZ",
-          "postalCode": "85029",
-          "latitude": 33.59546,
-          "longitude": -112.124774,
-          "onlineUrl": null,
-          "onlineNotes": null,
-          "characteristics": [
-            "closed",
-            "discussion",
-            "men"
           ],
           "sourceUpdatedAt": "2024-11-28T08:35:14.000Z",
           "timezone_assumption_note": null,
@@ -38745,32 +38745,6 @@
           "postalCode": "85253",
           "latitude": 33.5814703,
           "longitude": -111.9241353,
-          "onlineUrl": null,
-          "onlineNotes": null,
-          "characteristics": [
-            "open",
-            "discussion"
-          ],
-          "sourceUpdatedAt": "2024-11-28T08:35:14.000Z",
-          "timezone_assumption_note": null,
-          "timezone_resolution": null
-        },
-        {
-          "sourceMeetingId": "404776:5",
-          "fellowship": "AA",
-          "name": "Read This Book",
-          "dayOfWeek": 5,
-          "startTime": "16:00",
-          "endTime": null,
-          "timezone": "America/Phoenix",
-          "format": "in_person",
-          "venueName": "Nu Hope Alano",
-          "address": "12313 NW Grand Ave",
-          "city": "El Mirage",
-          "state": "AZ",
-          "postalCode": "85335",
-          "latitude": 33.618375,
-          "longitude": -112.3247213,
           "onlineUrl": null,
           "onlineNotes": null,
           "characteristics": [
@@ -49175,7 +49149,7 @@
       "name": "Arizona Region of Narcotics Anonymous",
       "directory_url": "https://arizona-na.org/meetings/metro-phoenix-area-meetings/",
       "attribution": "Arizona Region of Narcotics Anonymous — https://arizona-na.org/meetings/full-arizona-regional-meeting-finder/",
-      "fetched_at": "2026-12-10T10:33:01.280Z",
+      "fetched_at": "2026-12-11T10:32:57.238Z",
       "luna_enabled": false,
       "status": "success",
       "normalized_count": 473,
