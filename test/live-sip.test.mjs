@@ -13,13 +13,18 @@ import { createLiveProvider } from '../src/voice/live.mjs';
 import { createSessionService } from '../src/voice/sessions.mjs';
 import { createLiveSip, LIVE_SIP_PATH } from '../src/phone/live-sip.mjs';
 
-test('signed inbound GPT-Live SIP selects marin and runs meal and AA/NA searches over one sideband', async (t) => {
+for (const smsEnabled of [false, true]) test(`signed inbound GPT-Live SIP runs meal and AA/NA searches with SMS ${smsEnabled ? 'enabled' : 'disabled'}`, async (t) => {
   const key = Buffer.alloc(32, 7);
   const config = readConfig({
     OPENAI_API_KEY: 'test-only',
     AVA_OPENAI_LIVE_SIP_WEBHOOK_SECRET: 'whsec_' + key.toString('base64'),
     AVA_PUBLIC_ORIGIN: 'https://ava.example',
     CATALOG_BACKEND: '211-postgres',
+    AVA_SUMMARY_SMS_ENABLED: smsEnabled ? '1' : '0',
+    AVA_SMS_CAMPAIGN_APPROVED: '1',
+    AVA_TWILIO_ACCOUNT_SID: 'AC' + 'a'.repeat(32),
+    AVA_TWILIO_AUTH_TOKEN: 'b'.repeat(32),
+    AVA_SMS_MESSAGING_SERVICE_SID: 'MG' + 'c'.repeat(32),
   });
   const source = await read211File();
   const snapshot = { ...source, gates: gateDefinitions.map((gate) => ({ ...gate, enabled: gate.key === 'meals' })), resource_gates: gateAssignments(source) };
@@ -53,6 +58,7 @@ test('signed inbound GPT-Live SIP selects marin and runs meal and AA/NA searches
     close() { this.emit('close'); }
   }
   const logs = [];
+  const sentSms = [];
   const captured = [];
   const history = { start: () => ({
     active() {},
@@ -61,6 +67,7 @@ test('signed inbound GPT-Live SIP selects marin and runs meal and AA/NA searches
   }) };
   const liveSip = createLiveSip({
     config, provider, sessions, Socket, history,
+    sendSms: async (...message) => { sentSms.push(message); return true; },
     log: { info: (...entry) => logs.push(entry), warn: (...entry) => logs.push(entry) },
   });
   const server = createApp({ config, liveSip }).listen(0, '127.0.0.1');
@@ -99,7 +106,7 @@ test('signed inbound GPT-Live SIP selects marin and runs meal and AA/NA searches
   assert.deepEqual(setup.audio, { output: { voice: 'marin' } });
   assert.equal(setup.store, false);
   assert.match(setup.input[0].content[0].text, /Hi, this is Ava First 72/);
-  assert.deepEqual(setup.delegation.responses.tools.map((tool) => tool.name), ['luna_search_resources']);
+  assert.deepEqual(setup.delegation.responses.tools.map((tool) => tool.name), ['luna_search_resources', ...(smsEnabled ? ['ava_prepare_summary_sms', 'ava_finish_summary_sms'] : [])]);
   assert.equal(socket.url, `wss://api.openai.com/v1/live/sessions/${callId}/attach`);
   assert.equal(socket.options.headers.Authorization, 'Bearer test-only');
   assert.deepEqual(socket.sent, []); // Attaching does not start or overwrite the SIP conversation.
@@ -126,6 +133,26 @@ test('signed inbound GPT-Live SIP selects marin and runs meal and AA/NA searches
   assert.equal(findings.fictional, false);
   assert.equal(findings.candidates[0].id, 'R0592');
   assert.ok(findings.sources.length);
+  if (smsEnabled) {
+    const runTool = async (name, args) => {
+      const call_id = `call_${socket.sent.length}`;
+      const output = once(socket, 'sent');
+      nested({ type: 'response.output_item.done', item: {
+        type: 'function_call', call_id, name, arguments: JSON.stringify(args),
+      } });
+      nested({ type: 'response.completed' });
+      const [event] = await output;
+      return JSON.parse(event.item.output);
+    };
+    const offer = await runTool('ava_prepare_summary_sms', { mobile: '4805550123', resource_id: 'R0592' });
+    assert.equal(offer.status, 'awaiting_explicit_yes');
+    assert.equal(sentSms.length, 0);
+    const outcome = await runTool('ava_finish_summary_sms', { consent_id: offer.consent_id, answer: 'yes' });
+    assert.equal(outcome.status, 'queued');
+    assert.equal(sentSms.length, 1);
+    assert.equal(sentSms[0][0], '+14805550123');
+    assert.match(sentSms[0][1], /Andr[eé] House/i);
+  }
   for (const fellowship of ['AA', 'NA']) {
     const callId = `call_${fellowship}`;
     const response = new Promise((resolve) => socket.once('sent', resolve));

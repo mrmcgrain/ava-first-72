@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Add a one-time resource text for Live SIP callers who confirm their mobile number and give separate spoken consent. The feature requires an approved Twilio Messaging Service and explicit runtime activation.
+
 - Open the private emergency shelter pilot with provider-reviewed Phoenix and Mesa referrals.
 - Give the published probation and parole office address first. Plan from a supplied public starting point without repeating location confirmation for a named Phoenix or Mesa office.
 - Add administrator-controlled category overrides for private web and inbound SIP, with independent persisted switches.

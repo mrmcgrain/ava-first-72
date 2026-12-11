@@ -2,6 +2,8 @@ import { createHmac, timingSafeEqual } from 'node:crypto';
 import WebSocket from 'ws';
 import { validLiveId } from '../voice/live.mjs';
 
+import { createSummarySms, createSummarySmsFlow, smsTools } from './summary-sms.mjs';
+
 export const LIVE_SIP_PATH = '/api/openai/live-sip';
 const webhookWindowMs = 300_000;
 
@@ -20,7 +22,8 @@ function webhookIsValid(body, request, key, now) {
   });
 }
 
-export function createLiveSip({ sessions, provider, config, history, Socket = WebSocket, now = Date.now, log = console }) {
+export function createLiveSip({ sessions, provider, config, history, Socket = WebSocket, now = Date.now, log = console,
+  sendSms = config.summarySms && createSummarySms(config.summarySms) }) {
   const signingKey = Buffer.from(config.liveSipSecret.slice('whsec_'.length), 'base64');
   const seen = new Map();
   const active = new Map();
@@ -32,6 +35,7 @@ export function createLiveSip({ sessions, provider, config, history, Socket = We
       handshakeTimeout: 8000,
       maxPayload: 1024 * 1024,
     });
+    const sms = config.summarySms && createSummarySmsFlow(sendSms, log);
     const calls = new Map();
     const seenTools = new Set();
     let continuing = false;
@@ -41,6 +45,7 @@ export function createLiveSip({ sessions, provider, config, history, Socket = We
       if (!active.delete(callId)) return;
       clearTimeout(expiry);
       record?.finish(state);
+      sms?.close();
       calls.clear();
       seenTools.clear();
       socket.close();
@@ -60,7 +65,14 @@ export function createLiveSip({ sessions, provider, config, history, Socket = We
       try {
         const results = await Promise.all(pending.map(async (call) => {
           try {
+            if (sms && smsTools.some((tool) => tool.name === call.name)) {
+              if (pending.length !== 1) return { status: 'unavailable' };
+              let args;
+              try { args = JSON.parse(call.arguments); } catch { return { status: 'invalid_arguments' }; }
+              return await sms.execute(call.name, args);
+            }
             const { output } = await sessions.execute(session.id, session.token, call);
+            if (call.name === 'luna_search_resources') sms?.updateFindings(output);
             const outcome = {
               partial: 'results',
               no_match: 'no_match',

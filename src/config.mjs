@@ -1,5 +1,6 @@
 import { readFileSync } from 'node:fs';
 import { parseEnv } from 'node:util';
+import { readSummarySmsConfig } from './phone/summary-sms.mjs';
 import { readTwilioVoiceConfig } from './phone/twilio.mjs';
 
 export function readConfig(env = process.env) {
@@ -48,6 +49,7 @@ export function readConfig(env = process.env) {
     debugAdminToken,
     apiKey,
     liveSipSecret,
+    summarySms: readSummarySmsConfig(env, { liveSipSecret, catalogBackend }),
     port,
     voiceApi,
     model: voiceApi === 'live' ? env.OPENAI_LIVE_MODEL || 'gpt-live-1.1' : env.OPENAI_REALTIME_MODEL || 'gpt-realtime-2.1',

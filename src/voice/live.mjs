@@ -1,4 +1,5 @@
 import { PublicError } from './realtime.mjs';
+import { smsInstructions, smsTools } from '../phone/summary-sms.mjs';
 import { searchTool } from './tools.mjs';
 import { journeyTool } from '../routing/contracts.mjs';
 import { GREETING } from './prompt.mjs';
@@ -87,6 +88,18 @@ export function createLiveProvider({ apiKey, fetchImpl = fetch, setupTimeoutMs =
           'What can I help you find today?',
       }, safetyId);
       session.instructions = session.instructions.replace('browser test', 'phone pilot');
+      if (config.summarySms) {
+        session.instructions = session.instructions.replace('book appointments, text, call or transfer',
+          'book appointments, place calls or transfer');
+        session.instructions += `
+${smsInstructions}`;
+        session.delegation.responses.instructions = session.delegation.responses.instructions
+          .replace('appointment booking, SMS and phone transfers are unavailable',
+            'appointment booking and phone transfers are unavailable');
+        session.delegation.responses.instructions += `
+${smsInstructions} Return the disclosure verbatim and relay the tool outcome accurately.`;
+        session.delegation.responses.tools.push(...smsTools.map((tool) => ({ ...tool, strict: false })));
+      }
       await sipDecision('accept', callId, { session: { ...session, type: 'live' } });
       return { callId, protocol: 'live' };
     },
