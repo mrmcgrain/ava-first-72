@@ -113,7 +113,7 @@ export function createKnowledgeService({ catalog, config, sipConfigured = false,
       return {
         checked_at: now(), instance: config.publicOrigin ? 'hosted' : 'local', fictional: snapshot.fictional,
         channel_controls: Boolean(channelGates), overrides: channelGates?.current(),
-        channels: { web_configured: Boolean(config.apiKey), sip_configured: sipConfigured },
+        channels: { web_configured: Boolean(config.apiKey), sip_configured: sipConfigured, sip_sms: Boolean(sipConfigured && config.summarySms) },
         catalog_summary: summary, enabled_listing_count: catalog.contactInventory && !contactsKnown ? null : access.allowed.size + allowedContacts.length, gates,
         meetings: { status: meetings.status, stored: meetings.status === 'available' ? sources.reduce((sum,s) => sum+s.stored,0) : null, available: pilotAvailable, search_enabled: pilotAvailable > 0, sources, pilot_sources: pilotSources },
         public_contacts: {

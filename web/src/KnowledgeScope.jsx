@@ -43,7 +43,7 @@ function ChannelAccess({ snapshot, onGateChange }) {
     const available = channel === 'sip' && 'sipAvailable' in row ? row.sipAvailable : row.available;
     const count = channel === 'web' ? row.webCount : row.sipCount;
     return <td>
-      <AccessStatus available={configured && policy !== false && available} blocked={!configured ? 'Unconfigured' : policy === false ? 'Gated' : row.blocked || (available === undefined ? 'Not offered' : 'Gated')}/>
+      <AccessStatus available={configured && policy !== false && available} blocked={!configured ? 'Unconfigured' : policy === false ? 'Gated' : row.blocked || (available === undefined ? 'Not offered' : row.key === 'sms' ? 'Off' : 'Gated')}/>
       {configured && available && count != null && <small> {number(count)} searchable</small>}
       {snapshot.channel_controls && row.editable && <label className="channel-toggle">
         <input type="checkbox" role="switch" aria-label={`${channel === 'web' ? 'Private web' : '480 phone'} ${row.label}`} checked={policy === true} disabled={!adminKey || saving} onChange={(event) => change(channel, row.key, event.target.checked)}/>
@@ -67,6 +67,7 @@ function ChannelAccess({ snapshot, onGateChange }) {
     { label: 'Conversation and tools', rows: [
       { key: 'conversation', label: 'Conversation', available: true, instructions: 'Web: configure provider access on the VPS. Phone: point the Twilio 480 number at Ava’s secure SIP trunk and configure the signed OpenAI Live webhook. Verify with a handset call.' },
       ...meetingRows,
+      { key: 'sms', label: 'One-time resource SMS', sipAvailable: channels.sip_sms === true, instructions: 'Phone only. Verify the Twilio campaign and sender pool, then activate summary SMS on the VPS. Test with a caller who confirms their mobile number and explicitly agrees to one text.' },
       { key: 'routing', label: 'Walking and bus directions', available: route, blocked: 'Off', instructions: 'Configure the private OpenTripPlanner service and graph, set AVA_TRANSIT_ENABLED=1 in /etc/ava-first-72/runtime.env, and restart ava-first-72.' },
     ] },
     { label: 'Resource and contact gates', rows: gates.map((gate) => ({
@@ -85,7 +86,6 @@ function ChannelAccess({ snapshot, onGateChange }) {
     })) },
     { label: 'Outside the current release', rows: [
       { key: 'broader-meetings', label: 'Other meeting directories', instructions: 'Stored meeting imports outside the metro Phoenix AA and NA pilot need source review and a code rollout.' },
-      { key: 'sms', label: 'SMS delivery', instructions: 'Requires an approved Twilio campaign and deployment of the SMS consent and delivery flow.' },
       { key: 'transfers', label: 'Outbound calls and transfers', instructions: 'Requires a feature rollout.' },
       { key: 'plans', label: 'Combined itineraries and saved history', instructions: 'Requires a feature rollout.' },
       { key: 'location', label: 'Automatic device location', instructions: 'Requires a feature rollout. Ava currently uses a city, ZIP or landmark supplied by the caller.' },

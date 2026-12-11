@@ -24,7 +24,7 @@ function setup() {
 
 test('knowledge overview separates enabled data, stored categories, meeting summaries and feature scope',async()=>{
   const {knowledge}=setup();const result=await knowledge.overview();
-  assert.deepEqual(result.channels, { web_configured: true, sip_configured: false });
+  assert.deepEqual(result.channels, { web_configured: true, sip_configured: false, sip_sms: false });
   assert.equal(result.catalog_summary.resource_count,712);assert.equal(result.catalog_summary.enabled_resource_count,127);
   assert.deepEqual(result.scope.service_labels,['Meals']);assert.equal(result.meetings.stored,2955);assert.equal(result.meetings.available,0);
   assert.equal(result.meetings.search_enabled,false);assert.equal(result.gates.find((g)=>g.key==='food').available,0);
@@ -37,7 +37,7 @@ test('knowledge overview separates enabled data, stored categories, meeting summ
 test('knowledge reports the active SIP handler independently of catalog gates', async () => {
   const { catalog } = setup();
   const result = await createKnowledgeService({ catalog, config, sipConfigured: true }).overview();
-  assert.deepEqual(result.channels, { web_configured: true, sip_configured: true });
+  assert.deepEqual(result.channels, { web_configured: true, sip_configured: true, sip_sms: false });
   assert.equal(result.gates.find((gate) => gate.key === 'rent').enabled, false);
   assert.equal(result.gates.find((gate) => gate.key === 'state-parole').kind, 'contact');
 });
