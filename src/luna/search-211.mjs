@@ -1,5 +1,5 @@
 import { gateDefinitions, resourceAccess, review211Resource } from '../resources/211-policy.mjs';
-const normalize = (s = '') => String(s || '').normalize('NFKD').toLowerCase().replace(/[^\p{L}\p{N}]+/gu, ' ').trim();
+const normalize = (s = '') => String(s || '').normalize('NFKD').replace(/\p{M}/gu, '').toLowerCase().replace(/[^\p{L}\p{N}]+/gu, ' ').trim();
 const contains = (text, phrase) => Boolean(phrase) && ` ${text} `.includes(` ${phrase} `);
 const ignored = new Set(['i','a','an','the','need','needs','help','with','for','to','in','near','me','my','please','some','at','and','of','can','get','find','would','like','am','im','today']);
 const tokens = (s) => normalize(s).split(' ').filter((w) => w && !ignored.has(w));
@@ -22,6 +22,18 @@ const topics = {
   support: /\b(hopi|native|prevention|peer|wellness|sobriety|community support)\b/,
 };
 
+function ageRequirement(record) {
+  const eligibility = record.eligibility_text || '';
+  const minimums = [...eligibility.matchAll(/\b(\d{2,3})\s*(?:\+|(?:years?(?: of age| old)?\s*)?(?:and|or)\s+(?:older|over|up)\b)/gi)]
+    .map((match) => Number(match[1]))
+    .filter((age) => age >= 50);
+  if (minimums.length) return Math.min(...minimums);
+  const senior = /\b(?:seniors?|older adults?)\b/i.test(eligibility)
+    || /\b(?:senior (?:center|services|help line|program)|aging seniors)\b/i.test(record.name);
+  // Without a published minimum, age alone cannot establish this screening.
+  return senior ? Infinity : undefined;
+}
+
 export async function search211({ snapshot, request, routePlanner, at, destinationLookup = false }) {
   const exportsById = new Map(snapshot.exports.map((e) => [e.id, e]));
   const memberships = new Map(snapshot.resources.map((r) => [r.id, []]));
@@ -35,6 +47,19 @@ export async function search211({ snapshot, request, routePlanner, at, destinati
     const gates = matched.filter((g) => enabled.has(g.key)).map((g) => g.key);
     return { need, normalized, words: tokens(need), gates, blocked: matched.length > 0 && gates.length === 0, categories: [...new Set(matched.filter((g) => enabled.has(g.key)).flatMap((g) => g.exports))] };
   });
+  const names = new Map(snapshot.resources.map((record) => [record.id, normalize(record.name)]));
+  const namedIds = new Set();
+  for (const search of searches) {
+    const isCategory = gateDefinitions.some((gate) =>
+      [gate.key, gate.label, ...gate.aliases].some((term) => normalize(term) === search.normalized));
+    for (const [id, name] of names) {
+      if (normalize(id) === search.normalized
+        || (!isCategory && (name === search.normalized
+          || (search.words.length > 1 && contains(name, search.normalized))))) {
+        namedIds.add(id);
+      }
+    }
+  }
   const localities = new Map(snapshot.resources.map((record) => [record.id, addressLocality(record.address)]));
   const origin = request.origin.confidence === 'caller_reported' ? normalize(request.origin.description) : '';
   const originZip = origin.split(' ').find((word) => /^\d{5}$/.test(word));
@@ -48,9 +73,14 @@ export async function search211({ snapshot, request, routePlanner, at, destinati
   const matchedNeeds = new Set();
   const ranked = [];
   for (const original of snapshot.resources) {
-    if (!allowed.has(original.id)) continue;
+    if (!allowed.has(original.id) || original.id === request.alternative_to) continue;
     const record = review211Resource(original, allowed.get(original.id));
     const review = record.provider_review;
+    if (!destinationLookup) {
+      if (namedIds.size && !namedIds.has(record.id)) continue;
+      const minimumAge = ageRequirement(record);
+      if (minimumAge !== undefined && !(request.constraints.age >= minimumAge)) continue;
+    }
     const groups = [...new Set(memberships.get(record.id).map((m) => m.export_id))];
     const name = normalize(record.name);
     const content = normalize([record.name, record.description, record.eligibility_text, record.intake_text].join(' '));
@@ -64,7 +94,7 @@ export async function search211({ snapshot, request, routePlanner, at, destinati
       const categoryMatch = search.gates.some((key) => allowed.get(record.id).has(key));
       if (search.gates.includes('shelter') && !allowed.get(record.id).has('shelter')) continue;
       const textMatch = search.gates.length > 0 && search.words.length > 0 && search.words.every((w) => contains(content, w));
-      const nameLookup = search.words.length > 1 && contains(name, search.normalized);
+      const nameLookup = name === search.normalized || search.words.length > 1 && contains(name, search.normalized);
       if (!exactId && !categoryMatch && !textMatch && !nameLookup) continue;
       if (review && !destinationLookup && !exactId && !nameLookup && review.topic !== 'general'
         && !topics[review.topic]?.test(search.normalized)) continue;

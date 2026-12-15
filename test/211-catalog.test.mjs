@@ -62,7 +62,7 @@ test('Phoenix meal lookup does not treat Arizona Avenue in Yuma as a local addre
     ...input(needs), origin: { description, confidence: 'caller_reported' },
   });
   const phoenix = await search(['André House', 'meals'], 'Phoenix, Arizona');
-  assert.equal(phoenix.candidates[0].id, 'R0592');
+  assert.deepEqual(phoenix.candidates.map(({ id }) => id), ['R0592']);
   assert(phoenix.candidates.every((candidate) => candidate.address.includes(', Phoenix,')));
   assert(!phoenix.sources.some((source) => source.record_id === 'R0023'));
   assert.notEqual(phoenix.alternate_call_first?.record_id, 'R0023');
@@ -76,6 +76,21 @@ test('Phoenix meal lookup does not treat Arizona Avenue in Yuma as a local addre
   assert.deepEqual((await search(['R0023'], 'Phoenix')).candidates, []);
   assert.deepEqual((await search(['André House'], 'unknown')).candidates, []);
   assert.equal((await luna.resolveJourneyDestination('R0592'))?.id, 'R0592');
+});
+
+test('named meal lookup and requested alternatives screen senior listings by reported age', async () => {
+  const luna = service(['meals']);
+  const search = (needs, age, alternative_to) => luna.searchResources({
+    ...input(needs), constraints: age === undefined ? {} : { age }, alternative_to,
+  });
+  assert.deepEqual((await search(['André House', 'meals'])).candidates.map(({ id }) => id), ['R0592']);
+  const alternatives = await search(['meals'], undefined, 'R0592');
+  assert(alternatives.candidates.length > 0);
+  assert(alternatives.candidates.every(({ id, name, eligibility_text }) =>
+    id !== 'R0592' && !/senior|older adult|age (55|60|65) and older/i.test(name + ' ' + eligibility_text)));
+  assert.deepEqual((await search(['Adam Diaz Senior Center', 'meals'])).candidates, []);
+  assert.deepEqual((await search(['Adam Diaz Senior Center'], 59)).candidates, []);
+  assert.deepEqual((await search(['Adam Diaz Senior Center'], 60)).candidates.map(({ id }) => id), ['R0222']);
 });
 
 test('real-catalog voice configuration uses source attribution, live time and gate rules',()=>{

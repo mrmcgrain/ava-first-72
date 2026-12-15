@@ -4,6 +4,7 @@ import { journeyRequestSchema } from '../routing/contracts.mjs';
 const text = z.string().trim().min(1).max(160);
 export const searchRequestSchema = z.object({
   needs: z.array(text).min(1).max(8),
+  alternative_to: text.optional().describe('Previously returned record ID to exclude when the caller explicitly asks for another option.'),
   origin: z.object({
     description: text,
     confidence: z.enum(['caller_reported', 'unknown']),
