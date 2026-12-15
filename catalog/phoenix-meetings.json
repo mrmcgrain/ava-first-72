@@ -42,7 +42,7 @@
       "name": "Salt River Intergroup / Phoenix AA",
       "directory_url": "https://aaphoenix.org/meetings/",
       "attribution": "Salt River Intergroup — https://aaphoenix.org/meetings/",
-      "fetched_at": "2026-12-14T10:32:54.498Z",
+      "fetched_at": "2026-12-15T10:32:33.619Z",
       "luna_enabled": false,
       "status": "partial",
       "normalized_count": 1889,
@@ -14133,32 +14133,6 @@
           "timezone_resolution": null
         },
         {
-          "sourceMeetingId": "405266:2",
-          "fellowship": "AA",
-          "name": "The Page A Day Group",
-          "dayOfWeek": 2,
-          "startTime": "06:45",
-          "endTime": null,
-          "timezone": "America/Phoenix",
-          "format": "hybrid",
-          "venueName": "Sun Valley Community Church",
-          "address": "456 E Ray Rd",
-          "city": "Gilbert",
-          "state": "AZ",
-          "postalCode": "85296",
-          "latitude": 33.3219584,
-          "longitude": -111.7811223,
-          "onlineUrl": null,
-          "onlineNotes": null,
-          "characteristics": [
-            "beginner",
-            "closed"
-          ],
-          "sourceUpdatedAt": "2020-12-16T05:38:21.000Z",
-          "timezone_assumption_note": null,
-          "timezone_resolution": null
-        },
-        {
           "sourceMeetingId": "405265:2",
           "fellowship": "AA",
           "name": "The Page A Day Group",
@@ -14181,6 +14155,32 @@
             "closed"
           ],
           "sourceUpdatedAt": "2021-07-08T05:15:55.000Z",
+          "timezone_assumption_note": null,
+          "timezone_resolution": null
+        },
+        {
+          "sourceMeetingId": "405266:2",
+          "fellowship": "AA",
+          "name": "The Page A Day Group",
+          "dayOfWeek": 2,
+          "startTime": "06:45",
+          "endTime": null,
+          "timezone": "America/Phoenix",
+          "format": "hybrid",
+          "venueName": "Sun Valley Community Church",
+          "address": "456 E Ray Rd",
+          "city": "Gilbert",
+          "state": "AZ",
+          "postalCode": "85296",
+          "latitude": 33.3219584,
+          "longitude": -111.7811223,
+          "onlineUrl": null,
+          "onlineNotes": null,
+          "characteristics": [
+            "beginner",
+            "closed"
+          ],
+          "sourceUpdatedAt": "2020-12-16T05:38:21.000Z",
           "timezone_assumption_note": null,
           "timezone_resolution": null
         },
@@ -17435,31 +17435,6 @@
           "timezone_resolution": null
         },
         {
-          "sourceMeetingId": "405329:2",
-          "fellowship": "AA",
-          "name": "Path Less Traveled Group",
-          "dayOfWeek": 2,
-          "startTime": "18:00",
-          "endTime": "19:00",
-          "timezone": "America/Phoenix",
-          "format": "in_person",
-          "venueName": "American Legion Community Center",
-          "address": "5764 E Hunt Hwy",
-          "city": "Florence",
-          "state": "AZ",
-          "postalCode": "85132",
-          "latitude": 33.0972734,
-          "longitude": -111.5042054,
-          "onlineUrl": null,
-          "onlineNotes": null,
-          "characteristics": [
-            "open"
-          ],
-          "sourceUpdatedAt": "2023-08-27T00:00:15.000Z",
-          "timezone_assumption_note": null,
-          "timezone_resolution": null
-        },
-        {
           "sourceMeetingId": "403518:2",
           "fellowship": "AA",
           "name": "Down Under Big Book",
@@ -17798,6 +17773,31 @@
             "lgbtq"
           ],
           "sourceUpdatedAt": "2024-11-28T08:35:14.000Z",
+          "timezone_assumption_note": null,
+          "timezone_resolution": null
+        },
+        {
+          "sourceMeetingId": "405329:2",
+          "fellowship": "AA",
+          "name": "Path Less Traveled Group",
+          "dayOfWeek": 2,
+          "startTime": "18:00",
+          "endTime": "19:00",
+          "timezone": "America/Phoenix",
+          "format": "in_person",
+          "venueName": "San Tan Valley Vet Center",
+          "address": "5764 E Hunt Hwy",
+          "city": "Florence",
+          "state": "AZ",
+          "postalCode": "85132",
+          "latitude": 33.0972734,
+          "longitude": -111.5042054,
+          "onlineUrl": null,
+          "onlineNotes": null,
+          "characteristics": [
+            "open"
+          ],
+          "sourceUpdatedAt": "2023-08-27T07:00:15.000Z",
           "timezone_assumption_note": null,
           "timezone_resolution": null
         },
@@ -21334,32 +21334,6 @@
           "timezone_resolution": null
         },
         {
-          "sourceMeetingId": "405404:3",
-          "fellowship": "AA",
-          "name": "The Page A Day Group",
-          "dayOfWeek": 3,
-          "startTime": "06:45",
-          "endTime": "07:45",
-          "timezone": "America/Phoenix",
-          "format": "in_person",
-          "venueName": "Sun Valley Community Church",
-          "address": "456 E Ray Rd",
-          "city": "Gilbert",
-          "state": "AZ",
-          "postalCode": "85296",
-          "latitude": 33.3219584,
-          "longitude": -111.7811223,
-          "onlineUrl": null,
-          "onlineNotes": null,
-          "characteristics": [
-            "beginner",
-            "closed"
-          ],
-          "sourceUpdatedAt": "2021-07-08T05:16:44.000Z",
-          "timezone_assumption_note": null,
-          "timezone_resolution": null
-        },
-        {
           "sourceMeetingId": "405403:3",
           "fellowship": "AA",
           "name": "The Page A Day Group",
@@ -21382,6 +21356,32 @@
             "closed"
           ],
           "sourceUpdatedAt": "2020-12-16T05:39:19.000Z",
+          "timezone_assumption_note": null,
+          "timezone_resolution": null
+        },
+        {
+          "sourceMeetingId": "405404:3",
+          "fellowship": "AA",
+          "name": "The Page A Day Group",
+          "dayOfWeek": 3,
+          "startTime": "06:45",
+          "endTime": "07:45",
+          "timezone": "America/Phoenix",
+          "format": "in_person",
+          "venueName": "Sun Valley Community Church",
+          "address": "456 E Ray Rd",
+          "city": "Gilbert",
+          "state": "AZ",
+          "postalCode": "85296",
+          "latitude": 33.3219584,
+          "longitude": -111.7811223,
+          "onlineUrl": null,
+          "onlineNotes": null,
+          "characteristics": [
+            "beginner",
+            "closed"
+          ],
+          "sourceUpdatedAt": "2021-07-08T05:16:44.000Z",
           "timezone_assumption_note": null,
           "timezone_resolution": null
         },
@@ -24921,57 +24921,6 @@
           "timezone_resolution": null
         },
         {
-          "sourceMeetingId": "405473:3",
-          "fellowship": "AA",
-          "name": "Path Less Traveled Group",
-          "dayOfWeek": 3,
-          "startTime": "18:00",
-          "endTime": "19:00",
-          "timezone": "America/Phoenix",
-          "format": "in_person",
-          "venueName": "American Legion Community Center",
-          "address": "5764 E Hunt Hwy",
-          "city": "Florence",
-          "state": "AZ",
-          "postalCode": "85132",
-          "latitude": 33.0972734,
-          "longitude": -111.5042054,
-          "onlineUrl": null,
-          "onlineNotes": null,
-          "characteristics": [
-            "open"
-          ],
-          "sourceUpdatedAt": "2023-07-04T01:55:11.000Z",
-          "timezone_assumption_note": null,
-          "timezone_resolution": null
-        },
-        {
-          "sourceMeetingId": "405472:3",
-          "fellowship": "AA",
-          "name": "Path Less Traveled Group",
-          "dayOfWeek": 3,
-          "startTime": "18:00",
-          "endTime": "19:00",
-          "timezone": "America/Phoenix",
-          "format": "in_person",
-          "venueName": "American Legion Community Center",
-          "address": "5764 E Hunt Hwy",
-          "city": "Florence",
-          "state": "AZ",
-          "postalCode": "85132",
-          "latitude": 33.0972734,
-          "longitude": -111.5042054,
-          "onlineUrl": null,
-          "onlineNotes": null,
-          "characteristics": [
-            "discussion",
-            "open"
-          ],
-          "sourceUpdatedAt": "2023-07-13T07:47:42.000Z",
-          "timezone_assumption_note": null,
-          "timezone_resolution": null
-        },
-        {
           "sourceMeetingId": "412846:3",
           "fellowship": "AA",
           "name": "My Friends Promise Group",
@@ -25232,6 +25181,57 @@
             "lgbtq"
           ],
           "sourceUpdatedAt": "2024-11-28T08:35:14.000Z",
+          "timezone_assumption_note": null,
+          "timezone_resolution": null
+        },
+        {
+          "sourceMeetingId": "405473:3",
+          "fellowship": "AA",
+          "name": "Path Less Traveled Group",
+          "dayOfWeek": 3,
+          "startTime": "18:00",
+          "endTime": "19:00",
+          "timezone": "America/Phoenix",
+          "format": "in_person",
+          "venueName": "San Tan Valley Vet Center",
+          "address": "5764 E Hunt Hwy",
+          "city": "Florence",
+          "state": "AZ",
+          "postalCode": "85132",
+          "latitude": 33.0972734,
+          "longitude": -111.5042054,
+          "onlineUrl": null,
+          "onlineNotes": null,
+          "characteristics": [
+            "open"
+          ],
+          "sourceUpdatedAt": "2023-07-04T01:55:11.000Z",
+          "timezone_assumption_note": null,
+          "timezone_resolution": null
+        },
+        {
+          "sourceMeetingId": "405472:3",
+          "fellowship": "AA",
+          "name": "Path Less Traveled Group",
+          "dayOfWeek": 3,
+          "startTime": "18:00",
+          "endTime": "19:00",
+          "timezone": "America/Phoenix",
+          "format": "in_person",
+          "venueName": "San Tan Valley Vet Center",
+          "address": "5764 E Hunt Hwy",
+          "city": "Florence",
+          "state": "AZ",
+          "postalCode": "85132",
+          "latitude": 33.0972734,
+          "longitude": -111.5042054,
+          "onlineUrl": null,
+          "onlineNotes": null,
+          "characteristics": [
+            "discussion",
+            "open"
+          ],
+          "sourceUpdatedAt": "2023-07-13T14:47:42.000Z",
           "timezone_assumption_note": null,
           "timezone_resolution": null
         },
@@ -29044,32 +29044,6 @@
           "timezone_resolution": null
         },
         {
-          "sourceMeetingId": "405532:4",
-          "fellowship": "AA",
-          "name": "The Page A Day Group",
-          "dayOfWeek": 4,
-          "startTime": "06:45",
-          "endTime": null,
-          "timezone": "America/Phoenix",
-          "format": "hybrid",
-          "venueName": "Sun Valley Community Church",
-          "address": "456 E Ray Rd",
-          "city": "Gilbert",
-          "state": "AZ",
-          "postalCode": "85296",
-          "latitude": 33.3219584,
-          "longitude": -111.7811223,
-          "onlineUrl": null,
-          "onlineNotes": null,
-          "characteristics": [
-            "beginner",
-            "closed"
-          ],
-          "sourceUpdatedAt": "2020-12-16T05:40:03.000Z",
-          "timezone_assumption_note": null,
-          "timezone_resolution": null
-        },
-        {
           "sourceMeetingId": "405531:4",
           "fellowship": "AA",
           "name": "The Page A Day Group",
@@ -29092,6 +29066,32 @@
             "closed"
           ],
           "sourceUpdatedAt": "2021-07-08T05:18:01.000Z",
+          "timezone_assumption_note": null,
+          "timezone_resolution": null
+        },
+        {
+          "sourceMeetingId": "405532:4",
+          "fellowship": "AA",
+          "name": "The Page A Day Group",
+          "dayOfWeek": 4,
+          "startTime": "06:45",
+          "endTime": null,
+          "timezone": "America/Phoenix",
+          "format": "hybrid",
+          "venueName": "Sun Valley Community Church",
+          "address": "456 E Ray Rd",
+          "city": "Gilbert",
+          "state": "AZ",
+          "postalCode": "85296",
+          "latitude": 33.3219584,
+          "longitude": -111.7811223,
+          "onlineUrl": null,
+          "onlineNotes": null,
+          "characteristics": [
+            "beginner",
+            "closed"
+          ],
+          "sourceUpdatedAt": "2020-12-16T05:40:03.000Z",
           "timezone_assumption_note": null,
           "timezone_resolution": null
         },
@@ -32233,32 +32233,6 @@
           "timezone_resolution": null
         },
         {
-          "sourceMeetingId": "405593:4",
-          "fellowship": "AA",
-          "name": "AA Women's Meeting - Sobriety Sisters - Path Less Traveled Group",
-          "dayOfWeek": 4,
-          "startTime": "18:00",
-          "endTime": "19:00",
-          "timezone": "America/Phoenix",
-          "format": "in_person",
-          "venueName": "American Legion Community Center",
-          "address": "5764 E Hunt Hwy",
-          "city": "Florence",
-          "state": "AZ",
-          "postalCode": "85132",
-          "latitude": 33.0972734,
-          "longitude": -111.5042054,
-          "onlineUrl": null,
-          "onlineNotes": null,
-          "characteristics": [
-            "open",
-            "women"
-          ],
-          "sourceUpdatedAt": "2024-11-06T17:20:10.000Z",
-          "timezone_assumption_note": null,
-          "timezone_resolution": null
-        },
-        {
           "sourceMeetingId": "403734:4",
           "fellowship": "AA",
           "name": "Down Under 12 & 12",
@@ -32595,6 +32569,32 @@
             "discussion"
           ],
           "sourceUpdatedAt": "2024-11-28T08:35:14.000Z",
+          "timezone_assumption_note": null,
+          "timezone_resolution": null
+        },
+        {
+          "sourceMeetingId": "405593:4",
+          "fellowship": "AA",
+          "name": "AA Women's Meeting - Sobriety Sisters - Path Less Traveled Group",
+          "dayOfWeek": 4,
+          "startTime": "18:00",
+          "endTime": "19:00",
+          "timezone": "America/Phoenix",
+          "format": "in_person",
+          "venueName": "San Tan Valley Vet Center",
+          "address": "5764 E Hunt Hwy",
+          "city": "Florence",
+          "state": "AZ",
+          "postalCode": "85132",
+          "latitude": 33.0972734,
+          "longitude": -111.5042054,
+          "onlineUrl": null,
+          "onlineNotes": null,
+          "characteristics": [
+            "open",
+            "women"
+          ],
+          "sourceUpdatedAt": "2024-11-06T17:20:10.000Z",
           "timezone_assumption_note": null,
           "timezone_resolution": null
         },
@@ -43726,33 +43726,6 @@
           "timezone_resolution": null
         },
         {
-          "sourceMeetingId": "405772:6",
-          "fellowship": "AA",
-          "name": "Behind the Sober Curtain",
-          "dayOfWeek": 6,
-          "startTime": "08:00",
-          "endTime": "09:00",
-          "timezone": "America/Phoenix",
-          "format": "in_person",
-          "venueName": "American Legion Community Center",
-          "address": "5764 E Hunt Hwy",
-          "city": "Florence",
-          "state": "AZ",
-          "postalCode": "85132",
-          "latitude": 33.0972734,
-          "longitude": -111.5042054,
-          "onlineUrl": null,
-          "onlineNotes": null,
-          "characteristics": [
-            "discussion",
-            "open",
-            "wheelchair_accessible"
-          ],
-          "sourceUpdatedAt": "2024-08-08T07:27:38.000Z",
-          "timezone_assumption_note": null,
-          "timezone_resolution": null
-        },
-        {
           "sourceMeetingId": "403905:6",
           "fellowship": "AA",
           "name": "Sat. Morning Brotherhood",
@@ -44085,6 +44058,33 @@
             "men"
           ],
           "sourceUpdatedAt": "2024-11-28T08:35:14.000Z",
+          "timezone_assumption_note": null,
+          "timezone_resolution": null
+        },
+        {
+          "sourceMeetingId": "405772:6",
+          "fellowship": "AA",
+          "name": "Behind the Sober Curtain",
+          "dayOfWeek": 6,
+          "startTime": "08:00",
+          "endTime": "09:00",
+          "timezone": "America/Phoenix",
+          "format": "in_person",
+          "venueName": "San Tan Valley Vet Center",
+          "address": "5764 E Hunt Hwy",
+          "city": "Florence",
+          "state": "AZ",
+          "postalCode": "85132",
+          "latitude": 33.0972734,
+          "longitude": -111.5042054,
+          "onlineUrl": null,
+          "onlineNotes": null,
+          "characteristics": [
+            "discussion",
+            "open",
+            "wheelchair_accessible"
+          ],
+          "sourceUpdatedAt": "2024-08-08T07:27:38.000Z",
           "timezone_assumption_note": null,
           "timezone_resolution": null
         },
@@ -49149,7 +49149,7 @@
       "name": "Arizona Region of Narcotics Anonymous",
       "directory_url": "https://arizona-na.org/meetings/metro-phoenix-area-meetings/",
       "attribution": "Arizona Region of Narcotics Anonymous — https://arizona-na.org/meetings/full-arizona-regional-meeting-finder/",
-      "fetched_at": "2026-12-14T10:32:54.534Z",
+      "fetched_at": "2026-12-15T10:32:33.650Z",
       "luna_enabled": false,
       "status": "success",
       "normalized_count": 471,
