@@ -1,3 +1,4 @@
+import { phoenixStation } from './greyhound.mjs';
 import { publicOrigin } from './public-origin.mjs';
 import { randomUUID } from 'node:crypto';
 import { journeyRequestSchema } from './contracts.mjs';
@@ -152,7 +153,14 @@ export function createJourneyPlanner({ luna, manifest, engineUrl, feeds, fetchIm
         const destinationAddress = publicReportingOffice
           ? resource.address.replace(/,\s*(?:suite|ste\.?)\s+[\w-]+(?=,)/i, '')
           : resource.address;
-        destination = mesaAverhealth && withinBounds(MESA_AVERHEALTH, manifest.bounds)
+        // Two OSM pins for this exact address are 12 m apart. Use the named
+        // building, only while Luna still returns the matching public listing.
+        const andreHouse = { lat: 33.44533, lon: -112.08664 };
+        destination = resource.id === 'R0592' && resource.name === 'Andre House Dinner Service'
+          && resource.address === '213 S 11th Ave, Phoenix, Maricopa, AZ, 85007-3132'
+          && withinBounds(andreHouse, manifest.bounds)
+          ? { status:'matched', label:resource.address, ...andreHouse, source:'OpenStreetMap contributors (Andre House building)' }
+          : mesaAverhealth && withinBounds(MESA_AVERHEALTH, manifest.bounds)
           ? { status: 'matched', label: resource.address, lat: MESA_AVERHEALTH.lat, lon: MESA_AVERHEALTH.lon, source: 'Averhealth location directory map pin' }
           : await geocoder.locate(destinationAddress, context.locations, {purpose:'destination'});
         if (args.destination_entrance && destination.status === 'matched') {
@@ -163,7 +171,7 @@ export function createJourneyPlanner({ luna, manifest, engineUrl, feeds, fetchIm
         }
       } catch { return { ...base, status: 'unavailable', reason: 'The mapping service could not resolve the locations. Do not guess stops or a route. Try again with a precise address.' }; }
       if (origin.status !== 'matched' || destination.status !== 'matched') return { ...base, status: 'needs_clarification', origin, destination, reason: origin.status !== 'matched' ? origin.reason : 'The resource address needs clarification before directions can be given.' };
-      const key = JSON.stringify([args.origin, args.resource_id, resource.address, origin.lat, origin.lon, destination.lat, destination.lon]);
+      const key = JSON.stringify([origin.source === phoenixStation.source ? phoenixStation.label : args.origin, args.resource_id, resource.address, origin.lat, origin.lon, destination.lat, destination.lon]);
       base.locations = { origin, destination };
       if (origin.approximate) base.resource.confirmation_required = true;
       if ((!publicReportingOffice || origin.approximate) && (!args.confirm_locations || context.confirmation?.key !== key || now() - context.confirmation.at > 300_000)) {

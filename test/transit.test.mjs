@@ -323,7 +323,7 @@ test('ambiguous, missing and wrong-city crossings never route from a single stre
 test('Greyhound defaults to the published Phoenix pin without replacing other stops', async () => {
   const { publicOrigin } = await import('../src/routing/public-origin.mjs');
   const { phoenixStation, isPhoenixStation } = await import('../src/routing/greyhound.mjs');
-  for (const name of ['Greyhound', 'at the Greyhound bus station', 'Phoenix Greyhound', 'Greyhound in Phoenix', 'Phoenix Bus Station', phoenixStation.label]) {
+  for (const name of ['Greyhound', 'at the Greyhound bus station', 'Phoenix Greyhound', 'Greyhound in Phoenix', 'Phoenix Bus Station', 'Phoenix Bus Station (Greyhound), 2115 E Buckeye Rd, Phoenix, AZ 85034', 'Greyhound Phoenix Bus Station, Phoenix, AZ', phoenixStation.label]) {
     const point = await publicOrigin(name, manifest.bounds);
     assert.equal(point.lat, 33.435899);
     assert.equal(point.lon, -112.035612);
@@ -338,4 +338,16 @@ test('Greyhound defaults to the published Phoenix pin without replacing other st
   assert.equal((await s.planner.plan(args,ctx)).status,'needs_confirmation');
   await s.planner.plan({...args,confirm_locations:true},ctx);
   assert.deepEqual(s.calls[0].variables.from,{lat:33.435899,lon:-112.035612});
+});
+
+test('Greyhound to André House uses both map pins and accepts the confirmed station label', async () => {
+  const site = { ...resource, id:'R0592', name:'Andre House Dinner Service', address:'213 S 11th Ave, Phoenix, Maricopa, AZ, 85007-3132' };
+  const s = setup({luna:{resolveJourneyDestination:async()=>site},geocoder:{locate:async()=>{throw new Error('Unexpected geocoder fallback');}}});
+  const ctx = {allowedResourceIds:new Set([site.id])};
+  const args = {...s.args, resource_id:site.id, origin:'Phoenix Bus Station (Greyhound), 2115 E Buckeye Rd, Phoenix, AZ 85034'};
+  const first = await s.planner.plan(args,ctx);
+  assert.equal(first.status,'needs_confirmation');
+  await s.planner.plan({...args,origin:'Greyhound',confirm_locations:true},ctx);
+  assert.deepEqual(s.calls[0].variables.from,{lat:33.435899,lon:-112.035612});
+  assert.deepEqual(s.calls[0].variables.to,{lat:33.44533,lon:-112.08664});
 });
