@@ -60,6 +60,9 @@ export function createApp({ sessions, config, catalogKind, catalogSummary = null
       res.json(conversation);
     });
   }
+  // The VPS gateway challenges this top-level navigation for Basic credentials.
+  // Relative redirect works both at / and at the deployed /ava-first-72/ base.
+  app.get('/api/access', (req, res) => res.redirect(303, '../'));
   app.get('/api/health', (req, res) => res.json({
     status: 'ok', project: 'ava-first-72', fictional: config.fictional !== false, voice_configured: Boolean(config.apiKey), text_configured: Boolean(config.apiKey),
     release: config.releaseSha || 'local',

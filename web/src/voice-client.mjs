@@ -17,6 +17,7 @@ export class VoiceClient {
   async api(path, { session, signal, ...options } = {}) {
     const url = `${this.basePath}${path.replace(/^\/+/, '')}`;
     const response = await this.fetchImpl(url, { ...options, signal, credentials: 'same-origin', headers: { ...options.headers, ...(session ? { 'X-Ava-Session-Token': session.token } : {}) } });
+    if (response.status === 401) throw new Error('Sign in to interact with Ava, then try again.');
     const body = await response.json().catch(() => ({}));
     if (!response.ok) throw new Error(body.error || 'This test request could not be completed.');
     return body;

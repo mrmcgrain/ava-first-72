@@ -97,12 +97,24 @@ jobs:
           set -euo pipefail
           ssh -o BatchMode=yes -o StrictHostKeyChecking=yes -o IdentitiesOnly=yes \
             -i ~/.ssh/ava-first-72 "$VPS_USER@$VPS_HOST" "deploy $GITHUB_SHA" < release.tar.gz
-      - name: Verify private HTTPS gate
+      - name: Verify public landing and protected interactions
         run: |
           set -euo pipefail
-          code=$(curl --silent --show-error --max-time 20 -o /dev/null -w '%{http_code}' \
-            https://projects.nullcorp.dev/ava-first-72/api/health)
-          test "$code" = 401
+          base=https://projects.nullcorp.dev/ava-first-72
+          check() {
+            expected="$1"; shift
+            code=$(curl --silent --show-error --max-time 20 -o /dev/null -w '%{http_code}' "$@")
+            test "$code" = "$expected" || { echo "Expected $expected, got $code: $*"; exit 1; }
+          }
+          check 200 "$base/"
+          check 200 "$base/favicon.svg"
+          check 200 "$base/api/health"
+          check 401 "$base/api/access"
+          check 401 -X POST "$base/api/voice/sessions"
+          check 401 -X POST "$base/api/text/sessions"
+          check 401 "$base/api/knowledge"
+          check 401 "$base/api/admin/conversations"
+          check 401 "$base/admin"
       - name: Remove deployment key
         if: always()
         run: rm -f ~/.ssh/ava-first-72 ~/.ssh/known_hosts
