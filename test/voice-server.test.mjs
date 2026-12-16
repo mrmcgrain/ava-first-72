@@ -163,6 +163,9 @@ test('HTTP slice exchanges SDP, executes sourced research, enforces origin and c
   });
   assert.equal(await rawStatus({ Host: 'rebound.example' }), 403);
   assert.equal(await rawStatus({ 'Sec-Fetch-Site': 'cross-site' }), 403);
+  const signIn = await fetch(`${base}/api/access`, { redirect: 'manual' });
+  assert.equal(signIn.status, 303);
+  assert.equal(signIn.headers.get('location'), '../');
   const health = await (await fetch(`${base}/api/health`)).json();
   assert.equal(health.capabilities.persistence, false);
   assert(!JSON.stringify(health).includes(config.apiKey));

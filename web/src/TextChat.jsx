@@ -34,6 +34,7 @@ function closeSession(session) {
 
 async function post(path, options) {
   const response = await fetch(path, { method: 'POST', ...options });
+  if (response.status === 401) throw new Error('Sign in to interact with Ava, then try again.');
   const data = await response.json();
   if (!response.ok) throw Object.assign(new Error(data.error), { code: data.code });
   return data;
