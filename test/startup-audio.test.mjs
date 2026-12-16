@@ -25,13 +25,13 @@ function setup() {
 test('early words captured before connection and through the greeting play exactly once, in order',()=>{
   const {send,frame,messages,node}=setup();
   const out=[];
-  for(let i=0;i<250;i++) {
+  for(let i=0;i<340;i++) {
     if(i===30) send('connected');
     out.push(frame(i===5 ? .25 : i===50 ? .5 : 0,i>=35 && i<90 ? .75 : 0));
   }
   assert.deepEqual(messages,['ready']);
   assert.deepEqual(out.filter(x=>x>.01),[.25,.5]);
-  assert.ok(out.indexOf(.25)>125);
+  assert.ok(out.indexOf(.25)>210);
   assert.equal(node.queue,null);
   assert.equal(frame(.125),.125);
 });

@@ -30,7 +30,8 @@ class AvaStartup extends AudioWorkletProcessor {
     if (!this.open) {
       // Retain a lead-in even when the first consonant is quiet.
       if (!this.lastSpeech) this.read = Math.max(0, this.write - Math.floor(.45 * sampleRate));
-      const finished = this.lastRemote >= 0 && this.write - this.lastRemote > .4 * sampleRate;
+      // Give the voice service time to resume listening after playback.
+      const finished = this.lastRemote >= 0 && this.write - this.lastRemote > 1.25 * sampleRate;
       if (this.connected < 0 || (!finished && this.write - this.connected < 7 * sampleRate)) {
         // Digital silence can leave the Live audio clock waiting for its first packet.
         for (let i = 0; i < out.length; i++) out[i] = (Math.random() - .5) * .003;
