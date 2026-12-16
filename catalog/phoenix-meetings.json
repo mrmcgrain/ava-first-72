@@ -42,10 +42,10 @@
       "name": "Salt River Intergroup / Phoenix AA",
       "directory_url": "https://aaphoenix.org/meetings/",
       "attribution": "Salt River Intergroup — https://aaphoenix.org/meetings/",
-      "fetched_at": "2026-12-15T10:32:33.619Z",
+      "fetched_at": "2026-12-16T10:27:03.414Z",
       "luna_enabled": false,
       "status": "partial",
-      "normalized_count": 1889,
+      "normalized_count": 1890,
       "rejected_count": 2,
       "meetings": [
         {
@@ -10043,6 +10043,32 @@
           "timezone_resolution": null
         },
         {
+          "sourceMeetingId": "408218:1",
+          "fellowship": "AA",
+          "name": "AA Outback",
+          "dayOfWeek": 1,
+          "startTime": "18:00",
+          "endTime": "19:00",
+          "timezone": "America/Phoenix",
+          "format": "in_person",
+          "venueName": "A New Freedom",
+          "address": "1917 W Glendale Ave # 4",
+          "city": "Phoenix",
+          "state": "AZ",
+          "postalCode": "85021",
+          "latitude": 33.5381296,
+          "longitude": -112.1004236,
+          "onlineUrl": null,
+          "onlineNotes": null,
+          "characteristics": [
+            "discussion",
+            "open"
+          ],
+          "sourceUpdatedAt": "2026-12-16T00:38:26.000Z",
+          "timezone_assumption_note": null,
+          "timezone_resolution": null
+        },
+        {
           "sourceMeetingId": "404660:1",
           "fellowship": "AA",
           "name": "Sunset Group",
@@ -10436,33 +10462,6 @@
             "discussion"
           ],
           "sourceUpdatedAt": "2024-11-28T08:35:14.000Z",
-          "timezone_assumption_note": null,
-          "timezone_resolution": null
-        },
-        {
-          "sourceMeetingId": "408218:1",
-          "fellowship": "AA",
-          "name": "AA Outback",
-          "dayOfWeek": 1,
-          "startTime": "18:00",
-          "endTime": "19:00",
-          "timezone": "America/Phoenix",
-          "format": "in_person",
-          "venueName": "Sunlight of The Spirit",
-          "address": "2610 W McLellan Blvd",
-          "city": "Phoenix",
-          "state": "AZ",
-          "postalCode": "85017",
-          "latitude": 33.5333316,
-          "longitude": -112.1150539,
-          "onlineUrl": null,
-          "onlineNotes": null,
-          "characteristics": [
-            "discussion",
-            "meditation",
-            "open"
-          ],
-          "sourceUpdatedAt": "2025-05-17T01:20:49.000Z",
           "timezone_assumption_note": null,
           "timezone_resolution": null
         },
@@ -29044,32 +29043,6 @@
           "timezone_resolution": null
         },
         {
-          "sourceMeetingId": "405531:4",
-          "fellowship": "AA",
-          "name": "The Page A Day Group",
-          "dayOfWeek": 4,
-          "startTime": "06:45",
-          "endTime": "07:45",
-          "timezone": "America/Phoenix",
-          "format": "in_person",
-          "venueName": "Sun Valley Community Church",
-          "address": "456 E Ray Rd",
-          "city": "Gilbert",
-          "state": "AZ",
-          "postalCode": "85296",
-          "latitude": 33.3219584,
-          "longitude": -111.7811223,
-          "onlineUrl": null,
-          "onlineNotes": null,
-          "characteristics": [
-            "beginner",
-            "closed"
-          ],
-          "sourceUpdatedAt": "2021-07-08T05:18:01.000Z",
-          "timezone_assumption_note": null,
-          "timezone_resolution": null
-        },
-        {
           "sourceMeetingId": "405532:4",
           "fellowship": "AA",
           "name": "The Page A Day Group",
@@ -29092,6 +29065,32 @@
             "closed"
           ],
           "sourceUpdatedAt": "2020-12-16T05:40:03.000Z",
+          "timezone_assumption_note": null,
+          "timezone_resolution": null
+        },
+        {
+          "sourceMeetingId": "405531:4",
+          "fellowship": "AA",
+          "name": "The Page A Day Group",
+          "dayOfWeek": 4,
+          "startTime": "06:45",
+          "endTime": "07:45",
+          "timezone": "America/Phoenix",
+          "format": "in_person",
+          "venueName": "Sun Valley Community Church",
+          "address": "456 E Ray Rd",
+          "city": "Gilbert",
+          "state": "AZ",
+          "postalCode": "85296",
+          "latitude": 33.3219584,
+          "longitude": -111.7811223,
+          "onlineUrl": null,
+          "onlineNotes": null,
+          "characteristics": [
+            "beginner",
+            "closed"
+          ],
+          "sourceUpdatedAt": "2021-07-08T05:18:01.000Z",
           "timezone_assumption_note": null,
           "timezone_resolution": null
         },
@@ -31894,33 +31893,6 @@
           "timezone_resolution": null
         },
         {
-          "sourceMeetingId": "405584:4",
-          "fellowship": "AA",
-          "name": "No Filter No Whining",
-          "dayOfWeek": 4,
-          "startTime": "17:30",
-          "endTime": "18:30",
-          "timezone": "America/Phoenix",
-          "format": "in_person",
-          "venueName": "Maricopa Library and Cultural Center",
-          "address": "18160 N Maya Angelou Dr",
-          "city": "Maricopa",
-          "state": "AZ",
-          "postalCode": "85138",
-          "latitude": 33.0448307,
-          "longitude": -111.9947277,
-          "onlineUrl": null,
-          "onlineNotes": null,
-          "characteristics": [
-            "discussion",
-            "men",
-            "wheelchair_accessible"
-          ],
-          "sourceUpdatedAt": "2023-02-02T14:41:53.000Z",
-          "timezone_assumption_note": null,
-          "timezone_resolution": null
-        },
-        {
           "sourceMeetingId": "405585:4",
           "fellowship": "AA",
           "name": "Step By Step",
@@ -32466,6 +32438,33 @@
           "timezone_resolution": null
         },
         {
+          "sourceMeetingId": "405584:4",
+          "fellowship": "AA",
+          "name": "No Filter No Whining",
+          "dayOfWeek": 4,
+          "startTime": "18:00",
+          "endTime": "19:00",
+          "timezone": "America/Phoenix",
+          "format": "in_person",
+          "venueName": "Maricopa Library and Cultural Center",
+          "address": "18160 N Maya Angelou Dr",
+          "city": "Maricopa",
+          "state": "AZ",
+          "postalCode": "85138",
+          "latitude": 33.0448307,
+          "longitude": -111.9947277,
+          "onlineUrl": null,
+          "onlineNotes": null,
+          "characteristics": [
+            "discussion",
+            "men",
+            "wheelchair_accessible"
+          ],
+          "sourceUpdatedAt": "2026-12-15T02:52:28.000Z",
+          "timezone_assumption_note": null,
+          "timezone_resolution": null
+        },
+        {
           "sourceMeetingId": "403745:4",
           "fellowship": "AA",
           "name": "6pm Time Out",
@@ -32575,7 +32574,7 @@
         {
           "sourceMeetingId": "405593:4",
           "fellowship": "AA",
-          "name": "AA Women's Meeting - Sobriety Sisters - Path Less Traveled Group",
+          "name": "Sobriety Sisters - Path Less Traveled Group",
           "dayOfWeek": 4,
           "startTime": "18:00",
           "endTime": "19:00",
@@ -32594,7 +32593,7 @@
             "open",
             "women"
           ],
-          "sourceUpdatedAt": "2024-11-06T17:20:10.000Z",
+          "sourceUpdatedAt": "2026-12-14T23:17:38.000Z",
           "timezone_assumption_note": null,
           "timezone_resolution": null
         },
@@ -42713,6 +42712,33 @@
           "timezone_resolution": null
         },
         {
+          "sourceMeetingId": "413271:6",
+          "fellowship": "AA",
+          "name": "City Point Sunrise",
+          "dayOfWeek": 6,
+          "startTime": "06:00",
+          "endTime": "07:00",
+          "timezone": "America/Phoenix",
+          "format": "in_person",
+          "venueName": "Any Lengths Meeting Hall",
+          "address": "1075 S Arizona Ave",
+          "city": "Chandler",
+          "state": "AZ",
+          "postalCode": "85286",
+          "latitude": 33.2911495,
+          "longitude": -111.8381808,
+          "onlineUrl": null,
+          "onlineNotes": null,
+          "characteristics": [
+            "closed",
+            "meditation",
+            "women"
+          ],
+          "sourceUpdatedAt": "2026-12-14T23:31:19.000Z",
+          "timezone_assumption_note": null,
+          "timezone_resolution": null
+        },
+        {
           "sourceMeetingId": "405756:6",
           "fellowship": "AA",
           "name": "G-I-T Group",
@@ -44084,7 +44110,7 @@
             "open",
             "wheelchair_accessible"
           ],
-          "sourceUpdatedAt": "2024-08-08T07:27:38.000Z",
+          "sourceUpdatedAt": "2024-08-08T14:27:38.000Z",
           "timezone_assumption_note": null,
           "timezone_resolution": null
         },
@@ -49149,7 +49175,7 @@
       "name": "Arizona Region of Narcotics Anonymous",
       "directory_url": "https://arizona-na.org/meetings/metro-phoenix-area-meetings/",
       "attribution": "Arizona Region of Narcotics Anonymous — https://arizona-na.org/meetings/full-arizona-regional-meeting-finder/",
-      "fetched_at": "2026-12-15T10:32:33.650Z",
+      "fetched_at": "2026-12-16T10:27:03.442Z",
       "luna_enabled": false,
       "status": "success",
       "normalized_count": 471,
@@ -54944,6 +54970,32 @@
           }
         },
         {
+          "sourceMeetingId": "19635",
+          "fellowship": "NA",
+          "name": "Alive & Free Group",
+          "dayOfWeek": 2,
+          "startTime": "19:30",
+          "endTime": null,
+          "timezone": "America/Phoenix",
+          "format": "in_person",
+          "venueName": "Cross and crown Lutheran church",
+          "address": "115 N. Tucson Blvd.",
+          "city": "Tucson",
+          "state": "AZ",
+          "postalCode": "85716",
+          "latitude": 32.2229996,
+          "longitude": -110.9355285,
+          "onlineUrl": null,
+          "onlineNotes": null,
+          "service_area_id": "1198",
+          "characteristics": [
+            "open"
+          ],
+          "sourceUpdatedAt": null,
+          "timezone_assumption_note": null,
+          "timezone_resolution": null
+        },
+        {
           "sourceMeetingId": "19826",
           "fellowship": "NA",
           "name": "Groundhog Group",
@@ -57126,39 +57178,6 @@
             "country": "US",
             "timezone": "America/Phoenix",
             "cacheKey": "US|AZ|prescott"
-          }
-        },
-        {
-          "sourceMeetingId": "19635",
-          "fellowship": "NA",
-          "name": "Alive & Free Group",
-          "dayOfWeek": 3,
-          "startTime": "19:30",
-          "endTime": null,
-          "timezone": "America/Phoenix",
-          "format": "in_person",
-          "venueName": "American Lutheran Church",
-          "address": "115 N. Tucson Blvd.",
-          "city": "Tucson",
-          "state": "AZ",
-          "postalCode": "85716",
-          "latitude": 32.2229996,
-          "longitude": -110.9355285,
-          "onlineUrl": null,
-          "onlineNotes": null,
-          "service_area_id": "1198",
-          "characteristics": [
-            "open"
-          ],
-          "sourceUpdatedAt": null,
-          "timezone_assumption_note": "The source does not provide a timezone. We resolved America/Phoenix from the location of Tucson, AZ, US. Confirm the meeting time with the source.",
-          "timezone_resolution": {
-            "method": "city_state_dataset",
-            "city": "Tucson",
-            "state": "AZ",
-            "country": "US",
-            "timezone": "America/Phoenix",
-            "cacheKey": "US|AZ|tucson"
           }
         },
         {
