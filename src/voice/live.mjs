@@ -12,7 +12,7 @@ export function liveSessionConfig({ model = 'gpt-live-1.1', backendModel = 'gpt-
   const options = { fictional, transitEnabled };
   // Supply listening context before the first turn, before any tool runs.
   const listening = !fictional && transitEnabled
-    ? ' Listen from the first syllable. A short place name before a pause can be the entire origin. Preserve it with the following request. Phoenix-area vocabulary includes Greyhound (grey hound), André House and Javelina Avenue. “Greyhound in Phoenix” names a station. “I’m in Phoenix” gives only a city. Never supply an unheard landmark. If the origin is unclear, ask which landmark or intersection the caller said before planning.'
+    ? ' Listen from the first syllable. A short place name before a pause can be the entire origin. Preserve it with the following request. Local transit phrases include “Greyhound in Phoenix”, “at Greyhound”, “André House” and “East Javelina Avenue”. The first word can be the bus station name Greyhound, pronounced GRAY-hound. Never supply an unheard landmark. If you get only a city for a trip from Phoenix, ask right away: “Are you starting at Greyhound or somewhere else in Phoenix?” Wait for the answer. Do not use the station unless the caller names or confirms it.'
     : '';
   return {
     model,

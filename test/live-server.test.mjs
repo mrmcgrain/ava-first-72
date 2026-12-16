@@ -72,6 +72,8 @@ test('initial listening context distinguishes a spoken station from city alone o
   const real = opening({ fictional:false, transitEnabled:true });
   assert.match(real,/Greyhound in Phoenix/);
   assert.match(real,/only a city/);
+  assert.match(real,/Wait for the answer/);
+  assert.match(real,/unless the caller names or confirms it/);
   assert.match(real,/Never supply an unheard landmark/);
   assert.doesNotMatch(opening({ fictional:true, transitEnabled:true }),/Greyhound/);
   assert.doesNotMatch(opening({ fictional:false, transitEnabled:false }),/Greyhound/);
