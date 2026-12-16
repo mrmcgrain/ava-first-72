@@ -1,3 +1,4 @@
+import { canRefer, screeningQuestion } from './shelter.mjs';
 import { gateDefinitions, resourceAccess, review211Resource } from '../resources/211-policy.mjs';
 const normalize = (s = '') => String(s || '').normalize('NFKD').replace(/\p{M}/gu, '').toLowerCase().replace(/[^\p{L}\p{N}]+/gu, ' ').trim();
 const contains = (text, phrase) => Boolean(phrase) && ` ${text} `.includes(` ${phrase} `);
@@ -70,10 +71,13 @@ export async function search211({ snapshot, request, routePlanner, at, destinati
   const metroPhoenix = !originZip && /\b(metro phoenix|phoenix metro|greater phoenix)\b/.test(origin);
   const originCounties = new Set([...localities.values()].filter(({ city, zip }) =>
     originZip ? zip === originZip : originCity && city === originCity).map(({ county }) => county));
+  const question = screeningQuestion(request, namedIds.size > 0 && snapshot.resources.some(r =>
+    namedIds.has(r.id) && allowed.has(r.id) && !canRefer(r, allowed.get(r.id))));
   const matchedNeeds = new Set();
   const ranked = [];
   for (const original of snapshot.resources) {
     if (!allowed.has(original.id) || original.id === request.alternative_to) continue;
+    if (!canRefer(original, allowed.get(original.id), request.constraints)) continue;
     const record = review211Resource(original, allowed.get(original.id));
     const review = record.provider_review;
     if (!destinationLookup) {
@@ -150,7 +154,9 @@ export async function search211({ snapshot, request, routePlanner, at, destinati
     routing,
     verification: candidates.map((c) => ({ record_id: c.id, phone: c.contact.phone, fictional: false, facts_to_confirm: c.unknowns })),
     directory_searches: [],
+    ...(question ? { screening_question: question } : {}),
     uncertainties: [
+      ...(question ? [question] : []),
       ...(!destinationLookup && !originCity && !originZip ? ['Ask the caller for their city or five-digit ZIP before returning 211 listings.'] : []),
       `The 211 listings were downloaded ${snapshot.downloaded_at}. A provider source is included where the listing details were reviewed. Confirm service fit and availability directly.`,
       'Published hours are quoted text. Open-now status, eligibility and current availability have not been verified.',

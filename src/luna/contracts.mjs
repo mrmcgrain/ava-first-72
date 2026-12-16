@@ -11,6 +11,7 @@ export const searchRequestSchema = z.object({
   }).strict(),
   meeting_window: z.enum(['next', 'today', 'tonight', 'tomorrow']).optional(),
   constraints: z.object({
+    gender: z.enum(['female', 'male', 'nonbinary', 'other']).optional().describe('Self-reported client gender only. Omit when unknown.'),
     age: z.number().int().min(0).max(120).optional(),
     has_photo_id: z.boolean().optional(),
     mobility: z.enum(['walking', 'transit', 'unknown']).optional(),

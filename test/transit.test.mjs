@@ -282,3 +282,60 @@ test('a named public Mesa reporting office routes from a specific origin without
     assert.equal(s.calls.length, 1);
   }
 });
+
+test('local map resolves a landmark or real crossing plus city before asking for an address', async () => {
+  for (const [origin,label] of [
+    ['Camelback Rd & 19th Ave, Phoenix, AZ', /19th Avenue.*Camelback Road/],
+    ['crossroads of 19 and Camelback in Phoenix', /19th Avenue.*Camelback Road/],
+    ['Mill Ave / University Dr, Tempe', /University Drive.*Mill Avenue/],
+    ['Mesa Arts Center in Mesa', /Mesa Arts Center/],
+  ]) {
+    const s = setup({ geocoder: { locate: async (text, cache, options) => {
+      assert.equal(options.purpose, 'destination');
+      return location;
+    } } });
+    const ctx = context();
+    const args = {...s.args, origin, confirm_locations:true};
+    const preview = await s.planner.plan(args, ctx);
+    assert.equal(preview.status, 'needs_confirmation', origin);
+    assert.match(preview.locations.origin.label, label);
+    assert.equal(preview.locations.origin.approximate, true);
+    assert.equal(s.calls.length, 0);
+    await s.planner.plan(args, ctx);
+    assert.equal(s.calls[0].variables.from.lat, preview.locations.origin.lat);
+    assert.equal(s.calls[0].variables.from.lon, preview.locations.origin.lon);
+  }
+});
+
+test('ambiguous, missing and wrong-city crossings never route from a single street', async () => {
+  const s = setup();
+  for (const origin of ['7th and McDowell, Phoenix','19th & Camelback','19th Ave & Camelback, Mesa','Mesa, AZ']) {
+    const result = await s.planner.plan({...s.args,origin},context());
+    assert.equal(result.status,'needs_clarification',origin);
+    if (origin.startsWith('7th')) {
+      assert.ok(result.origin.matches.some(p=>p.label.includes('7th Street')));
+      assert.ok(result.origin.matches.some(p=>p.label.includes('7th Avenue')));
+    }
+  }
+  assert.equal(s.calls.length,0);
+});
+
+test('Greyhound defaults to the published Phoenix pin without replacing other stops', async () => {
+  const { publicOrigin } = await import('../src/routing/public-origin.mjs');
+  const { phoenixStation, isPhoenixStation } = await import('../src/routing/greyhound.mjs');
+  for (const name of ['Greyhound', 'at the Greyhound bus station', 'Phoenix Greyhound', 'Greyhound in Phoenix', 'Phoenix Bus Station', phoenixStation.label]) {
+    const point = await publicOrigin(name, manifest.bounds);
+    assert.equal(point.lat, 33.435899);
+    assert.equal(point.lon, -112.035612);
+    assert.match(point.label, /2115 E. Buckeye Rd., Phoenix, AZ 85034/);
+  }
+  for (const name of ['Greyhound Mesa', 'Greyhound in Tucson', 'Greyhound at Sky Harbor', 'prison release']) {
+    assert.equal(isPhoenixStation(name),false);
+  }
+  const s = setup();
+  const ctx = context();
+  const args = {...s.args,origin:'Greyhound'};
+  assert.equal((await s.planner.plan(args,ctx)).status,'needs_confirmation');
+  await s.planner.plan({...args,confirm_locations:true},ctx);
+  assert.deepEqual(s.calls[0].variables.from,{lat:33.435899,lon:-112.035612});
+});

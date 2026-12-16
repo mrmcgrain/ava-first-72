@@ -1,3 +1,4 @@
+import { publicOrigin } from './public-origin.mjs';
 import { randomUUID } from 'node:crypto';
 import { journeyRequestSchema } from './contracts.mjs';
 import { createGeocoder, withinBounds } from './geocode.mjs';
@@ -139,7 +140,13 @@ export function createJourneyPlanner({ luna, manifest, engineUrl, feeds, fetchIm
       let origin, destination;
       try {
         // Sequential calls also preserve Nominatim's service-wide rate limit.
-        origin = await geocoder.locate(args.origin, context.locations, {purpose:'origin'});
+        const cacheKey = 'public-origin:' + args.origin.toLowerCase();
+        origin = context.locations.get(cacheKey);
+        if (!origin) {
+          origin = await publicOrigin(args.origin, manifest.bounds)
+            ?? await geocoder.locate(args.origin, context.locations, {purpose:'origin'});
+          if (origin.status === 'matched') context.locations.set(cacheKey, origin);
+        }
         if (origin.status !== 'matched') return { ...base, status:'needs_clarification',origin,reason:origin.reason };
         // A suite is part of the spoken reporting address. The map indexes the street address.
         const destinationAddress = publicReportingOffice
@@ -158,9 +165,10 @@ export function createJourneyPlanner({ luna, manifest, engineUrl, feeds, fetchIm
       if (origin.status !== 'matched' || destination.status !== 'matched') return { ...base, status: 'needs_clarification', origin, destination, reason: origin.status !== 'matched' ? origin.reason : 'The resource address needs clarification before directions can be given.' };
       const key = JSON.stringify([args.origin, args.resource_id, resource.address, origin.lat, origin.lon, destination.lat, destination.lon]);
       base.locations = { origin, destination };
-      if (!publicReportingOffice && (!args.confirm_locations || context.confirmation?.key !== key || now() - context.confirmation.at > 300_000)) {
+      if (origin.approximate) base.resource.confirmation_required = true;
+      if ((!publicReportingOffice || origin.approximate) && (!args.confirm_locations || context.confirmation?.key !== key || now() - context.confirmation.at > 300_000)) {
         context.confirmation = { key, at: now() };
-        return { ...base, status: 'needs_confirmation', reason: 'Read both matched locations and any listed entrance/intake instructions to the caller. Ask whether these are the correct starting point and physical destination, including the assigned office when relevant. If the entrance differs from the matched address, do not give directions until the physical entrance is confirmed. Only after confirmation repeat this tool with confirm_locations=true.' };
+        return { ...base, status: 'needs_confirmation', reason: (origin.approximate ? 'Explain that the starting point is approximate. ' : '') + 'Read both matched locations and any listed entrance/intake instructions to the caller. Ask whether these are the correct starting point and physical destination, including the assigned office when relevant. If the entrance differs from the matched address, do not give directions until the physical entrance is confirmed. Only after confirmation repeat this tool with confirm_locations=true.' };
       }
       const departAt = now();
       let updates = null, alerts = null;

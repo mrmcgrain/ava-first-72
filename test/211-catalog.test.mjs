@@ -68,8 +68,11 @@ test('Phoenix meal lookup does not treat Arizona Avenue in Yuma as a local addre
   assert.notEqual(phoenix.alternate_call_first?.record_id, 'R0023');
 
   const yumaZip = await search(['meals'], '85364');
-  assert(yumaZip.candidates.some((candidate) => candidate.id === 'R0023'));
-  assert(yumaZip.candidates.every((candidate) => candidate.screening.location_match === 'address_zip_text'));
+  // Crossroads combines meal info with separate men's and women's shelter details.
+  assert.deepEqual(yumaZip.candidates, []);
+  const phoenixZip = await search(['meals'], '85007');
+  assert(phoenixZip.candidates.some(candidate => candidate.id === 'R0592'));
+  assert(phoenixZip.candidates.every((candidate) => candidate.screening.location_match === 'address_zip_text'));
 
   const namedOutsideCity = await search(['Crossroads Mission'], 'Phoenix, Arizona');
   assert.deepEqual(namedOutsideCity.candidates, []);
@@ -226,14 +229,29 @@ test('reviewed treatment directory distinguishes detox, outpatient and residenti
 });
 
 test('the shelter gate exposes only reviewed emergency referrals and keeps availability unknown', async () => {
-  const search = (luna, need, city) => luna.searchResources({
-    ...input([need]), origin: { description: city, confidence: 'caller_reported' },
+  const search = (luna, need, city, constraints = {}) => luna.searchResources({
+    ...input([need]), constraints, origin: { description: city, confidence: 'caller_reported' },
   });
   const disabled = await search(service(['housing']), 'emergency shelter', 'Phoenix');
   assert.deepEqual(disabled.candidates, []);
 
   const luna = service(['shelter']);
-  const phoenix = await search(luna, 'emergency shelter tonight', 'Phoenix');
+  for (const constraints of [{}, { age: 30 }, { gender: 'female' }]) {
+    const result = await search(luna, 'shelter', 'Phoenix', constraints);
+    assert.match(result.screening_question, /age|gender/);
+    assert.deepEqual(result.candidates, []);
+    assert.deepEqual(result.sources, []);
+    assert.equal(result.call_first, null);
+  }
+  for (const [city, id, gender] of [['Phoenix','R0115','male'], ['85201','R0136','female']]) {
+    for (const need of ['shelter', id]) {
+      for (const constraints of [{age:30,gender}, {age:17,gender:gender === 'male' ? 'female' : 'male'}, {age:25,gender:'nonbinary'}]) {
+        assert.deepEqual((await search(luna, need, city, constraints)).candidates, []);
+      }
+    }
+    assert.equal(await luna.resolveJourneyDestination(id), null);
+  }
+  const phoenix = await search(luna, 'emergency shelter tonight', 'Phoenix', { age: 18, gender: 'female' });
   assert.deepEqual(phoenix.candidates.map(({ id }) => id), ['R0115']);
   const [halle] = phoenix.candidates;
   assert.deepEqual(halle.enabled_service_scope, ['shelter']);
@@ -243,11 +261,19 @@ test('the shelter gate exposes only reviewed emergency referrals and keeps avail
   assert.equal(halle.screening.intake_status, 'unknown');
   assert.equal(phoenix.primary, null);
 
-  const mesa = await search(luna, 'place to sleep', '85201');
+  const mesa = await search(luna, 'place to sleep', '85201', { age: 18, gender: 'male' });
   assert.deepEqual(mesa.candidates.map(({ id }) => id), ['R0136']);
   assert.match(mesa.candidates[0].intake_text, /online prescreen/);
   for (const need of ['housing', 'rent assistance']) {
     assert.deepEqual((await search(luna, need, 'Phoenix')).candidates, []);
   }
   assert.deepEqual((await search(luna, 'shelter', 'Tucson')).candidates, []);
+});
+
+test('Greyhound provides Phoenix city context for referrals without restricting to 85034', async () => {
+  const result = await service(['meals']).searchResources({
+    ...input(['André House']), origin:{ description:'Greyhound', confidence:'caller_reported' },
+  });
+  assert.equal(result.origin.description,'Phoenix');
+  assert.equal(result.candidates[0].id,'R0592');
 });

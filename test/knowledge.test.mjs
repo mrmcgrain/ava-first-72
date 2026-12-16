@@ -44,7 +44,9 @@ test('knowledge reports the active SIP handler independently of catalog gates', 
 
 test('knowledge listing browser cannot reveal disabled categories or records, including direct ID/name searches',async()=>{
   const {knowledge}=setup();
-  const all=await knowledge.resources({limit:'50'});assert.equal(all.total,127);assert.equal(all.items.length,50);
+  const all=await knowledge.resources({limit:'50'});assert.equal(all.total,119); // Eight mixed-service records include shelter or confidential intake details.
+  for (const q of ['R0023','R0012','R0272']) assert.deepEqual((await knowledge.resources({q})).items, []);
+  assert.equal(all.items.length,50);
   const second=await knowledge.resources({offset:'50',limit:'50'});assert(!second.items.some((r)=>all.items.some((a)=>a.id===r.id)));
   for(const row of all.items)assert.deepEqual(row.services,['meals']);
   for(const query of [{gate:'rent'},{q:'R0001'},{q:data.resources[0].name},{gate:'food'}]){

@@ -1,3 +1,4 @@
+import { isPhoenixStation } from '../routing/greyhound.mjs';
 import { searchRequestSchema } from './contracts.mjs';
 import { unavailableRoutePlanner } from '../routing/provider.mjs';
 import { search211 } from './search-211.mjs';
@@ -54,6 +55,10 @@ export function createLuna({ catalog, meetingSearch, scenarioTime = '2026-11-20T
     /** @param {import('./contracts.mjs').ResourceSearchRequest} input */
     async searchResources(input) {
       const request = searchRequestSchema.parse(input);
+      if (request.origin.confidence === 'caller_reported' && isPhoenixStation(request.origin.description)) {
+        // City search keeps nearby providers outside the station ZIP in scope.
+        request.origin.description = 'Phoenix';
+      }
       const meetings = meetingIntent(request.needs);
       if (meetingSearch && meetings.size) return meetingSearch.search(request, meetings);
       const snapshot = await catalog.snapshot();

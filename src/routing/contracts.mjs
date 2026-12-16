@@ -2,7 +2,7 @@ import { z } from 'zod';
 
 export const journeyRequestSchema = z.object({
   resource_id: z.string().trim().min(1).max(160),
-  origin: z.string().trim().min(4).max(200),
+  origin: z.string().trim().min(4).max(200).describe('Combine the caller’s public landmark or both cross streets with their city, e.g. 19th Ave & Camelback Rd, Phoenix. No home address needed.'),
   confirm_locations: z.boolean(),
   destination_entrance: z.string().trim().min(4).max(200).optional(),
   max_walk_minutes: z.number().int().min(0).max(120).optional(),

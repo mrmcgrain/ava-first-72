@@ -1,3 +1,4 @@
+import { canRefer } from './luna/shelter.mjs';
 import { z } from 'zod';
 import { resourceAccess, review211Resource } from './resources/211-policy.mjs';
 import { catalogSummary } from './resources/211-contracts.mjs';
@@ -159,6 +160,7 @@ export function createKnowledgeService({ catalog, config, sipConfigured = false,
       const words = normalize(q).split(/\s+/).filter(Boolean);
       const resourceRows = snapshot.resources.filter((record) => {
         if (!access.allowed.has(record.id)) return false;
+        if (!snapshot.fictional && !canRefer(record, access.allowed.get(record.id))) return false;
         if (gate && !access.allowed.get(record.id).has(gate)) return false;
         const reviewed = review211Resource(record, access.allowed.get(record.id));
         const haystack = normalize([reviewed.id,reviewed.name,reviewed.address,reviewed.description,reviewed.provider_review?.locality].join(' '));
