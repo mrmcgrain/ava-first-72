@@ -45,3 +45,39 @@ test('silent remote cannot hold input indefinitely, and cancellation discards qu
   assert.equal(node.queue,null);
   assert.equal(node.process([],[]),false);
 });
+
+test('a delayed greeting cannot trigger the missing-greeting timeout mid-word',()=>{
+  const {send,frame,messages}=setup();
+  send('connected');
+  const out=[];
+  for (let i=0;i<1000;i++) {
+    out.push(frame(i===680 ? .4 : 0, i>=645 && i<780 ? .6 : 0));
+    if(i<904) assert.equal(messages.length,0);
+  }
+  assert.deepEqual(messages,['ready']);
+  assert.equal(out.filter(v=>v>.1).length,1);
+  assert.ok(out.findIndex(v=>v>.1)>904);
+  assert.ok(out.every(v=>v<.5));
+});
+
+test('digital silence before and between queued phrases keeps the stream active',()=>{
+  const {send,frame}=setup();
+  send('connected');
+  const out=[];
+  for(let i=0;i<340;i++){
+    out.push(frame(i===20 ? .25 : i===63 ? .5 : i===22 ? .0005 : 0,i<90 ? .75 : 0));
+  }
+  const first=out.indexOf(.25),second=out.indexOf(.5);
+  assert.ok(first>210);
+  assert.equal(second-first,43);
+  assert.equal(out[first+2],Math.fround(.0005));
+  assert.ok(out.slice(first-15,second).every(v=>v!==0));
+  assert.equal(out.at(-1),0);
+});
+
+test('continuous remote sound still has a bounded wait',()=>{
+  const {send,frame,messages}=setup();
+  send('connected');
+  for(let i=0;i<1210;i++)frame(0,.5);
+  assert.deepEqual(messages,['ready']);
+});
