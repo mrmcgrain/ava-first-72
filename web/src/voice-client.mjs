@@ -1,3 +1,4 @@
+import { startupAudio } from './startup-audio.mjs';
 const safeError = (reason) => reason?.name === 'NotAllowedError'
   ? 'Microphone permission was denied. Allow access in your browser and try again.'
   : reason?.name === 'NotFoundError'
@@ -5,8 +6,8 @@ const safeError = (reason) => reason?.name === 'NotAllowedError'
     : reason?.message || 'The voice test could not connect. Try again.';
 
 export class VoiceClient {
-  constructor({ onState, onError, onTranscript, onResult, onResearch, onAudioBlocked, audioElement, fetchImpl = globalThis.fetch.bind(globalThis), mediaDevices = globalThis.navigator?.mediaDevices, PeerConnection = globalThis.RTCPeerConnection, basePath = import.meta.env?.BASE_URL || '/', closeTimeoutMs = 5000 }) {
-    Object.assign(this, { onState, onError, onTranscript, onResult, onResearch, onAudioBlocked, audioElement, fetchImpl, mediaDevices, PeerConnection, basePath, closeTimeoutMs });
+  constructor({ onListening = () => {}, onState, onError, onTranscript, onResult, onResearch, onAudioBlocked, audioElement, fetchImpl = globalThis.fetch.bind(globalThis), mediaDevices = globalThis.navigator?.mediaDevices, PeerConnection = globalThis.RTCPeerConnection, basePath = import.meta.env?.BASE_URL || '/', closeTimeoutMs = 5000 }) {
+    Object.assign(this, { onListening, onState, onError, onTranscript, onResult, onResearch, onAudioBlocked, audioElement, fetchImpl, mediaDevices, PeerConnection, basePath, closeTimeoutMs });
     this.active = null;
   }
 
@@ -28,6 +29,8 @@ export class VoiceClient {
     clearTimeout(run.connectionTimer);
     run.channel?.close();
     run.peer?.close();
+    run.startup?.stop();
+    run.startup = null;
     run.stream?.getTracks().forEach((track) => track.stop());
     if (this.active === run || this.active === null) {
       this.audioElement.pause?.();
@@ -62,6 +65,8 @@ export class VoiceClient {
     clearTimeout(run.expiryTimer);
     clearInterval(run.heartbeat);
     clearTimeout(run.connectionTimer);
+    run.startup?.stop();
+    run.startup = null;
     run.stream?.getTracks().forEach((track) => track.stop());
     this.audioElement.pause?.();
     this.audioElement.srcObject = null;
@@ -98,10 +103,16 @@ export class VoiceClient {
       if (!this.mediaDevices?.getUserMedia || !this.PeerConnection) throw new Error('Use a browser with microphone and WebRTC support on localhost or HTTPS.');
       run.stream = await this.mediaDevices.getUserMedia({ audio: { echoCancellation: true, noiseSuppression: true, autoGainControl: true } });
       if (!current()) { this.releaseMedia(run); return; }
+      run.startup = await startupAudio(run.stream, this.basePath, () => {
+        if (current()) this.onListening(true);
+      });
+      if (!current()) { this.releaseMedia(run); return; }
+      if (!run.startup) this.onListening(true);
       run.peer = new this.PeerConnection();
       this.audioElement.autoplay = true;
       run.peer.ontrack = (event) => {
         if (!current()) return;
+        run.startup?.remote(event.streams[0]);
         this.audioElement.srcObject = event.streams[0];
         this.audioElement.play?.().catch(() => this.onAudioBlocked(true));
       };
@@ -111,12 +122,14 @@ export class VoiceClient {
           this.stop('error');
         }
       };
-      run.stream.getAudioTracks().forEach((track) => run.peer.addTrack(track, run.stream));
+      const outgoing = run.startup?.stream || run.stream;
+      outgoing.getAudioTracks().forEach((track) => run.peer.addTrack(track, outgoing));
       run.channel = run.peer.createDataChannel('oai-events');
       run.channel.addEventListener('open', () => {
         if (!current()) return;
         if (run.session?.protocol === 'live') return; // Wait for session.started.
         clearTimeout(run.connectionTimer);
+        run.startup?.connected();
         this.onState('live');
         this.send(run, { type: 'response.create', response: { instructions: `Begin the Ava conversation. Say exactly: "${run.session.greeting}"` } });
       });
@@ -222,6 +235,7 @@ export class VoiceClient {
     if (event.type === 'session.started') {
       if (run.started) return;
       run.started = true;
+      run.startup?.connected();
       clearTimeout(run.connectionTimer);
       this.onState('live');
     } else if (['session.input_transcript.delta', 'session.output_transcript.delta'].includes(event.type)) {

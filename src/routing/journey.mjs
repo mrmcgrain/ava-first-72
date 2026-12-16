@@ -189,10 +189,13 @@ export function createJourneyPlanner({ luna, manifest, engineUrl, feeds, fetchIm
       const speed = args.walking_pace === 'slow' ? .8 : 1.2;
       const mile = 1609.344;
       const maxMeters = args.max_walk_miles == null ? Infinity : args.max_walk_miles * mile;
-      const maxMinutes = args.max_walk_minutes ?? (Number.isFinite(maxMeters) ? 120 : 20);
+      // Search broadly enough to explain a longer option. The default is a
+      // question threshold, never a reason to abandon the selected destination.
+      const searchMinutes = args.max_walk_minutes ?? 120;
+      const maxMinutes = args.max_walk_minutes ?? (Number.isFinite(maxMeters) || args.accepts_long_walk ? 120 : 20);
       async function calculate(scheduled) {
         const clock = local(departAt);
-        const response = await fetchImpl(endpoint, { method: 'POST', headers: { 'Content-Type':'application/json' }, body: JSON.stringify({ query: PLAN_QUERY, variables: { from: { lat:origin.lat, lon:origin.lon }, to:{ lat:destination.lat, lon:destination.lon }, date:`${clock.year}-${clock.month}-${clock.day}`, time:`${clock.hour}:${clock.minute}:${clock.second}`, speed, distance:Math.min(maxMeters, maxMinutes*60*speed), scheduled } }), signal: AbortSignal.timeout(10_000) });
+        const response = await fetchImpl(endpoint, { method: 'POST', headers: { 'Content-Type':'application/json' }, body: JSON.stringify({ query: PLAN_QUERY, variables: { from: { lat:origin.lat, lon:origin.lon }, to:{ lat:destination.lat, lon:destination.lon }, date:`${clock.year}-${clock.month}-${clock.day}`, time:`${clock.hour}:${clock.minute}:${clock.second}`, speed, distance:Math.min(maxMeters, searchMinutes*60*speed), scheduled } }), signal: AbortSignal.timeout(10_000) });
         if (!response.ok) throw new Error('Journey engine unavailable.');
         const data = await response.json();
         if (data.errors?.length || !Array.isArray(data.data?.plan?.itineraries)) throw new Error('Invalid journey engine result.');
@@ -213,7 +216,7 @@ export function createJourneyPlanner({ luna, manifest, engineUrl, feeds, fetchIm
       // across all legs here, after cancellation and itinerary validity checks.
       const itineraries = valid.filter(trip => trip.walk_minutes <= maxMinutes
         && (maxMeters === Infinity || (trip.walk_meters != null && trip.walk_meters <= maxMeters)))
-        .sort((a,b) => Number(b.intake.recommended_for_cutoff) - Number(a.intake.recommended_for_cutoff) || new Date(a.arrival_at)-new Date(b.arrival_at)).slice(0,3);
+        .sort((a,b) => Number(b.intake.recommended_for_cutoff) - Number(a.intake.recommended_for_cutoff) || Number(a.basis === 'walking_network') - Number(b.basis === 'walking_network') || new Date(a.arrival_at)-new Date(b.arrival_at)).slice(0,3);
       if (base.meeting) {
         for (const trip of itineraries) {
           const margin = (Date.parse(base.meeting.starts_at) - Date.parse(trip.arrival_at)) / 60_000;
@@ -227,7 +230,7 @@ export function createJourneyPlanner({ luna, manifest, engineUrl, feeds, fetchIm
       const overLimit = !itineraries.length && valid.filter(trip => trip.walk_minutes > maxMinutes
         || (trip.walk_meters != null && trip.walk_meters > maxMeters))
         .sort((a,b) => a.walk_minutes - b.walk_minutes)[0];
-      const retry = !itineraries.length && context.walkAsked !== key && maxMinutes > 0 && maxMeters > 0
+      const retry = !args.accepts_long_walk && !itineraries.length && context.walkAsked !== key && maxMinutes > 0 && maxMeters > 0
         && (overLimit || (!plan.itineraries.length && !plan.routingErrors?.length));
       if (retry) context.walkAsked = key;
       else if (itineraries.length) delete context.walkAsked;

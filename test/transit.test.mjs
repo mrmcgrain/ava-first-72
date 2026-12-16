@@ -395,3 +395,17 @@ test('a short distance cap cannot be exceeded or repeatedly challenged', async (
   await invalid.planner.plan(invalid.args,other);
   assert.equal((await invalid.planner.plan(args,other)).walking_question,undefined);
 });
+
+test('accepting a long walk keeps the destination without requiring a numeric limit', async () => {
+  const raw = itinerary();
+  raw.legs[2].endTime = raw.endTime = at + 64 * minute;
+  const s = setup({raw}), ctx = context();
+  const args = {origin:request.origin,resource_id:request.resource_id,confirm_locations:true};
+  await s.planner.plan({...args,confirm_locations:false},ctx);
+  assert.ok((await s.planner.plan(args,ctx)).walking_question);
+  const result = await s.planner.plan({...args,accepts_long_walk:true},ctx);
+  assert.equal(result.status,'planned');
+  assert.equal(result.itineraries[0].walk_minutes,34);
+  assert.equal(result.resource_id,args.resource_id);
+  assert.equal((await s.planner.plan({...args,accepts_long_walk:true,max_walk_minutes:15},ctx)).status,'no_route');
+});

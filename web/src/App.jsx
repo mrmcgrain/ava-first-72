@@ -80,6 +80,7 @@ export default function App() {
   const [health, setHealth] = useState(null);
   const [knowledge, setKnowledge] = useState(null);
   const [view, setView] = useState(() => window.location.hash === '#knowledge' ? 'knowledge' : 'conversation');
+  const [listening, setListening] = useState(false);
   const [audioBlocked, setAudioBlocked] = useState(false);
   const audioRef = useRef(null);
   const clientRef = useRef(null);
@@ -94,7 +95,8 @@ export default function App() {
     fetch(`${import.meta.env.BASE_URL}api/health`, { signal: abort.signal, credentials: 'same-origin' }).then((response) => response.ok ? response.json() : Promise.reject()).then(setHealth).catch(() => { if (!abort.signal.aborted) setError('The Ava server is unavailable.'); });
     const client = new VoiceClient({
       audioElement: audioRef.current,
-      onState: (next) => { setStatus(next); if (['connecting', 'ended', 'error'].includes(next)) setTurns([]); if (next !== 'live') setAudioBlocked(false); },
+      onListening: setListening,
+      onState: (next) => { if (next === 'connecting') setListening(false); setStatus(next); if (['connecting', 'ended', 'error'].includes(next)) setTurns([]); if (next !== 'live') setAudioBlocked(false); },
       onError: setError,
       onTranscript: (turn) => setTurns((previous) => (previous.some((entry) => entry.id === turn.id)
         ? previous.map((entry) => entry.id === turn.id ? turn : entry)
@@ -123,7 +125,7 @@ export default function App() {
     const next = event.key==='Home' ? 'conversation' : event.key==='End' ? 'knowledge' : view==='knowledge' ? 'conversation' : 'knowledge';
     selectView(next); document.getElementById(`${next}-tab`)?.focus();
   };
-  const labels = { idle: 'Ready when you are', connecting: 'Connecting your microphone', live: 'Microphone is live', ended: 'Session ended. History cleared.', error: 'Connection ended' };
+  const labels = { idle: 'Ready when you are', connecting: 'Connecting your microphone', live: listening ? 'Listening now' : 'Microphone on · Ava is greeting you', ended: 'Session ended. History cleared.', error: 'Connection ended' };
   return <div className="page">
     <header><a className="brand" href={import.meta.env.BASE_URL} aria-label="Ava First 72 home"><span className="brand-mark">a</span><span>Ava <span className="brand-light">First 72</span></span></a><span className="pilot">v0.1 · Private practice</span></header>
     <main>
