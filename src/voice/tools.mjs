@@ -2,6 +2,7 @@ export { searchTool } from '../luna/contracts.mjs';
 
 // Append only scoped guidance. Keep the session's accuracy and guest rules intact.
 export function guidanceFor(output) {
+  if (output.walking_question) return 'Explain the result and ask the walking question now. Wait for the client’s limit before retrying this confirmed journey. Do not offer a different destination first.';
   if (output.screening_question) return output.screening_question + ' Withhold shelter and abuse referrals until screening is complete.';
   if (output.kind === 'transit_journey') return output.status === 'planned'
     ? output.meeting ? 'Give only the calculated route and compare the estimated arrival with the published meeting start using meeting_arrival. If too tight or at or after the start, offer another meeting. Confirm the schedule and entrance with the directory. Do not ask for an intake cutoff.'

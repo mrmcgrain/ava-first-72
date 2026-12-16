@@ -351,3 +351,47 @@ test('Greyhound to André House uses both map pins and accepts the confirmed sta
   assert.deepEqual(s.calls[0].variables.from,{lat:33.435899,lon:-112.035612});
   assert.deepEqual(s.calls[0].variables.to,{lat:33.44533,lon:-112.08664});
 });
+
+test('walking limit asks once and retries the confirmed journey with the supplied total', async () => {
+  const raw = itinerary();
+  raw.legs[0].distance = 650;
+  raw.legs[2].distance = 763;
+  raw.legs[2].endTime = raw.endTime = at + 51 * minute;
+  for (const allowance of [{max_walk_minutes:25},{max_walk_miles:1}]) {
+    const s = setup({raw});
+    const ctx = context();
+    const args = {origin:request.origin,resource_id:request.resource_id,confirm_locations:true};
+    await s.planner.plan({...args,confirm_locations:false},ctx);
+    const first = await s.planner.plan(args,ctx);
+    assert.equal(first.status,'no_route');
+    assert.match(first.walking_question,/minutes or miles/);
+    assert.match(first.reason,/21 minutes.*0.88 miles/);
+    assert.deepEqual(first.itineraries,[]);
+    assert.equal(s.calls.length,1);
+    const second = await s.planner.plan({...args,...allowance},ctx);
+    assert.equal(second.status,'planned');
+    assert.equal(second.itineraries[0].walk_meters,1413);
+    assert.equal(second.itineraries[0].walk_minutes,21);
+    assert.equal(s.calls[1].variables.distance,allowance.max_walk_miles ? 1609.344 : 1800);
+    assert.deepEqual(s.calls[0].variables.from,s.calls[1].variables.from);
+    assert.deepEqual(s.calls[0].variables.to,s.calls[1].variables.to);
+  }
+});
+
+test('a short distance cap cannot be exceeded or repeatedly challenged', async () => {
+  const raw = itinerary();
+  raw.legs[0].distance = raw.legs[2].distance = 500;
+  const s = setup({raw}), ctx = context();
+  const args = {...s.args, max_walk_miles:0.5, confirm_locations:true};
+  await s.planner.plan(s.args,ctx);
+  const first = await s.planner.plan(args,ctx);
+  assert.equal(first.status,'no_route');
+  assert.ok(first.walking_question);
+  const second = await s.planner.plan({...args,max_walk_miles:0.6},ctx);
+  assert.equal(second.status,'no_route');
+  assert.equal(second.walking_question,undefined);
+  assert.deepEqual(second.itineraries,[]);
+  const invalid = setup({raw:{...raw,legs:[]}}), other=context();
+  await invalid.planner.plan(invalid.args,other);
+  assert.equal((await invalid.planner.plan(args,other)).walking_question,undefined);
+});

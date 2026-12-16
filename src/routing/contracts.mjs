@@ -5,7 +5,8 @@ export const journeyRequestSchema = z.object({
   origin: z.string().trim().min(4).max(200).describe('Combine the caller’s public landmark or both cross streets with their city, e.g. 19th Ave & Camelback Rd, Phoenix. No home address needed.'),
   confirm_locations: z.boolean(),
   destination_entrance: z.string().trim().min(4).max(200).optional(),
-  max_walk_minutes: z.number().int().min(0).max(120).optional(),
+  max_walk_minutes: z.number().int().min(0).max(120).optional().describe('Caller-reported total walking time across all legs. Omit when only a distance is given.'),
+  max_walk_miles: z.number().min(0).max(10).optional().describe('Caller-reported total walking distance in miles, including transfers. Use 0.5 for half a mile. Do not infer a time limit.'),
   walking_pace: z.enum(['standard', 'slow']).optional(),
   intake_cutoff: z.object({
     local_date: z.iso.date(),

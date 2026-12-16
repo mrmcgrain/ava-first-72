@@ -73,13 +73,17 @@ export function normalizeItinerary(raw, { departAt, maxWalkMinutes, bounds, upda
   if (!Array.isArray(raw.legs) || !raw.legs.length || raw.legs.length > 12) return null;
   let previous = departAt;
   let walking = 0;
+  let meters = 0;
   const legs = [];
   for (const leg of raw.legs) {
     const start = Number(leg.startTime), end = Number(leg.endTime);
     if (!['WALK','BUS'].includes(leg.mode) || !Number.isFinite(start) || !Number.isFinite(end) || end < start || start < previous - 1000
       || !withinBounds(leg.from || {}, bounds) || !withinBounds(leg.to || {}, bounds)) return null;
     previous = end;
-    if (leg.mode === 'WALK') walking += (end - start) / 1000;
+    if (leg.mode === 'WALK') {
+      walking += (end - start) / 1000;
+      meters += Number.isFinite(leg.distance) && leg.distance >= 0 ? leg.distance : NaN;
+    }
     if (leg.mode === 'BUS' && (!leg.route?.shortName || !leg.from?.stop || !leg.to?.stop)) return null;
     if (leg.mode === 'BUS' && updates && [...updates.canceledTrips].some((key) => {
       const [id, date] = key.split('|');
@@ -107,6 +111,7 @@ export function normalizeItinerary(raw, { departAt, maxWalkMinutes, bounds, upda
   const live = buses.filter((l) => l.basis === 'live').length;
   return {
     departure_at: legs[0].start_at, arrival_at: iso(arrival), duration_minutes: Math.ceil((arrival-departAt)/60_000),
+    walk_meters: Number.isFinite(meters) ? meters : null,
     walk_minutes: Math.ceil(walking/60), transfers: Math.max(0,buses.length-1),
     basis: !buses.length ? 'walking_network' : live === buses.length ? 'live' : live ? 'mixed_live_and_schedule' : 'scheduled',
     legs, intake: assessIntake(arrival, cutoff, departAt),
@@ -181,9 +186,13 @@ export function createJourneyPlanner({ luna, manifest, engineUrl, feeds, fetchIm
       const departAt = now();
       let updates = null, alerts = null;
       [updates, alerts] = await Promise.all([feeds.get('trips').catch(() => null), feeds.get('alerts').catch(() => null)]);
+      const speed = args.walking_pace === 'slow' ? .8 : 1.2;
+      const mile = 1609.344;
+      const maxMeters = args.max_walk_miles == null ? Infinity : args.max_walk_miles * mile;
+      const maxMinutes = args.max_walk_minutes ?? (Number.isFinite(maxMeters) ? 120 : 20);
       async function calculate(scheduled) {
         const clock = local(departAt);
-        const response = await fetchImpl(endpoint, { method: 'POST', headers: { 'Content-Type':'application/json' }, body: JSON.stringify({ query: PLAN_QUERY, variables: { from: { lat:origin.lat, lon:origin.lon }, to:{ lat:destination.lat, lon:destination.lon }, date:`${clock.year}-${clock.month}-${clock.day}`, time:`${clock.hour}:${clock.minute}:${clock.second}`, speed:args.walking_pace === 'slow' ? .8 : 1.2, distance:(args.max_walk_minutes ?? 20)*60*(args.walking_pace === 'slow' ? .8 : 1.2), scheduled } }), signal: AbortSignal.timeout(10_000) });
+        const response = await fetchImpl(endpoint, { method: 'POST', headers: { 'Content-Type':'application/json' }, body: JSON.stringify({ query: PLAN_QUERY, variables: { from: { lat:origin.lat, lon:origin.lon }, to:{ lat:destination.lat, lon:destination.lon }, date:`${clock.year}-${clock.month}-${clock.day}`, time:`${clock.hour}:${clock.minute}:${clock.second}`, speed, distance:Math.min(maxMeters, maxMinutes*60*speed), scheduled } }), signal: AbortSignal.timeout(10_000) });
         if (!response.ok) throw new Error('Journey engine unavailable.');
         const data = await response.json();
         if (data.errors?.length || !Array.isArray(data.data?.plan?.itineraries)) throw new Error('Invalid journey engine result.');
@@ -199,7 +208,11 @@ export function createJourneyPlanner({ luna, manifest, engineUrl, feeds, fetchIm
           if (plan.itineraries.some((i) => i.legs?.some((l) => l.transitLeg && l.realTime))) throw new Error('Unable to obtain a verified scheduled fallback.');
         }
       } catch { return { ...base, status: 'unavailable', reason: 'The journey engine could not calculate a trip. No bus number, boarding step or arrival estimate is available.' }; }
-      const itineraries = plan.itineraries.map((raw) => normalizeItinerary(raw, { departAt, maxWalkMinutes:args.max_walk_minutes ?? 20, bounds:manifest.bounds, updates, alertsFresh:Boolean(alerts), cutoff:base.meeting ? null : args.intake_cutoff })).filter(Boolean)
+      const valid = plan.itineraries.map((raw) => normalizeItinerary(raw, { departAt, maxWalkMinutes:120, bounds:manifest.bounds, updates, alertsFresh:Boolean(alerts), cutoff:base.meeting ? null : args.intake_cutoff })).filter(Boolean);
+      // OTP can return options over its search bound. Enforce total walking
+      // across all legs here, after cancellation and itinerary validity checks.
+      const itineraries = valid.filter(trip => trip.walk_minutes <= maxMinutes
+        && (maxMeters === Infinity || (trip.walk_meters != null && trip.walk_meters <= maxMeters)))
         .sort((a,b) => Number(b.intake.recommended_for_cutoff) - Number(a.intake.recommended_for_cutoff) || new Date(a.arrival_at)-new Date(b.arrival_at)).slice(0,3);
       if (base.meeting) {
         for (const trip of itineraries) {
@@ -211,9 +224,25 @@ export function createJourneyPlanner({ luna, manifest, engineUrl, feeds, fetchIm
           delete trip.intake;
         }
       }
+      const overLimit = !itineraries.length && valid.filter(trip => trip.walk_minutes > maxMinutes
+        || (trip.walk_meters != null && trip.walk_meters > maxMeters))
+        .sort((a,b) => a.walk_minutes - b.walk_minutes)[0];
+      const retry = !itineraries.length && context.walkAsked !== key && maxMinutes > 0 && maxMeters > 0
+        && (overLimit || (!plan.itineraries.length && !plan.routingErrors?.length));
+      if (retry) context.walkAsked = key;
+      else if (itineraries.length) delete context.walkAsked;
+      const limit = [args.max_walk_minutes != null || maxMeters === Infinity ? maxMinutes + ' minutes' : '',
+        maxMeters !== Infinity ? args.max_walk_miles + ' miles' : ''].filter(Boolean).join(' and ');
+      const walkReason = overLimit
+        ? 'One option needs about ' + overLimit.walk_minutes + ' minutes of walking'
+          + (overLimit.walk_meters == null ? '' : ' (' + (overLimit.walk_meters / mile).toFixed(2) + ' miles)')
+          + ' in total, beyond the limit of ' + limit + '.'
+        : 'I found no trip within the current search limits. That does not rule out other service.';
+      const question = 'How far are you comfortable walking in total, including transfers? You can give minutes or miles.';
       return {
         ...base, status: itineraries.length ? 'planned' : 'no_route', calculation_id: randomUUID(), itineraries,
-        reason: itineraries.length ? 'Calculated from the loaded walking network and Valley Metro schedule, with fresh matching live updates when available.' : 'No itinerary passed this bounded search and the walking limit. This does not prove no transit option exists.',
+        ...(retry ? { walking_question:question } : {}),
+        reason: itineraries.length ? 'Calculated from the loaded walking network and Valley Metro schedule, with fresh matching live updates when available.' : walkReason + (retry ? ' ' + question : ''),
         live_updates: { trip_updates: updates ? 'fresh_feed' : 'unavailable', service_alerts: alerts ? 'fresh_feed' : 'unavailable', checked_at: iso(now()) },
         sources: { schedule:manifest.schedule_source, schedule_archive:manifest.schedule_archive, feed_version:manifest.feed_version, valid_through:manifest.feed_end_date, graph_sha256:manifest.graph_sha256, streets:manifest.osm_source },
         warnings: [
