@@ -34,9 +34,11 @@ export function createSessionService({ provider, textProvider, luna, journeyPlan
   }
 
   async function startSession(connect, channel, record, ttl = sessionTtlMs) {
-    creationTimes = creationTimes.filter((at) => now() - at < creationWindowMs);
-    if (creationTimes.length >= creationLimit || sessions.size + starting >= maxSessions) throw new PublicError(429, 'session_limit', 'The guest test limit has been reached. End an active test or wait before trying again.');
-    creationTimes.push(now());
+    if (channel === 'sip' || channel === 'twilio') {
+      creationTimes = creationTimes.filter((at) => now() - at < creationWindowMs);
+      if (creationTimes.length >= creationLimit || sessions.size + starting >= maxSessions) throw new PublicError(429, 'session_limit', 'Phone capacity reached. Please try again later.');
+      creationTimes.push(now());
+    }
     starting += 1;
     try {
       const id = randomUUID();

@@ -98,16 +98,28 @@ test('Luna failure returns no fabricated candidate or recommendation', async (t)
   assert(!JSON.stringify(result).includes('private upstream detail'));
 });
 
-test('limits reserve setup capacity and bound creation and tool calls', async (t) => {
-  const s = await setup({ sessions: { maxSessions: 1, maxTools: 1, creationLimit: 1 } });
-  t.after(() => s.sessions.close());
-  const firstPromise = s.sessions.start(offer);
-  await assert.rejects(s.sessions.start(offer), (error) => error.status === 429);
-  const first = await firstPromise;
-  await s.sessions.execute(first.id, first.token, event);
-  await assert.rejects(s.sessions.execute(first.id, first.token, { ...event, call_id: 'new-call' }), (error) => error.status === 429);
-  await s.sessions.end(first.id, first.token);
-  await assert.rejects(s.sessions.start(offer), (error) => error.status === 429);
+test('browser guests can start concurrent voice and text sessions without a cooldown', async (t) => {
+  const { sessions } = await setup({ sessions: { textProvider: {}, maxTools: 1 } });
+  t.after(() => sessions.close());
+  const guests = await Promise.all(Array.from({ length: 6 }, (_, i) => i % 2 ? sessions.startText() : sessions.start(offer)));
+  assert.equal(sessions.diagnostics().active_sessions, 6);
+  const [first] = guests;
+  await sessions.execute(first.id, first.token, event);
+  await assert.rejects(sessions.execute(first.id, first.token, { ...event, call_id: 'new-call' }), (error) => error.status === 429);
+  await Promise.all(guests.map(({ id, token }) => sessions.end(id, token)));
+  await sessions.start(offer);
+  await sessions.startText();
+});
+
+test('phone sessions retain capacity and creation limits', async (t) => {
+  const { sessions } = await setup({ sessions: { textProvider: {}, maxSessions: 1, creationLimit: 2 } });
+  t.after(() => sessions.close());
+  for (let i = 0; i < 2; i++) {
+    const call = await sessions.startText(undefined, true);
+    await assert.rejects(sessions.startText(undefined, true), { code: 'session_limit' });
+    await sessions.end(call.id, call.token);
+  }
+  await assert.rejects(sessions.startText(undefined, true), { code: 'session_limit' });
 });
 
 test('expiry calls provider hangup and discards cached guest state', async (t) => {

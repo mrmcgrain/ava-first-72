@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Remove concurrent session and rolling start limits for browser voice and text guests. Phone limits remain unchanged.
+
 - Add a one-time resource text for Live SIP callers who confirm their mobile number and give separate spoken consent. The feature requires an approved Twilio Messaging Service and explicit runtime activation.
 
 - Open the private emergency shelter pilot with provider-reviewed Phoenix and Mesa referrals.

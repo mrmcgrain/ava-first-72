@@ -32,7 +32,7 @@ Only `response.done` triggers completed function execution. Waiting for the pare
 - `src/server.mjs` binds to `127.0.0.1:3072`, loads the selected catalog, creates Luna and voice services, and closes active remote calls on shutdown.
 - `src/config.mjs` reads `OPENAI_API_KEY` or the authorized `OPENAI_API_KEY_FILE`, `PORT`, `OPENAI_REALTIME_MODEL`, `CATALOG_BACKEND`, optional `DATABASE_URL`, optional `AVA_DEV_ORIGIN`, trusted HTTPS `AVA_PUBLIC_ORIGIN` and full-commit `AVA_RELEASE_SHA`.
 - Default voice model: `gpt-live-1.1`; output voice: `marin`; delegated backend: `gpt-6-sol`. Live provides transcript deltas and full-duplex conversation. Explicit Realtime rollback defaults to `gpt-realtime-2.1` with `gpt-4o-mini-transcribe` and server VAD.
-- Model output limit: 1,000 tokens including audio. Prompt requests at most 70 spoken words per turn. Default session duration: 300 seconds; maximum two concurrent sessions; four creation attempts per fifteen minutes; eight unique tools and twenty browser-observed model responses per session.
+- Model output limit: 1,000 tokens including audio. Prompt requests at most 70 spoken words per turn. Default session duration: 300 seconds; no browser guest concurrency or start limit; eight unique tools and twenty browser-observed model responses per session.
 - `fixtures/resources.json` contains one meals category and two authored fictional providers, reviewed for this synthetic scenario only.
 - `prisma/schema.prisma` contains only Category, Resource and ResourceCategory. `src/resources/prisma-catalog.mjs` validates a separate Ava database name and catalog metadata. No caller/history schema exists.
 
