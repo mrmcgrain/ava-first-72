@@ -10,12 +10,16 @@ export const validLiveId = (id) => typeof id === 'string' && /^[A-Za-z0-9_-]{1,2
 
 export function liveSessionConfig({ model = 'gpt-live-1.1', backendModel = 'gpt-6-sol', scenarioTime, fictional = true, transitEnabled = false, greeting = GREETING }, safetyId) {
   const options = { fictional, transitEnabled };
+  // Supply listening context before the first turn, before any tool runs.
+  const listening = !fictional && transitEnabled
+    ? ' Listen from the first syllable. A short place name before a pause can be the entire origin. Preserve it with the following request. Phoenix-area vocabulary includes Greyhound (grey hound), André House and Javelina Avenue. “Greyhound in Phoenix” names a station. “I’m in Phoenix” gives only a city. Never supply an unheard landmark. If the origin is unclear, ask which landmark or intersection the caller said before planning.'
+    : '';
   return {
     model,
     store: false,
     safety_identifier: safetyId,
     instructions: buildLiveInstructions(options),
-    input: [{ type: 'message', role: 'developer', content: [{ type: 'input_text', text: `Speak first. Say exactly: "${greeting}" Then listen to the caller.` }] }],
+    input: [{ type: 'message', role: 'developer', content: [{ type: 'input_text', text: `Speak first. Say exactly: "${greeting}" Then listen to the caller.${listening}` }] }],
     audio: { output: { voice: 'marin' } },
     client: { data_channel: { allowed_client_events: ['response.item.create', 'response.create', 'session.close'] } },
     delegation: {

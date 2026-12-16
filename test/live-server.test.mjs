@@ -66,3 +66,13 @@ test('Live failures are sanitized and a malformed connection is hung up when pos
   assert(urls.at(-1).endsWith('/live_orphan/hangup'));
   assert.equal(await malformed.hangup('../unsafe'), false);
 });
+
+test('initial listening context distinguishes a spoken station from city alone only for real transit', () => {
+  const opening = options => liveSessionConfig(options,'safe-id').input[0].content[0].text;
+  const real = opening({ fictional:false, transitEnabled:true });
+  assert.match(real,/Greyhound in Phoenix/);
+  assert.match(real,/only a city/);
+  assert.match(real,/Never supply an unheard landmark/);
+  assert.doesNotMatch(opening({ fictional:true, transitEnabled:true }),/Greyhound/);
+  assert.doesNotMatch(opening({ fictional:false, transitEnabled:false }),/Greyhound/);
+});
