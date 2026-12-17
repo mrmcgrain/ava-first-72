@@ -200,6 +200,6 @@ test('web and SIP send the same Ava Connect greeting regardless of admin history
     await provider.acceptSip('test-call', 'test-phone');
     assert.equal(openings.length, 2);
     assert.equal(openings[0], openings[1]);
-    assert.ok(openings[0].includes(`Say exactly: "Hi, you’ve reached Ava Connect. I’m Ava, your AI assistant for Ava 72. What local resources can I help you find today?"`));
+    assert.ok(openings[0].includes(`Say exactly: "Hi, you’ve reached Ava Connect. I’m Ava, your AI assistant. What local resources can I help you find today?"`));
   }
 });

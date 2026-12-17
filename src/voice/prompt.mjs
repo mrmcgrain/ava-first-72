@@ -1,6 +1,6 @@
 import { stationPolicy } from '../routing/greyhound.mjs';
 import { shelterPolicy } from '../luna/shelter.mjs';
-export const GREETING = 'Hi, you’ve reached Ava Connect. I’m Ava, your AI assistant for Ava 72. What local resources can I help you find today?';
+export const GREETING = 'Hi, you’ve reached Ava Connect. I’m Ava, your AI assistant. What local resources can I help you find today?';
 
 export function buildInstructions(scenarioTime, { fictional = true, transitEnabled = false } = {}) {
   if (!fictional) return importedInstructions({ transitEnabled });
