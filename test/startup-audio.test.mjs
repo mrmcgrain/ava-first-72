@@ -78,6 +78,18 @@ test('digital silence before and between queued phrases keeps the stream active'
 test('continuous remote sound still has a bounded wait',()=>{
   const {send,frame,messages}=setup();
   send('connected');
-  for(let i=0;i<1210;i++)frame(0,.5);
+  for(let i=0;i<2110;i++)frame(0,.5);
   assert.deepEqual(messages,['ready']);
+});
+
+test('a full greeting with the debugging notice finishes before queued speech plays', () => {
+  const { send, frame, messages } = setup();
+  send('connected');
+  const out = [];
+  for (let i = 0; i < 1600; i++) out.push(frame(i === 100 ? .25 : 0, .5));
+  assert.deepEqual(messages, []);
+  for (let i = 0; i < 300; i++) out.push(frame());
+  assert.deepEqual(messages, ['ready']);
+  assert.ok(out.indexOf(.25) > 1720);
+  assert.equal(out.filter(value => value === .25).length, 1);
 });

@@ -1,4 +1,4 @@
-# Ava First 72 v0.1
+# Ava Connect · Ava 72 v0.1
 
 Independent browser-voice test. Ava speaks with the caller and delegates lookup to Luna. The live catalog now stores the full downloaded 211 Arizona workbook and enables only meal-related call-first listings. Fictional fixtures remain available for isolated tests. The existing receptionist project is a read-only architectural reference.
 
@@ -6,7 +6,7 @@ This increment ends at the first guest lookup slice. Optional walking and Valley
 
 ## Use the private VPS test
 
-Open [Ava First 72](https://receptionist.nullcorp.dev/ava-first-72/) and sign in using the testing details in `.local/testing-access.txt`. Allow your browser to use the microphone, then click **Start microphone**. HTTPS supports microphone access from your phone or another computer. Use fictional callers and needs.
+Open [Ava Connect](https://receptionist.nullcorp.dev/ava-first-72/) and sign in using the testing details in `.local/testing-access.txt`. Allow your browser to use the microphone, then click **Start microphone**. HTTPS supports microphone access from your phone or another computer. Use fictional callers and needs.
 
 The [private GitHub repository](https://github.com/mrmcgrain/ava-first-72) runs checks and deploys successful `main` builds to the separate VPS service. See the [deployment runbook](docs/deployment.md) for the workflow, login recovery, service commands and rollback.
 

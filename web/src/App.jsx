@@ -84,7 +84,7 @@ export default function App() {
   const [audioBlocked, setAudioBlocked] = useState(false);
   const audioRef = useRef(null);
   const clientRef = useRef(null);
-  useEffect(() => { document.title = view === 'knowledge' ? 'Ava First 72 · Knowledge & scope' : 'Ava First 72 · Practice conversation'; }, [view]);
+  useEffect(() => { document.title = view === 'knowledge' ? 'Ava Connect · Knowledge & scope' : 'Ava Connect · Ava 72'; }, [view]);
   useEffect(() => {
     const update = () => setView(window.location.hash === '#knowledge' ? 'knowledge' : 'conversation');
     window.addEventListener('hashchange',update);
@@ -127,9 +127,9 @@ export default function App() {
   };
   const labels = { idle: 'Ready when you are', connecting: 'Connecting your microphone', live: listening ? 'Listening now' : 'Microphone on · Ava is greeting you', ended: 'Session ended. History cleared.', error: 'Connection ended' };
   return <div className="page">
-    <header><a className="brand" href={import.meta.env.BASE_URL} aria-label="Ava First 72 home"><span className="brand-mark">a</span><span>Ava <span className="brand-light">First 72</span></span></a><span className="pilot">v0.1 · Private practice</span></header>
+    <header><a className="brand" href={import.meta.env.BASE_URL} aria-label="Ava Connect home"><span className="brand-mark">a</span><span>Ava <span className="brand-light">Connect</span></span></a><span className="pilot">v0.1 · Private practice</span></header>
     <main>
-      <div className={`intro ${view==='knowledge' ? 'knowledge-intro' : ''}`}><p className="eyebrow">{view==='knowledge' ? 'Connected knowledge' : 'A place to start'}</p><h1>{view==='knowledge' ? <>What Ava<br/>can use.</> : <>One conversation.<br/>One next step.</>}</h1><p className="lead">{view==='knowledge' ? 'See what Luna can search now, what is stored for later, and the current limits of the pilot.' : 'Tell Ava what you need. Luna checks the resource records, and Ava talks through what she finds.'}</p></div>
+      <div className={`intro ${view==='knowledge' ? 'knowledge-intro' : ''}`}><p className="eyebrow">{view==='knowledge' ? 'Connected knowledge' : 'Ava 72 · Local resources'}</p><h1>{view==='knowledge' ? <>What Ava<br/>can use.</> : <>One conversation.<br/>One next step.</>}</h1><p className="lead">{view==='knowledge' ? 'See what Luna can search now, what is stored for later, and the current limits of the pilot.' : 'Tell Ava what you need. Luna checks the resource records, and Ava talks through what she finds.'}</p></div>
       <div className="dashboard-tabs" role="tablist" aria-label="Ava dashboard" onKeyDown={tabsKeyDown}><button id="conversation-tab" role="tab" aria-selected={view==='conversation'} aria-controls="conversation-panel" tabIndex={view==='conversation' ? 0 : -1} onClick={()=>selectView('conversation')}>Conversation{status==='live' && <span className="dashboard-live" aria-label="Microphone live"/>}</button><button id="knowledge-tab" role="tab" aria-selected={view==='knowledge'} aria-controls="knowledge-panel" tabIndex={view==='knowledge' ? 0 : -1} onClick={()=>selectView('knowledge')}>Knowledge &amp; scope<span aria-hidden="true">↗</span></button></div>
       <div id="knowledge-panel" role="tabpanel" aria-labelledby="knowledge-tab" hidden={view!=='knowledge'}><KnowledgeScope visible={view==='knowledge'} onSnapshot={setKnowledge}/></div>
       <div id="conversation-panel" role="tabpanel" aria-labelledby="conversation-tab" hidden={view!=='conversation'}>
@@ -161,6 +161,6 @@ export default function App() {
       <p className="scope-note">{health?.capabilities?.routing ? 'Resource lookup and bus journey estimates · Confirm both locations and the actual intake cutoff · Combined plans and saving come later' : 'Resource lookup · Journey planning is not enabled on this instance · Combined plans and saving come later'}</p>
       </div>
     </main>
-    <footer><span>Ava First 72</span><span>Listen. Find. Take the next step.</span></footer>
+    <footer><span>Ava Connect</span><span>Listen. Find. Take the next step.</span></footer>
   </div>;
 }

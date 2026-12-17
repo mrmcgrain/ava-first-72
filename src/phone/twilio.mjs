@@ -1,3 +1,4 @@
+import { callGreeting } from '../voice/prompt.mjs';
 import { createHmac, timingSafeEqual } from 'node:crypto';
 
 export const TWILIO_VOICE_PATH = '/api/twilio/voice';
@@ -117,7 +118,7 @@ export function createTwilioVoice({ sessions, config, history }) {
             renewLease(call);
           }
           const catalogNotice = session.fictional ? 'This is a practice call. The resources are fictional. ' : '';
-          const greeting = `${catalogNotice}Hi, this is Ava First 72. I’m an AI assistant for finding local resources. ${history ? 'This call is transcribed and saved for debugging. ' : ''}What can I help you find today?`;
+          const greeting = catalogNotice + callGreeting(Boolean(history));
           record?.turn('ava', greeting);
           return gather(call, greeting);
         } catch {

@@ -36,7 +36,8 @@ test('session setup posts multipart SDP and only Ava tool config with a server-o
   assert.equal(payload.max_output_tokens, 1000);
   assert.equal(payload.audio.output.voice, 'marin');
   assert(!JSON.stringify(session).includes(config.apiKey));
-  assert.equal(session.greeting, 'What can I help you with today?');
+  assert.equal(session.greeting, 'Hi, you’ve reached Ava Connect. I’m Ava, your AI assistant for Ava 72. What local resources can I help you find today?');
+  assert.ok(payload.instructions.includes(session.greeting));
 });
 
 test('session configuration scopes disabled features and protects source accuracy', () => {

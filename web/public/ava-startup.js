@@ -3,7 +3,7 @@
 class AvaStartup extends AudioWorkletProcessor {
   constructor() {
     super();
-    this.queue = new Float32Array(sampleRate * 15);
+    this.queue = new Float32Array(sampleRate * 24);
     this.read = this.write = this.lastSpeech = 0;
     this.connected = this.lastRemote = -1;
     this.port.onmessage = ({data}) => {
@@ -39,7 +39,7 @@ class AvaStartup extends AudioWorkletProcessor {
       // The seven-second fallback applies only if no greeting arrived.
       // Bound even a continuously active remote stream below the ring capacity.
       const elapsed = this.write - this.connected;
-      const timeout = this.lastRemote < 0 ? 7 : 12;
+      const timeout = this.lastRemote < 0 ? 7 : 21;
       if (this.connected < 0 || (!finished && elapsed < timeout * sampleRate)) {
         // Digital silence can leave the Live audio clock waiting for its first packet.
         for (let i = 0; i < out.length; i++) out[i] = this.roomTone();

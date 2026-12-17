@@ -63,7 +63,7 @@ const liveSip = sipSessions && createLiveSip({ sessions: sipSessions, provider: 
 const knowledge = createKnowledgeService({ catalog, config: browserConfig, sipConfigured: Boolean(liveSip), channelGates });
 const app = createApp({ sessions, config: browserConfig, catalogKind: catalog.kind, catalogSummary: catalog.summary, knowledge, phoneSessions, liveSip, channelGates, history });
 const server = app.listen(config.port, '127.0.0.1', () => {
-  console.log(`Ava First 72: http://localhost:${config.port}. Catalog: ${catalog.kind}.`);
+  console.log(`Ava Connect: http://localhost:${config.port}. Catalog: ${catalog.kind}.`);
   console.log(`Guest mode. Voice ${config.apiKey ? 'configured' : 'not configured'}. Transit ${config.transitEnabled ? 'configured' : 'disabled'}. Debug history ${history ? 'enabled' : 'disabled'}.`);
 });
 let closing = false;

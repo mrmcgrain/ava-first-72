@@ -2,13 +2,13 @@ import { PublicError } from './realtime.mjs';
 import { smsInstructions, smsTools } from '../phone/summary-sms.mjs';
 import { searchTool } from './tools.mjs';
 import { journeyTool } from '../routing/contracts.mjs';
-import { GREETING } from './prompt.mjs';
+import { callGreeting } from './prompt.mjs';
 import { buildLiveInstructions, buildLiveBackendInstructions } from './live-prompt.mjs';
 
 const SESSIONS_URL = 'https://api.openai.com/v1/live/sessions';
 export const validLiveId = (id) => typeof id === 'string' && /^[A-Za-z0-9_-]{1,256}$/.test(id);
 
-export function liveSessionConfig({ model = 'gpt-live-1.1', backendModel = 'gpt-6-sol', scenarioTime, fictional = true, transitEnabled = false, greeting = GREETING }, safetyId) {
+export function liveSessionConfig({ model = 'gpt-live-1.1', backendModel = 'gpt-6-sol', scenarioTime, fictional = true, transitEnabled = false, debugHistoryPath }, safetyId) {
   const options = { fictional, transitEnabled };
   // Supply listening context before the first turn, before any tool runs.
   const listening = !fictional && transitEnabled
@@ -19,7 +19,7 @@ export function liveSessionConfig({ model = 'gpt-live-1.1', backendModel = 'gpt-
     store: false,
     safety_identifier: safetyId,
     instructions: buildLiveInstructions(options),
-    input: [{ type: 'message', role: 'developer', content: [{ type: 'input_text', text: `Speak first. Say exactly: "${greeting}" Then listen to the caller.${listening}` }] }],
+    input: [{ type: 'message', role: 'developer', content: [{ type: 'input_text', text: `Speak first. Say exactly: "${callGreeting(Boolean(debugHistoryPath))}" Then listen to the caller.${listening}` }] }],
     audio: { output: { voice: 'marin' } },
     client: { data_channel: { allowed_client_events: ['response.item.create', 'response.create', 'session.close'] } },
     delegation: {
@@ -87,9 +87,6 @@ export function createLiveProvider({ apiKey, fetchImpl = fetch, setupTimeoutMs =
       const { client, ...session } = liveSessionConfig({
         ...config,
         model: 'gpt-live-1.1',
-        greeting: 'Hi, this is Ava First 72. I’m an AI assistant for finding local resources. ' +
-          (config.debugHistoryPath ? 'This call is transcribed and saved for debugging. ' : '') +
-          'What can I help you find today?',
       }, safetyId);
       session.instructions = session.instructions.replace('browser test', 'phone pilot');
       if (config.summarySms) {

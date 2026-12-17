@@ -105,7 +105,7 @@ for (const smsEnabled of [false, true]) test(`signed inbound GPT-Live SIP runs m
   assert.equal(setup.type, 'live');
   assert.deepEqual(setup.audio, { output: { voice: 'marin' } });
   assert.equal(setup.store, false);
-  assert.match(setup.input[0].content[0].text, /Hi, this is Ava First 72/);
+  assert.match(setup.input[0].content[0].text, /Hi, you’ve reached Ava Connect/);
   assert.deepEqual(setup.delegation.responses.tools.map((tool) => tool.name), ['luna_search_resources', ...(smsEnabled ? ['ava_prepare_summary_sms', 'ava_finish_summary_sms'] : [])]);
   assert.equal(socket.url, `wss://api.openai.com/v1/live/sessions/${callId}/attach`);
   assert.equal(socket.options.headers.Authorization, 'Bearer test-only');
@@ -182,4 +182,24 @@ for (const smsEnabled of [false, true]) test(`signed inbound GPT-Live SIP runs m
   ]);
   assert.equal(sessions.diagnostics().active_sessions, 0);
   assert.match(decisions.at(-1).url, /\/hangup$/);
+});
+
+test('web and SIP send the same Ava Connect greeting with the applicable disclosure', async () => {
+  for (const debugHistoryPath of [undefined, 'test-only']) {
+    const openings = [];
+    const provider = createLiveProvider({
+      apiKey: 'test-only', fictional: false, transitEnabled: true, debugHistoryPath,
+      fetchImpl: async (url, { body }) => {
+        const { session } = JSON.parse(body);
+        openings.push(session.input[0].content[0].text);
+        return Response.json({ session: { id: 'test-call' }, transport: { type: 'webrtc', sdp: 'v=0\r\n' } });
+      },
+    });
+    await provider.open('v=0\r\n', 'test-web');
+    await provider.acceptSip('test-call', 'test-phone');
+    assert.equal(openings.length, 2);
+    assert.equal(openings[0], openings[1]);
+    const notice = debugHistoryPath ? 'This call is transcribed and saved for debugging. ' : '';
+    assert.ok(openings[0].includes(`Say exactly: "Hi, you’ve reached Ava Connect. I’m Ava, your AI assistant for Ava 72. ${notice}What local resources can I help you find today?"`));
+  }
 });

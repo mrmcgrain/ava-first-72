@@ -1,6 +1,6 @@
 import { createHash, randomBytes, randomUUID, timingSafeEqual } from 'node:crypto';
 import { searchRequestSchema, toolEnvelopeSchema } from '../luna/contracts.mjs';
-import { GREETING } from './prompt.mjs';
+import { callGreeting } from './prompt.mjs';
 import { guidanceFor } from './tools.mjs';
 import { PublicError } from './realtime.mjs';
 import { journeyRequestSchema } from '../routing/contracts.mjs';
@@ -56,7 +56,7 @@ export function createSessionService({ provider, textProvider, luna, journeyPlan
       }
       sessions.set(id, entry);
       if (channel === 'browser_voice' && ttl === null) refreshBrowserLease(entry);
-      const session = { id, token, fictional, greeting: GREETING, expiresAt, maxResponses };
+      const session = { id, token, fictional, greeting: callGreeting(Boolean(connection && record)), expiresAt, maxResponses };
       return connection ? { ...session, debugHistory: Boolean(record), answerSdp: connection.answerSdp, protocol: connection.protocol || 'realtime' } : session;
     } finally { starting -= 1; }
   }
