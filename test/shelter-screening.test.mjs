@@ -27,3 +27,16 @@ test('unreviewed abuse locations cannot leak through another service gate', () =
   }
   assert.equal(canRefer({name:'Substance abuse support'},new Set(['substance-use'])), true);
 });
+
+test('public shelters without demographic requirements qualify as call-first leads', () => {
+  const scope = new Set(['shelter']);
+  const client = {age:37,gender:'male'};
+  for (const eligibility_text of [null, '', 'No restrictions', 'Adults 18+', 'Adults age 18 and older']) {
+    assert.equal(canRefer({name:'General shelter',eligibility_text},scope,client),true);
+  }
+  for (const name of ['Women’s emergency shelter','Youth emergency shelter','Confidential emergency shelter',
+    'Domestic violence emergency shelter','Emergency shelter referrals','Emergency shelter for ages 18-24']) {
+    assert.equal(canRefer({name},scope,client),false);
+  }
+  assert.match(buildInstructions(null,{fictional:false}), /call to confirm intake and bed availability/);
+});

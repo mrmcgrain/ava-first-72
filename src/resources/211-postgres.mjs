@@ -78,7 +78,11 @@ export async function load211PostgresCatalog(url, { shelterPilot = false } = {})
       if (shelterPilot && !gates.some(({ key }) => key === 'shelter')) {
         const { key, label } = gateDefinitions.find(({ key }) => key === 'shelter');
         gates.push({ key, label, enabled: true });
-        resource_gates.push(...gateAssignments(data, key));
+      }
+      // Existing pilot imports may still have only the two original mappings.
+      if (shelterPilot && gates.some(g => g.key === 'shelter' && g.enabled)) {
+        const assigned = new Set(resource_gates.filter(row => row.gate_key === 'shelter').map(row => row.resource_id));
+        resource_gates.push(...gateAssignments(data, 'shelter').filter(row => !assigned.has(row.resource_id)));
       }
       return includeTreatmentDirectory({ ...data, gates: gates.map((gate) => ({ ...gate, enabled: gateOverrides[gate.key] ?? gate.enabled })), resource_gates });
     } catch (error) { await client.query('ROLLBACK').catch(() => {}); throw error; }

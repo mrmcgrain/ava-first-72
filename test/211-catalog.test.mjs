@@ -127,6 +127,13 @@ test('PostgreSQL import round-trips every field, is idempotent, and preserves ga
   t.after(() => pilot.close());
   assert.equal((await pilot.snapshot()).gates.find(({ key }) => key === 'shelter').enabled, false);
 
+  await pool.query("DELETE FROM luna211.resource_gates WHERE gate_key='shelter' AND resource_id NOT IN ('R0115','R0136')");
+  await pool.query("UPDATE luna211.gates SET enabled=true WHERE key='shelter'");
+  const refreshed = await pilot.snapshot();
+  assert(resourceAccess(refreshed).allowed.get('R0085').has('shelter'));
+  assert.equal(refreshed.resource_gates.filter(r => r.gate_key === 'shelter' && r.resource_id === 'R0115').length, 1);
+  await pool.query("UPDATE luna211.gates SET enabled=false WHERE key='shelter'");
+  await import211Catalog(pool,data);
   const stored=await catalog.snapshot();
   assert.deepEqual(stored.resources,data.resources);assert.equal(stored.memberships.length,896);
   const r=await createLuna({catalog,scenarioTime:null}).searchResources(input(['meals']));assert(r.call_first);assert.equal(r.fictional,false);
@@ -228,7 +235,7 @@ test('reviewed treatment directory distinguishes detox, outpatient and residenti
   assert.equal(snapshot.imported_summary.resource_count, 712);
 });
 
-test('the shelter gate exposes only reviewed emergency referrals and keeps availability unknown', async () => {
+test('the shelter gate screens individual restrictions and keeps availability unknown', async () => {
   const search = (luna, need, city, constraints = {}) => luna.searchResources({
     ...input([need]), constraints, origin: { description: city, confidence: 'caller_reported' },
   });
@@ -246,14 +253,23 @@ test('the shelter gate exposes only reviewed emergency referrals and keeps avail
   for (const [city, id, gender] of [['Phoenix','R0115','male'], ['85201','R0136','female']]) {
     for (const need of ['shelter', id]) {
       for (const constraints of [{age:30,gender}, {age:17,gender:gender === 'male' ? 'female' : 'male'}, {age:25,gender:'nonbinary'}]) {
-        assert.deepEqual((await search(luna, need, city, constraints)).candidates, []);
+        const ids = (await search(luna, need, city, constraints)).candidates.map(r => r.id);
+        assert.deepEqual(ids, city === 'Phoenix' && need === 'shelter' && constraints.age >= 18 ? ['R0085'] : []);
       }
     }
     assert.equal(await luna.resolveJourneyDestination(id), null);
   }
   const phoenix = await search(luna, 'emergency shelter tonight', 'Phoenix', { age: 18, gender: 'female' });
-  assert.deepEqual(phoenix.candidates.map(({ id }) => id), ['R0115']);
-  const [halle] = phoenix.candidates;
+  assert.deepEqual(phoenix.candidates.map(r => r.id).sort(), ['R0085','R0115']);
+  const halle = phoenix.candidates.find(r => r.id === 'R0115');
+  const client = {age:37,gender:'male'};
+  for (const [city,id] of [['Phoenix','R0085'],['Tempe','R0091'],['Chandler','R0135'],['Mesa','R0136']]) {
+    const result = await search(luna, 'emergency shelter tonight', city, client);
+    assert.deepEqual(result.candidates.map(r => r.id), [id]);
+    assert.equal(result.call_first.record_id, id);
+    assert.equal(result.primary, null);
+    assert.equal(result.candidates[0].screening.intake_status, 'unknown');
+  }
   assert.deepEqual(halle.enabled_service_scope, ['shelter']);
   assert.equal(halle.contact.phone, '602-362-5833');
   assert.equal(halle.address, null);
@@ -276,4 +292,35 @@ test('Greyhound provides Phoenix city context for referrals without restricting 
   });
   assert.equal(result.origin.description,'Phoenix');
   assert.equal(result.candidates[0].id,'R0592');
+});
+
+test('browser voice relay returns a call-first Phoenix intake for a 37-year-old man', async t => {
+  const sessions = createSessionService({
+    provider: { open: async () => ({callId:'rtc_shelter',answerSdp:'v=0'}), hangup: async () => true },
+    luna: service(['shelter','housing','meals']), fictional: false,
+  });
+  t.after(() => sessions.close());
+  const session = await sessions.start('v=0\r\nm=audio 9 RTP/AVP 0\r\n');
+  const {output} = await sessions.execute(session.id, session.token, {
+    name:'luna_search_resources', call_id:'shelter-one',
+    arguments: {...input(['shelter']), constraints:{age:37,gender:'male'}},
+  });
+  assert.deepEqual(output.candidates.map(r => r.id), ['R0085']);
+  assert.equal(output.call_first.record_id, 'R0085');
+  assert.match(output.candidates[0].intake_text, /in person/);
+  assert.equal(output.primary, null);
+});
+
+test('an unrestricted public shelter passes both catalog gates without an age or gender tag', async () => {
+  const snapshot = structuredClone(data);
+  const row = snapshot.resources.find(r => r.id === 'R0091');
+  Object.assign(row, {id:'sample', name:'Community Shelter', description:'Emergency shelter', eligibility_text:null, intake_text:'Call to confirm'});
+  for (const m of snapshot.memberships) if (m.resource_id === 'R0091') m.resource_id = row.id;
+  snapshot.gates = [{key:'shelter',enabled:true}];
+  snapshot.resource_gates = gateAssignments(snapshot,'shelter');
+  const luna = createLuna({catalog:{snapshot:async()=>snapshot},scenarioTime:null});
+  const result = await luna.searchResources({...input(['shelter']),constraints:{age:37,gender:'male'},
+    origin:{description:'Tempe',confidence:'caller_reported'}});
+  assert.equal(result.call_first.record_id, row.id);
+  assert.equal(result.primary, null);
 });

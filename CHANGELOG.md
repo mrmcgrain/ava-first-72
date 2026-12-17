@@ -1,6 +1,7 @@
 # Changelog
 
 ## Unreleased
+- Expand public shelter and intake matching for adults, including unrestricted call-first leads. Preserve confidential address screening.
 - Ava Connect is the brand and Ava 72 is its local resource service. Phone and browser calls share one introduction. Browser audio waits for longer greetings.
 
 - Remove concurrent session and rolling start limits for browser voice and text guests. Phone limits remain unchanged.

@@ -1,3 +1,4 @@
+import { shelterRule } from '../luna/shelter.mjs';
 import substanceUseReviews from '../../catalog/211-substance-use-reviewed.json' with { type: 'json' };
 
 import shelterReviews from '../../catalog/211-shelter-reviewed.json' with { type: 'json' };
@@ -24,7 +25,7 @@ export function gateAssignments(data, gateKey) {
       if (!gate.exports.some((id) => groups.has(id))) continue;
       // Candidate service scope only. This never marks a provider as verified.
       if (gate.key === 'meals' && !/\b(meals?|breakfast|lunch|dinner|soup kitchen)\b/i.test(`${resource.name} ${resource.description}`)) continue;
-      if (gate.key === 'shelter' && !matchingReview(shelterReviews, resource)) continue;
+      if (gate.key === 'shelter' && !shelterRule(resource)) continue;
       rows.push({ resource_id: resource.id, gate_key: gate.key });
     }
   }
@@ -40,7 +41,7 @@ export function resourceAccess(snapshot) {
     if (!enabled.has(row.gate_key)) continue;
     const record = records.get(row.resource_id);
     if (row.gate_key === 'substance-use' && !record?.provider_review?.directory && !matchingReview(substanceUseReviews, record)) continue;
-    if (row.gate_key === 'shelter' && !matchingReview(shelterReviews, record)) continue;
+    if (row.gate_key === 'shelter' && !shelterRule(record)) continue;
     if (!allowed.has(row.resource_id)) allowed.set(row.resource_id, new Set());
     allowed.get(row.resource_id).add(row.gate_key);
   }
