@@ -184,13 +184,14 @@ for (const smsEnabled of [false, true]) test(`signed inbound GPT-Live SIP runs m
   assert.match(decisions.at(-1).url, /\/hangup$/);
 });
 
-test('web and SIP send the same Ava Connect greeting with the applicable disclosure', async () => {
+test('web and SIP send the same Ava Connect greeting regardless of admin history', async () => {
   for (const debugHistoryPath of [undefined, 'test-only']) {
     const openings = [];
     const provider = createLiveProvider({
       apiKey: 'test-only', fictional: false, transitEnabled: true, debugHistoryPath,
       fetchImpl: async (url, { body }) => {
         const { session } = JSON.parse(body);
+        assert.equal(session.instructions.includes("saves call transcripts for private admin review"), Boolean(debugHistoryPath));
         openings.push(session.input[0].content[0].text);
         return Response.json({ session: { id: 'test-call' }, transport: { type: 'webrtc', sdp: 'v=0\r\n' } });
       },
@@ -199,7 +200,6 @@ test('web and SIP send the same Ava Connect greeting with the applicable disclos
     await provider.acceptSip('test-call', 'test-phone');
     assert.equal(openings.length, 2);
     assert.equal(openings[0], openings[1]);
-    const notice = debugHistoryPath ? 'This call is transcribed and saved for debugging. ' : '';
-    assert.ok(openings[0].includes(`Say exactly: "Hi, you’ve reached Ava Connect. I’m Ava, your AI assistant for Ava 72. ${notice}What local resources can I help you find today?"`));
+    assert.ok(openings[0].includes(`Say exactly: "Hi, you’ve reached Ava Connect. I’m Ava, your AI assistant for Ava 72. What local resources can I help you find today?"`));
   }
 });

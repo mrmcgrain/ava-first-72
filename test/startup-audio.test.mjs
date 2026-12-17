@@ -82,7 +82,7 @@ test('continuous remote sound still has a bounded wait',()=>{
   assert.deepEqual(messages,['ready']);
 });
 
-test('a full greeting with the debugging notice finishes before queued speech plays', () => {
+test('a long greeting finishes before queued speech plays', () => {
   const { send, frame, messages } = setup();
   send('connected');
   const out = [];

@@ -125,7 +125,7 @@ export default function App() {
     const next = event.key==='Home' ? 'conversation' : event.key==='End' ? 'knowledge' : view==='knowledge' ? 'conversation' : 'knowledge';
     selectView(next); document.getElementById(`${next}-tab`)?.focus();
   };
-  const labels = { idle: 'Ready when you are', connecting: 'Connecting your microphone', live: listening ? 'Listening now' : 'Microphone on · Ava is greeting you', ended: 'Session ended. History cleared.', error: 'Connection ended' };
+  const labels = { idle: 'Ready when you are', connecting: 'Connecting your microphone', live: listening ? 'Listening now' : 'Microphone on · Ava is greeting you', ended: 'Session ended. On-screen transcript cleared.', error: 'Connection ended' };
   return <div className="page">
     <header><a className="brand" href={import.meta.env.BASE_URL} aria-label="Ava Connect home"><span className="brand-mark">a</span><span>Ava <span className="brand-light">Connect</span></span></a><span className="pilot">v0.1 · Private practice</span></header>
     <main>
@@ -153,7 +153,7 @@ export default function App() {
           <div className="transcript" role="log" aria-label="Temporary conversation transcript" aria-live="polite">{turns.length ? turns.map((turn) => <div className="turn" key={turn.id}><span>{turn.role}</span><p>{turn.text}</p></div>) : <p className="transcript-empty">Your conversation will appear here while the microphone is connected.</p>}</div>
           </>}
           {mode === 'text' && error && !health && <p className="error" role="alert">{error}</p>}
-          <p className="privacy">No account needed. {health?.debug_history ? 'Transcripts are saved for private debugging.' : 'Conversations are temporary.'} {mode === 'text' ? 'Messages are' : 'Audio is'} processed by OpenAI, and API usage is billable. {mode === 'text' && ' Text chats end after five minutes.'} {health?.debug_history && <a href={`${import.meta.env.BASE_URL}admin`}>Admin dashboard</a>}{health?.capabilities?.routing && ' For route lookups, use a public landmark or intersection. Supplied locations go to OpenStreetMap geocoding. Journey calculation runs on our private server.'}</p>
+          <p className="privacy">No account needed. {health?.debug_history ? 'Transcripts are saved for private admin review.' : 'Conversations are temporary.'} {mode === 'text' ? 'Messages are' : 'Audio is'} processed by OpenAI, and API usage is billable. {mode === 'text' && ' Text chats end after five minutes.'} {health?.debug_history && <a href={`${import.meta.env.BASE_URL}admin`}>Admin dashboard</a>}{health?.capabilities?.routing && ' For route lookups, use a public landmark or intersection. Supplied locations go to OpenStreetMap geocoding. Journey calculation runs on our private server.'}</p>
           <audio ref={audioRef} autoPlay />
         </section>
         <section className="findings" aria-labelledby="findings-title"><div className="section-top"><div><p className="eyebrow">Behind the conversation</p><h2 id="findings-title">Luna's findings</h2></div><span className="record-count">{realListings ? `${enabledCount} listings enabled` : 'Reviewed fixtures'}</span></div><ResourceResult result={result}/></section>

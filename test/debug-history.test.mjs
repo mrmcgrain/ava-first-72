@@ -29,6 +29,9 @@ test('debug history persists private call and text turns while only text keeps i
     const browser = await sessions.start('v=0\r\nm=audio test');
     const sipRecord = history.start('sip', 'mock-sip');
     const sip = await sessions.startSip('mock-sip', sipRecord);
+    assert.equal(browser.debugHistory, true);
+    assert.equal(browser.greeting, sip.greeting);
+    assert.doesNotMatch(browser.greeting, /debug|transcrib/i);
     const chat = await sessions.startText();
     await sessions.sendText(chat.id, chat.token, 'Example chat');
     assert.equal(browser.expiresAt, null);
@@ -50,6 +53,9 @@ test('debug history persists private call and text turns while only text keeps i
     const { conversations } = await (await fetch(url, options)).json();
     assert.equal(conversations.length, 3);
     assert.equal((await fetch(`${url}/${conversations[0].id}`)).status, 401);
+    const phoneId = conversations.find((row) => row.channel === 'sip').id;
+    const phone = await (await fetch(`${url}/${phoneId}`, options)).json();
+    assert.deepEqual(phone.transcript.map((turn) => turn.text), ['Example phone call']);
     const browserId = conversations.find((row) => row.channel === 'browser_voice').id;
     const detail = await (await fetch(`${url}/${browserId}`, options)).json();
     assert.deepEqual(detail.transcript.map((turn) => turn.text), ['Example browser call']);

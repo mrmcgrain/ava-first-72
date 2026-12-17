@@ -1,4 +1,4 @@
-import { buildInstructions, callGreeting } from './prompt.mjs';
+import { buildInstructions } from './prompt.mjs';
 import { searchTool } from './tools.mjs';
 import { journeyTool } from '../routing/contracts.mjs';
 
@@ -8,12 +8,12 @@ export class PublicError extends Error {
 
 const CALLS_URL = 'https://api.openai.com/v1/realtime/calls';
 
-export function sessionConfig({ model, scenarioTime, debugHistoryPath, fictional = true, transitEnabled = false }) {
+export function sessionConfig({ model, scenarioTime, fictional = true, transitEnabled = false }) {
   return {
     type: 'realtime',
     model,
     output_modalities: ['audio'],
-    instructions: buildInstructions(scenarioTime, { fictional, transitEnabled, greeting: callGreeting(Boolean(debugHistoryPath)) }),
+    instructions: buildInstructions(scenarioTime, { fictional, transitEnabled }),
     max_output_tokens: 1000,
     audio: {
       input: { transcription: { model: 'gpt-4o-mini-transcribe', language: 'en' }, turn_detection: { type: 'server_vad', create_response: true, interrupt_response: true, silence_duration_ms: 650 } },
@@ -24,13 +24,13 @@ export function sessionConfig({ model, scenarioTime, debugHistoryPath, fictional
   };
 }
 
-export function createRealtimeProvider({ apiKey, model, scenarioTime, debugHistoryPath, fictional = true, transitEnabled = false, fetchImpl = fetch, setupTimeoutMs = 20_000 }) {
+export function createRealtimeProvider({ apiKey, model, scenarioTime, fictional = true, transitEnabled = false, fetchImpl = fetch, setupTimeoutMs = 20_000 }) {
   return Object.freeze({
     async open(sdp, safetyId) {
       if (!apiKey) throw new PublicError(503, 'voice_not_configured', 'OpenAI voice is not configured on this server.');
       const form = new FormData();
       form.set('sdp', sdp);
-      form.set('session', JSON.stringify(sessionConfig({ model, scenarioTime, debugHistoryPath, fictional, transitEnabled })));
+      form.set('session', JSON.stringify(sessionConfig({ model, scenarioTime, fictional, transitEnabled })));
       let response;
       try {
         response = await fetchImpl(CALLS_URL, {

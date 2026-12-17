@@ -2,14 +2,14 @@ import { PublicError } from './realtime.mjs';
 import { smsInstructions, smsTools } from '../phone/summary-sms.mjs';
 import { searchTool } from './tools.mjs';
 import { journeyTool } from '../routing/contracts.mjs';
-import { callGreeting } from './prompt.mjs';
+import { GREETING } from './prompt.mjs';
 import { buildLiveInstructions, buildLiveBackendInstructions } from './live-prompt.mjs';
 
 const SESSIONS_URL = 'https://api.openai.com/v1/live/sessions';
 export const validLiveId = (id) => typeof id === 'string' && /^[A-Za-z0-9_-]{1,256}$/.test(id);
 
 export function liveSessionConfig({ model = 'gpt-live-1.1', backendModel = 'gpt-6-sol', scenarioTime, fictional = true, transitEnabled = false, debugHistoryPath }, safetyId) {
-  const options = { fictional, transitEnabled };
+  const options = { fictional, transitEnabled, transcriptSaved: Boolean(debugHistoryPath) };
   // Supply listening context before the first turn, before any tool runs.
   const listening = !fictional && transitEnabled
     ? ' Listen from the first syllable. A short place name before a pause can be the entire origin. Preserve it with the following request. Local transit phrases include “Greyhound in Phoenix”, “at Greyhound”, “André House” and “East Javelina Avenue”. The first word can be the bus station name Greyhound, pronounced GRAY-hound. Never supply an unheard landmark. If you get only a city for a trip from Phoenix, ask right away: “Are you starting at Greyhound or somewhere else in Phoenix?” Wait for the answer. Do not use the station unless the caller names or confirms it.'
@@ -19,7 +19,7 @@ export function liveSessionConfig({ model = 'gpt-live-1.1', backendModel = 'gpt-
     store: false,
     safety_identifier: safetyId,
     instructions: buildLiveInstructions(options),
-    input: [{ type: 'message', role: 'developer', content: [{ type: 'input_text', text: `Speak first. Say exactly: "${callGreeting(Boolean(debugHistoryPath))}" Then listen to the caller.${listening}` }] }],
+    input: [{ type: 'message', role: 'developer', content: [{ type: 'input_text', text: `Speak first. Say exactly: "${GREETING}" Then listen to the caller.${listening}` }] }],
     audio: { output: { voice: 'marin' } },
     client: { data_channel: { allowed_client_events: ['response.item.create', 'response.create', 'session.close'] } },
     delegation: {
