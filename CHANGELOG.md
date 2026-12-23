@@ -1,6 +1,7 @@
 # Changelog
 
 ## Unreleased
+- Removed the extra debug token prompt from the transcript dashboard. The existing Hub owner sign-in now guards the page and API through separate owner-only path rules. Updated the pinned Prisma `mysql2` development dependency so the deployment audit passes.
 - Use one short Ava Connect greeting on web and phone calls. Keep admin transcripts and the on-screen privacy notice.
 - Expand public shelter and intake matching for adults, including unrestricted call-first leads. Preserve confidential address screening.
 - Ava Connect is the brand and Ava 72 is its local resource service. Phone and browser calls share one introduction. Browser audio waits for longer greetings.

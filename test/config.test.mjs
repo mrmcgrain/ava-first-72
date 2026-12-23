@@ -33,6 +33,11 @@ test('process credential takes precedence and unsafe settings fail without echoi
   assert.throws(() => readConfig({ PORT: 'not a port' }), /PORT/);
 });
 
+test('debug history requires only its private storage path', () => {
+  assert.equal(readConfig({ AVA_DEBUG_HISTORY_PATH: '/private/history.sqlite' }).debugHistoryPath, '/private/history.sqlite');
+  assert.equal(readConfig({}).debugHistoryPath, '');
+});
+
 test('remote origin requires HTTPS without credentials or a path and release IDs are immutable', () => {
   const sha = 'a'.repeat(40);
   const config = readConfig({ AVA_PUBLIC_ORIGIN: 'https://receptionist.nullcorp.dev', AVA_RELEASE_SHA: sha });

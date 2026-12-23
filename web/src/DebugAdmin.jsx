@@ -1,11 +1,10 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 
 const base = import.meta.env.BASE_URL;
 const channels = { sip: 'Phone · OpenAI SIP', twilio: 'Phone · Twilio', browser_voice: 'Browser voice', text: 'Text chat' };
 const date = (value) => new Date(value).toLocaleString();
 
 export default function DebugAdmin() {
-  const [token, setToken] = useState('');
   const [page, setPage] = useState(null);
   const [offset, setOffset] = useState(0);
   const [selected, setSelected] = useState('');
@@ -16,11 +15,13 @@ export default function DebugAdmin() {
   async function load(nextOffset, id = '') {
     setPending(true);
     setError('');
-    const headers = { 'X-Ava-Debug-Admin-Token': token };
     async function read(path) {
-      const response = await fetch(`${base}api/admin/conversations${path}`, { headers });
+      const response = await fetch(`${base}api/admin/conversations${path}`, { credentials: 'same-origin' });
+      if (response.status === 401 || response.status === 403) {
+        throw new Error('Only the Hub owner can view this history. Sign in with the owner account, then refresh.');
+      }
       const data = await response.json();
-      if (!response.ok) throw new Error(data.error);
+      if (!response.ok) throw new Error(data.error || 'Could not load conversation history.');
       return data;
     }
     try {
@@ -38,6 +39,8 @@ export default function DebugAdmin() {
     }
   }
 
+  useEffect(() => { void load(0); }, []);
+
   // Join consecutive caption fragments while preserving speaker changes.
   const transcript = [];
   for (const turn of detail?.transcript || []) {
@@ -53,12 +56,9 @@ export default function DebugAdmin() {
   return <main className="debug-admin">
     <a href={base}>Back to Ava</a>
     <h1>Call and transcript history</h1>
-    {!page ? <form onSubmit={(event) => { event.preventDefault(); void load(0); }}>
-      <label>Debug admin token <input required type="password" value={token} autoComplete="off" onChange={(event) => setToken(event.target.value)} /></label>
-      <button disabled={pending}>View history</button>
-    </form> : <>
-      <button disabled={pending} onClick={() => void load(offset)}>Refresh calls</button>
-      <button disabled={pending} onClick={() => { setPage(null); setDetail(null); setSelected(''); setToken(''); }}>Lock dashboard</button>
+    <button disabled={pending} onClick={() => void load(offset)}>Refresh calls</button>
+    {!page && pending && <p role="status">Loading history…</p>}
+    {page && <>
       {page.conversations.length ? <ul>
         {page.conversations.map((item) => <li key={item.id}>
           <button disabled={pending} aria-pressed={selected === item.id} onClick={() => void load(offset, item.id)}>

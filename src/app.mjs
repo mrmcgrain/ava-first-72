@@ -1,4 +1,3 @@
-import { createHash, timingSafeEqual } from 'node:crypto';
 import express from 'express';
 import { fileURLToPath } from 'node:url';
 import { PublicError } from './voice/realtime.mjs';
@@ -40,15 +39,8 @@ export function createApp({ sessions, config, catalogKind, catalogSummary = null
   if (config.twilioVoice && phoneSessions) {
     app.post(TWILIO_VOICE_PATH, express.urlencoded({ extended: false, limit: '12kb', parameterLimit: 64 }), createTwilioVoice({ sessions: phoneSessions, config, history }));
   }
-  if (history && config.debugAdminToken) {
-    const hash = (value) => createHash('sha256').update(value).digest();
-    const expected = hash(config.debugAdminToken);
-    app.use('/api/admin', (req, res, next) => {
-      if (!timingSafeEqual(expected, hash(req.get('x-ava-debug-admin-token') || ''))) {
-        return res.status(401).json({ error: 'Enter the debug admin token.' });
-      }
-      next();
-    });
+  if (history) {
+    // The Hub gateway restricts /api/admin to the owner before proxying here.
     app.get('/api/admin/conversations', (req, res) => {
       const offset = Number(req.query.offset ?? 0);
       if (!Number.isSafeInteger(offset) || offset < 0) throw new PublicError(400, 'invalid_offset', 'Invalid history offset.');

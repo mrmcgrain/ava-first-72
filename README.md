@@ -37,11 +37,13 @@ For development, run `AVA_DEV_ORIGIN=http://localhost:5172 npm run dev` with the
 
 ## Private debug history
 
-Set both `AVA_DEBUG_HISTORY_PATH` and `AVA_DEBUG_ADMIN_TOKEN` to enable capture. Use a random token of at least 32 characters and store it in the private runtime environment. Open **Admin dashboard** on the Ava page or go directly to `/admin` under the app base path. Enter the debug token after the private site sign-in. Pick a conversation to read its transcript. **Refresh transcript** loads new turns from an active call.
+Set `AVA_DEBUG_HISTORY_PATH` to enable capture. Open **Admin dashboard** on the Ava page or go directly to `/admin` under the app base path. The dashboard loads with the existing Hub owner sign-in; there is no separate debug token. Pick a conversation to read its transcript. **Refresh transcript** loads new turns from an active call.
+
+On the hosted site, keep the owner-only Hub Access rules for `/ava-first-72/admin` and `/ava-first-72/api/admin` enabled with no guest grants. The parent Ava rule still admits pilot guests, so both narrower rules are required. The app listens only on `127.0.0.1`; do not expose its port to the network. Local shell users who can connect to the loopback port can call the history API directly. The former `AVA_DEBUG_ADMIN_TOKEN` setting is ignored by this release and can be removed from the private VPS environment at the next administrator configuration update.
 
 The dashboard lists incoming OpenAI SIP and Twilio calls, browser voice sessions and text chats captured after activation. It stores transcripts and call metadata in a separate SQLite file. It does not record audio, import past calls or expire saved rows automatically. Phone greetings disclose transcript saving during debug.
 
-Use an ignored private location such as an absolute path under `.local` for local tests. On the VPS, create an owner-only `/var/lib/ava-first-72-debug` directory owned by the Ava service account. Allow writes to that directory in the systemd service drop-in, set the history path there and restart the service. To stop capture and disable the dashboard, remove both variables and restart. The SQLite file persists until explicitly removed.
+Use an ignored private location such as an absolute path under `.local` for local tests. On the VPS, create an owner-only `/var/lib/ava-first-72-debug` directory owned by the Ava service account. Allow writes to that directory in the systemd service drop-in, set the history path there and restart the service. To stop capture and disable the dashboard, remove `AVA_DEBUG_HISTORY_PATH` and restart. The SQLite file persists until explicitly removed.
 
 ## Validate
 

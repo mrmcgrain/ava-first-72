@@ -11,7 +11,6 @@ import { createSessionService } from '../src/voice/sessions.mjs';
 test('debug history persists private call and text turns while only text keeps its five-minute limit', async () => {
   const directory = await mkdtemp(join(tmpdir(), 'ava-debug-'));
   const path = join(directory, 'history.sqlite');
-  const adminToken = 'test-token-'.repeat(4);
   const history = openDebugHistory(path);
   let now = Date.now();
   const provider = {
@@ -21,7 +20,7 @@ test('debug history persists private call and text turns while only text keeps i
   };
   const textProvider = { reply: async () => ({ history: [], reply: 'Ava reply' }) };
   const sessions = createSessionService({ callTtlMs: null, maxSessions: 3, now: () => now, history, provider, textProvider });
-  const config = { debugAdminToken: adminToken, sessionTtlMs: 300_000 };
+  const config = { sessionTtlMs: 300_000 };
   const server = createApp({ config, history, sessions }).listen(0, '127.0.0.1');
   await once(server, 'listening');
   try {
@@ -48,16 +47,13 @@ test('debug history persists private call and text turns while only text keeps i
     sipRecord.turn('caller', 'Example phone call');
     await sessions.end(sip.id, sip.token, 'voice');
     const url = `${root}/api/admin/conversations`;
-    assert.equal((await fetch(url)).status, 401);
-    const options = { headers: { 'x-ava-debug-admin-token': adminToken } };
-    const { conversations } = await (await fetch(url, options)).json();
+    const { conversations } = await (await fetch(url)).json();
     assert.equal(conversations.length, 3);
-    assert.equal((await fetch(`${url}/${conversations[0].id}`)).status, 401);
     const phoneId = conversations.find((row) => row.channel === 'sip').id;
-    const phone = await (await fetch(`${url}/${phoneId}`, options)).json();
+    const phone = await (await fetch(`${url}/${phoneId}`)).json();
     assert.deepEqual(phone.transcript.map((turn) => turn.text), ['Example phone call']);
     const browserId = conversations.find((row) => row.channel === 'browser_voice').id;
-    const detail = await (await fetch(`${url}/${browserId}`, options)).json();
+    const detail = await (await fetch(`${url}/${browserId}`)).json();
     assert.deepEqual(detail.transcript.map((turn) => turn.text), ['Example browser call']);
     await sessions.close();
     history.close();
