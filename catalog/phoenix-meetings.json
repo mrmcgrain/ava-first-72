@@ -42,7 +42,7 @@
       "name": "Salt River Intergroup / Phoenix AA",
       "directory_url": "https://aaphoenix.org/meetings/",
       "attribution": "Salt River Intergroup — https://aaphoenix.org/meetings/",
-      "fetched_at": "2026-12-22T10:28:52.601Z",
+      "fetched_at": "2026-12-23T10:28:28.188Z",
       "luna_enabled": false,
       "status": "partial",
       "normalized_count": 1889,
@@ -18085,11 +18085,11 @@
           "onlineUrl": null,
           "onlineNotes": null,
           "characteristics": [
-            "open",
-            "step",
-            "women"
+            "beginner",
+            "discussion",
+            "open"
           ],
-          "sourceUpdatedAt": "2024-11-28T08:35:14.000Z",
+          "sourceUpdatedAt": "2026-12-22T22:18:40.000Z",
           "timezone_assumption_note": null,
           "timezone_resolution": null
         },
@@ -49148,7 +49148,7 @@
       "name": "Arizona Region of Narcotics Anonymous",
       "directory_url": "https://arizona-na.org/meetings/metro-phoenix-area-meetings/",
       "attribution": "Arizona Region of Narcotics Anonymous — https://arizona-na.org/meetings/full-arizona-regional-meeting-finder/",
-      "fetched_at": "2026-12-22T10:28:52.628Z",
+      "fetched_at": "2026-12-23T10:28:28.251Z",
       "luna_enabled": false,
       "status": "success",
       "normalized_count": 470,
