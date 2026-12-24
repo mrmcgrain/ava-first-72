@@ -42,7 +42,7 @@
       "name": "Salt River Intergroup / Phoenix AA",
       "directory_url": "https://aaphoenix.org/meetings/",
       "attribution": "Salt River Intergroup — https://aaphoenix.org/meetings/",
-      "fetched_at": "2026-12-23T10:28:28.188Z",
+      "fetched_at": "2026-12-24T10:31:00.068Z",
       "luna_enabled": false,
       "status": "partial",
       "normalized_count": 1889,
@@ -49148,10 +49148,10 @@
       "name": "Arizona Region of Narcotics Anonymous",
       "directory_url": "https://arizona-na.org/meetings/metro-phoenix-area-meetings/",
       "attribution": "Arizona Region of Narcotics Anonymous — https://arizona-na.org/meetings/full-arizona-regional-meeting-finder/",
-      "fetched_at": "2026-12-23T10:28:28.251Z",
+      "fetched_at": "2026-12-24T10:31:00.096Z",
       "luna_enabled": false,
       "status": "success",
-      "normalized_count": 470,
+      "normalized_count": 468,
       "rejected_count": 0,
       "meetings": [
         {
@@ -53941,39 +53941,6 @@
           }
         },
         {
-          "sourceMeetingId": "20397",
-          "fellowship": "NA",
-          "name": "The Why Group of NA",
-          "dayOfWeek": 2,
-          "startTime": "18:00",
-          "endTime": null,
-          "timezone": "America/Phoenix",
-          "format": "in_person",
-          "venueName": "Why Community Building",
-          "address": "341 S. Sonoita Way Highway 85 South",
-          "city": "Why",
-          "state": "AZ",
-          "postalCode": "85321",
-          "latitude": 32.2627494,
-          "longitude": -112.7408313,
-          "onlineUrl": null,
-          "onlineNotes": null,
-          "service_area_id": "1198",
-          "characteristics": [
-            "closed"
-          ],
-          "sourceUpdatedAt": null,
-          "timezone_assumption_note": "The source does not provide a timezone. We resolved America/Phoenix from the location of Why, AZ, US using the meeting coordinates. Confirm the meeting time with the source.",
-          "timezone_resolution": {
-            "method": "meeting_coordinates",
-            "city": "Why",
-            "state": "AZ",
-            "country": "US",
-            "timezone": "America/Phoenix",
-            "cacheKey": "US|AZ|why|32.2627494|-112.7408313"
-          }
-        },
-        {
           "sourceMeetingId": "21155",
           "fellowship": "NA",
           "name": "It's in the book",
@@ -56158,39 +56125,6 @@
             "country": "US",
             "timezone": "America/Phoenix",
             "cacheKey": "US|AZ|sierra vista|31.5636978|-110.3026297"
-          }
-        },
-        {
-          "sourceMeetingId": "20428",
-          "fellowship": "NA",
-          "name": "Nuevo Comienzo",
-          "dayOfWeek": 3,
-          "startTime": "18:00",
-          "endTime": null,
-          "timezone": "America/Phoenix",
-          "format": "in_person",
-          "venueName": null,
-          "address": "338 N. Morley Avenue",
-          "city": "Nogales",
-          "state": "AZ",
-          "postalCode": "85621",
-          "latitude": 31.3381669,
-          "longitude": -110.9363723,
-          "onlineUrl": null,
-          "onlineNotes": null,
-          "service_area_id": "1198",
-          "characteristics": [
-            "spanish"
-          ],
-          "sourceUpdatedAt": null,
-          "timezone_assumption_note": "The source does not provide a timezone. We resolved America/Phoenix from the location of Nogales, AZ, US. Confirm the meeting time with the source.",
-          "timezone_resolution": {
-            "method": "city_state_dataset",
-            "city": "Nogales",
-            "state": "AZ",
-            "country": "US",
-            "timezone": "America/Phoenix",
-            "cacheKey": "US|AZ|nogales"
           }
         },
         {
