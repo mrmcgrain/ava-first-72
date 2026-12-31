@@ -42,7 +42,7 @@
       "name": "Salt River Intergroup / Phoenix AA",
       "directory_url": "https://aaphoenix.org/meetings/",
       "attribution": "Salt River Intergroup — https://aaphoenix.org/meetings/",
-      "fetched_at": "2026-12-30T10:28:20.599Z",
+      "fetched_at": "2026-12-31T10:27:47.155Z",
       "luna_enabled": false,
       "status": "partial",
       "normalized_count": 1889,
@@ -352,7 +352,7 @@
             "discussion",
             "open"
           ],
-          "sourceUpdatedAt": "2023-05-25T05:11:21.000Z",
+          "sourceUpdatedAt": "2023-05-25T12:11:21.000Z",
           "timezone_assumption_note": null,
           "timezone_resolution": null
         },
@@ -868,7 +868,7 @@
             "discussion",
             "open"
           ],
-          "sourceUpdatedAt": "2022-12-01T06:14:12.000Z",
+          "sourceUpdatedAt": "2022-12-01T13:14:12.000Z",
           "timezone_assumption_note": null,
           "timezone_resolution": null
         },
@@ -2428,7 +2428,7 @@
             "discussion",
             "open"
           ],
-          "sourceUpdatedAt": "2022-11-11T06:24:06.000Z",
+          "sourceUpdatedAt": "2022-11-11T13:24:06.000Z",
           "timezone_assumption_note": null,
           "timezone_resolution": null
         },
@@ -3260,7 +3260,7 @@
             "open",
             "women"
           ],
-          "sourceUpdatedAt": "2022-11-20T09:39:00.000Z",
+          "sourceUpdatedAt": "2022-11-20T16:39:00.000Z",
           "timezone_assumption_note": null,
           "timezone_resolution": null
         },
@@ -3889,7 +3889,7 @@
             "discussion",
             "open"
           ],
-          "sourceUpdatedAt": "2022-11-11T06:25:34.000Z",
+          "sourceUpdatedAt": "2022-11-11T13:25:34.000Z",
           "timezone_assumption_note": null,
           "timezone_resolution": null
         },
@@ -4044,7 +4044,7 @@
           "characteristics": [
             "open"
           ],
-          "sourceUpdatedAt": "2026-02-11T10:15:53.000Z",
+          "sourceUpdatedAt": "2026-02-11T17:15:53.000Z",
           "timezone_assumption_note": null,
           "timezone_resolution": null
         },
@@ -6434,7 +6434,7 @@
             "discussion",
             "open"
           ],
-          "sourceUpdatedAt": "2022-11-08T04:07:46.000Z",
+          "sourceUpdatedAt": "2022-11-08T11:07:46.000Z",
           "timezone_assumption_note": null,
           "timezone_resolution": null
         },
@@ -6976,7 +6976,7 @@
             "discussion",
             "open"
           ],
-          "sourceUpdatedAt": "2022-12-01T06:05:16.000Z",
+          "sourceUpdatedAt": "2022-12-01T13:05:16.000Z",
           "timezone_assumption_note": null,
           "timezone_resolution": null
         },
@@ -7601,7 +7601,7 @@
             "beginner",
             "open"
           ],
-          "sourceUpdatedAt": "2022-11-07T23:05:47.000Z",
+          "sourceUpdatedAt": "2022-11-08T06:05:47.000Z",
           "timezone_assumption_note": null,
           "timezone_resolution": null
         },
@@ -8248,7 +8248,7 @@
             "discussion",
             "open"
           ],
-          "sourceUpdatedAt": "2022-11-07T23:08:31.000Z",
+          "sourceUpdatedAt": "2022-11-08T06:08:31.000Z",
           "timezone_assumption_note": null,
           "timezone_resolution": null
         },
@@ -9414,7 +9414,7 @@
             "discussion",
             "open"
           ],
-          "sourceUpdatedAt": "2023-01-11T05:45:15.000Z",
+          "sourceUpdatedAt": "2023-01-11T12:45:15.000Z",
           "timezone_assumption_note": null,
           "timezone_resolution": null
         },
@@ -9648,7 +9648,7 @@
             "beginner",
             "open"
           ],
-          "sourceUpdatedAt": "2022-11-07T23:10:13.000Z",
+          "sourceUpdatedAt": "2022-11-08T06:10:13.000Z",
           "timezone_assumption_note": null,
           "timezone_resolution": null
         },
@@ -9965,6 +9965,32 @@
           "timezone_resolution": null
         },
         {
+          "sourceMeetingId": "411852:1",
+          "fellowship": "AA",
+          "name": "Monday Night Madness",
+          "dayOfWeek": 1,
+          "startTime": "17:45",
+          "endTime": "18:45",
+          "timezone": "America/Phoenix",
+          "format": "in_person",
+          "venueName": "Maricopa Library and Cultural Center",
+          "address": "18160 N Maya Angelou Dr",
+          "city": "Maricopa",
+          "state": "AZ",
+          "postalCode": "85138",
+          "latitude": 33.0448307,
+          "longitude": -111.9947277,
+          "onlineUrl": null,
+          "onlineNotes": null,
+          "characteristics": [
+            "beginner",
+            "closed"
+          ],
+          "sourceUpdatedAt": "2026-12-31T06:20:31.000Z",
+          "timezone_assumption_note": null,
+          "timezone_resolution": null
+        },
+        {
           "sourceMeetingId": "405169:1",
           "fellowship": "AA",
           "name": "Monday Night Madness",
@@ -9987,32 +10013,6 @@
             "closed"
           ],
           "sourceUpdatedAt": "2024-01-26T06:16:17.000Z",
-          "timezone_assumption_note": null,
-          "timezone_resolution": null
-        },
-        {
-          "sourceMeetingId": "411852:1",
-          "fellowship": "AA",
-          "name": "Monday Night Madness",
-          "dayOfWeek": 1,
-          "startTime": "17:55",
-          "endTime": "18:55",
-          "timezone": "America/Phoenix",
-          "format": "in_person",
-          "venueName": "Maricopa Library and Cultural Center",
-          "address": "18160 N Maya Angelou Dr",
-          "city": "Maricopa",
-          "state": "AZ",
-          "postalCode": "85138",
-          "latitude": 33.0448307,
-          "longitude": -111.9947277,
-          "onlineUrl": null,
-          "onlineNotes": null,
-          "characteristics": [
-            "beginner",
-            "closed"
-          ],
-          "sourceUpdatedAt": "2024-01-20T05:53:55.000Z",
           "timezone_assumption_note": null,
           "timezone_resolution": null
         },
@@ -10539,7 +10539,7 @@
             "discussion",
             "open"
           ],
-          "sourceUpdatedAt": "2022-11-07T23:12:52.000Z",
+          "sourceUpdatedAt": "2022-11-08T06:12:52.000Z",
           "timezone_assumption_note": null,
           "timezone_resolution": null
         },
@@ -12099,7 +12099,7 @@
           "characteristics": [
             "open"
           ],
-          "sourceUpdatedAt": "2025-06-27T09:36:53.000Z",
+          "sourceUpdatedAt": "2025-06-27T16:36:53.000Z",
           "timezone_assumption_note": null,
           "timezone_resolution": null
         },
@@ -13998,7 +13998,7 @@
             "beginner",
             "closed"
           ],
-          "sourceUpdatedAt": "2022-11-08T04:14:23.000Z",
+          "sourceUpdatedAt": "2022-11-08T11:14:23.000Z",
           "timezone_assumption_note": null,
           "timezone_resolution": null
         },
@@ -14076,7 +14076,7 @@
             "discussion",
             "open"
           ],
-          "sourceUpdatedAt": "2022-11-08T04:10:25.000Z",
+          "sourceUpdatedAt": "2022-11-08T11:10:25.000Z",
           "timezone_assumption_note": null,
           "timezone_resolution": null
         },
@@ -14721,7 +14721,7 @@
             "discussion",
             "open"
           ],
-          "sourceUpdatedAt": "2022-12-01T06:06:49.000Z",
+          "sourceUpdatedAt": "2022-12-01T13:06:49.000Z",
           "timezone_assumption_note": null,
           "timezone_resolution": null
         },
@@ -15707,7 +15707,7 @@
             "open",
             "women"
           ],
-          "sourceUpdatedAt": "2022-11-08T04:17:57.000Z",
+          "sourceUpdatedAt": "2022-11-08T11:17:57.000Z",
           "timezone_assumption_note": null,
           "timezone_resolution": null
         },
@@ -15863,7 +15863,7 @@
             "discussion",
             "open"
           ],
-          "sourceUpdatedAt": "2022-11-08T04:19:58.000Z",
+          "sourceUpdatedAt": "2022-11-08T11:19:58.000Z",
           "timezone_assumption_note": null,
           "timezone_resolution": null
         },
@@ -16797,7 +16797,7 @@
             "discussion",
             "open"
           ],
-          "sourceUpdatedAt": "2024-07-14T09:15:35.000Z",
+          "sourceUpdatedAt": "2024-07-14T16:15:35.000Z",
           "timezone_assumption_note": null,
           "timezone_resolution": null
         },
@@ -17110,7 +17110,7 @@
             "discussion",
             "open"
           ],
-          "sourceUpdatedAt": "2022-11-08T04:21:51.000Z",
+          "sourceUpdatedAt": "2022-11-08T11:21:51.000Z",
           "timezone_assumption_note": null,
           "timezone_resolution": null
         },
@@ -17430,6 +17430,31 @@
             "wheelchair_accessible"
           ],
           "sourceUpdatedAt": "2024-11-28T08:35:14.000Z",
+          "timezone_assumption_note": null,
+          "timezone_resolution": null
+        },
+        {
+          "sourceMeetingId": "405329:2",
+          "fellowship": "AA",
+          "name": "Path Less Traveled Group",
+          "dayOfWeek": 2,
+          "startTime": "18:00",
+          "endTime": "19:00",
+          "timezone": "America/Phoenix",
+          "format": "in_person",
+          "venueName": "American Legion Community Center",
+          "address": "5764 E Hunt Hwy",
+          "city": "Florence",
+          "state": "AZ",
+          "postalCode": "85132",
+          "latitude": 33.0972734,
+          "longitude": -111.5042054,
+          "onlineUrl": null,
+          "onlineNotes": null,
+          "characteristics": [
+            "open"
+          ],
+          "sourceUpdatedAt": "2023-08-27T07:00:15.000Z",
           "timezone_assumption_note": null,
           "timezone_resolution": null
         },
@@ -17776,31 +17801,6 @@
           "timezone_resolution": null
         },
         {
-          "sourceMeetingId": "405329:2",
-          "fellowship": "AA",
-          "name": "Path Less Traveled Group",
-          "dayOfWeek": 2,
-          "startTime": "18:00",
-          "endTime": "19:00",
-          "timezone": "America/Phoenix",
-          "format": "in_person",
-          "venueName": "San Tan Valley Vet Center",
-          "address": "5764 E Hunt Hwy",
-          "city": "Florence",
-          "state": "AZ",
-          "postalCode": "85132",
-          "latitude": 33.0972734,
-          "longitude": -111.5042054,
-          "onlineUrl": null,
-          "onlineNotes": null,
-          "characteristics": [
-            "open"
-          ],
-          "sourceUpdatedAt": "2023-08-27T07:00:15.000Z",
-          "timezone_assumption_note": null,
-          "timezone_resolution": null
-        },
-        {
           "sourceMeetingId": "405334:2",
           "fellowship": "AA",
           "name": "San Tan Men's Group",
@@ -17876,7 +17876,7 @@
             "discussion",
             "men"
           ],
-          "sourceUpdatedAt": "2026-06-13T19:14:12.000Z",
+          "sourceUpdatedAt": "2026-06-14T02:14:12.000Z",
           "timezone_assumption_note": null,
           "timezone_resolution": null
         },
@@ -18115,7 +18115,7 @@
             "discussion",
             "open"
           ],
-          "sourceUpdatedAt": "2022-11-11T10:57:28.000Z",
+          "sourceUpdatedAt": "2022-11-11T17:57:28.000Z",
           "timezone_assumption_note": null,
           "timezone_resolution": null
         },
@@ -18583,7 +18583,7 @@
             "discussion",
             "open"
           ],
-          "sourceUpdatedAt": "2022-11-11T06:44:29.000Z",
+          "sourceUpdatedAt": "2022-11-11T13:44:29.000Z",
           "timezone_assumption_note": null,
           "timezone_resolution": null
         },
@@ -21249,7 +21249,7 @@
             "discussion",
             "open"
           ],
-          "sourceUpdatedAt": "2022-11-08T04:34:40.000Z",
+          "sourceUpdatedAt": "2022-11-08T11:34:40.000Z",
           "timezone_assumption_note": null,
           "timezone_resolution": null
         },
@@ -21795,7 +21795,7 @@
             "discussion",
             "open"
           ],
-          "sourceUpdatedAt": "2022-12-01T06:08:20.000Z",
+          "sourceUpdatedAt": "2022-12-01T13:08:20.000Z",
           "timezone_assumption_note": null,
           "timezone_resolution": null
         },
@@ -22394,7 +22394,7 @@
             "discussion",
             "open"
           ],
-          "sourceUpdatedAt": "2022-11-08T04:36:56.000Z",
+          "sourceUpdatedAt": "2022-11-08T11:36:56.000Z",
           "timezone_assumption_note": null,
           "timezone_resolution": null
         },
@@ -22880,7 +22880,7 @@
           "characteristics": [
             "open"
           ],
-          "sourceUpdatedAt": "2026-04-17T19:30:32.000Z",
+          "sourceUpdatedAt": "2026-04-18T02:30:32.000Z",
           "timezone_assumption_note": null,
           "timezone_resolution": null
         },
@@ -22958,7 +22958,7 @@
             "discussion",
             "open"
           ],
-          "sourceUpdatedAt": "2022-11-08T04:38:36.000Z",
+          "sourceUpdatedAt": "2022-11-08T11:38:36.000Z",
           "timezone_assumption_note": null,
           "timezone_resolution": null
         },
@@ -24205,7 +24205,7 @@
             "open",
             "women"
           ],
-          "sourceUpdatedAt": "2025-11-04T07:45:32.000Z",
+          "sourceUpdatedAt": "2025-11-04T14:45:32.000Z",
           "timezone_assumption_note": null,
           "timezone_resolution": null
         },
@@ -24309,7 +24309,7 @@
             "discussion",
             "open"
           ],
-          "sourceUpdatedAt": "2025-12-21T02:45:37.000Z",
+          "sourceUpdatedAt": "2025-12-21T09:45:37.000Z",
           "timezone_assumption_note": null,
           "timezone_resolution": null
         },
@@ -24464,7 +24464,7 @@
             "beginner",
             "open"
           ],
-          "sourceUpdatedAt": "2026-04-17T19:26:55.000Z",
+          "sourceUpdatedAt": "2026-12-31T06:22:04.000Z",
           "timezone_assumption_note": null,
           "timezone_resolution": null
         },
@@ -24541,7 +24541,7 @@
             "discussion",
             "open"
           ],
-          "sourceUpdatedAt": "2022-11-08T04:40:28.000Z",
+          "sourceUpdatedAt": "2022-11-08T11:40:28.000Z",
           "timezone_assumption_note": null,
           "timezone_resolution": null
         },
@@ -24893,6 +24893,57 @@
           "timezone_resolution": null
         },
         {
+          "sourceMeetingId": "405473:3",
+          "fellowship": "AA",
+          "name": "Path Less Traveled Group",
+          "dayOfWeek": 3,
+          "startTime": "18:00",
+          "endTime": "19:00",
+          "timezone": "America/Phoenix",
+          "format": "in_person",
+          "venueName": "American Legion Community Center",
+          "address": "5764 E Hunt Hwy",
+          "city": "Florence",
+          "state": "AZ",
+          "postalCode": "85132",
+          "latitude": 33.0972734,
+          "longitude": -111.5042054,
+          "onlineUrl": null,
+          "onlineNotes": null,
+          "characteristics": [
+            "open"
+          ],
+          "sourceUpdatedAt": "2023-07-04T01:55:11.000Z",
+          "timezone_assumption_note": null,
+          "timezone_resolution": null
+        },
+        {
+          "sourceMeetingId": "405472:3",
+          "fellowship": "AA",
+          "name": "Path Less Traveled Group",
+          "dayOfWeek": 3,
+          "startTime": "18:00",
+          "endTime": "19:00",
+          "timezone": "America/Phoenix",
+          "format": "in_person",
+          "venueName": "American Legion Community Center",
+          "address": "5764 E Hunt Hwy",
+          "city": "Florence",
+          "state": "AZ",
+          "postalCode": "85132",
+          "latitude": 33.0972734,
+          "longitude": -111.5042054,
+          "onlineUrl": null,
+          "onlineNotes": null,
+          "characteristics": [
+            "discussion",
+            "open"
+          ],
+          "sourceUpdatedAt": "2023-07-13T14:47:42.000Z",
+          "timezone_assumption_note": null,
+          "timezone_resolution": null
+        },
+        {
           "sourceMeetingId": "412846:3",
           "fellowship": "AA",
           "name": "My Friends Promise Group",
@@ -25157,57 +25208,6 @@
           "timezone_resolution": null
         },
         {
-          "sourceMeetingId": "405473:3",
-          "fellowship": "AA",
-          "name": "Path Less Traveled Group",
-          "dayOfWeek": 3,
-          "startTime": "18:00",
-          "endTime": "19:00",
-          "timezone": "America/Phoenix",
-          "format": "in_person",
-          "venueName": "San Tan Valley Vet Center",
-          "address": "5764 E Hunt Hwy",
-          "city": "Florence",
-          "state": "AZ",
-          "postalCode": "85132",
-          "latitude": 33.0972734,
-          "longitude": -111.5042054,
-          "onlineUrl": null,
-          "onlineNotes": null,
-          "characteristics": [
-            "open"
-          ],
-          "sourceUpdatedAt": "2023-07-04T01:55:11.000Z",
-          "timezone_assumption_note": null,
-          "timezone_resolution": null
-        },
-        {
-          "sourceMeetingId": "405472:3",
-          "fellowship": "AA",
-          "name": "Path Less Traveled Group",
-          "dayOfWeek": 3,
-          "startTime": "18:00",
-          "endTime": "19:00",
-          "timezone": "America/Phoenix",
-          "format": "in_person",
-          "venueName": "San Tan Valley Vet Center",
-          "address": "5764 E Hunt Hwy",
-          "city": "Florence",
-          "state": "AZ",
-          "postalCode": "85132",
-          "latitude": 33.0972734,
-          "longitude": -111.5042054,
-          "onlineUrl": null,
-          "onlineNotes": null,
-          "characteristics": [
-            "discussion",
-            "open"
-          ],
-          "sourceUpdatedAt": "2023-07-13T14:47:42.000Z",
-          "timezone_assumption_note": null,
-          "timezone_resolution": null
-        },
-        {
           "sourceMeetingId": "403644:3",
           "fellowship": "AA",
           "name": "Winners Circle",
@@ -25360,7 +25360,7 @@
             "discussion",
             "men"
           ],
-          "sourceUpdatedAt": "2026-06-13T19:12:04.000Z",
+          "sourceUpdatedAt": "2026-06-14T02:12:04.000Z",
           "timezone_assumption_note": null,
           "timezone_resolution": null
         },
@@ -27088,7 +27088,7 @@
             "discussion",
             "open"
           ],
-          "sourceUpdatedAt": "2022-11-11T06:33:35.000Z",
+          "sourceUpdatedAt": "2022-11-11T13:33:35.000Z",
           "timezone_assumption_note": null,
           "timezone_resolution": null
         },
@@ -28881,7 +28881,7 @@
           "characteristics": [
             "closed"
           ],
-          "sourceUpdatedAt": "2022-11-11T05:49:38.000Z",
+          "sourceUpdatedAt": "2022-11-11T12:49:38.000Z",
           "timezone_assumption_note": null,
           "timezone_resolution": null
         },
@@ -28960,7 +28960,7 @@
             "open",
             "step"
           ],
-          "sourceUpdatedAt": "2022-11-11T05:47:12.000Z",
+          "sourceUpdatedAt": "2022-11-11T12:47:12.000Z",
           "timezone_assumption_note": null,
           "timezone_resolution": null
         },
@@ -29502,7 +29502,7 @@
             "discussion",
             "open"
           ],
-          "sourceUpdatedAt": "2022-12-01T06:09:57.000Z",
+          "sourceUpdatedAt": "2022-12-01T13:09:57.000Z",
           "timezone_assumption_note": null,
           "timezone_resolution": null
         },
@@ -30589,7 +30589,7 @@
             "discussion",
             "open"
           ],
-          "sourceUpdatedAt": "2022-11-11T05:59:05.000Z",
+          "sourceUpdatedAt": "2022-11-11T12:59:05.000Z",
           "timezone_assumption_note": null,
           "timezone_resolution": null
         },
@@ -31471,7 +31471,7 @@
             "discussion",
             "open"
           ],
-          "sourceUpdatedAt": "2022-11-11T05:57:12.000Z",
+          "sourceUpdatedAt": "2022-11-11T12:57:12.000Z",
           "timezone_assumption_note": null,
           "timezone_resolution": null
         },
@@ -31548,7 +31548,7 @@
             "discussion",
             "open"
           ],
-          "sourceUpdatedAt": "2024-07-14T09:12:57.000Z",
+          "sourceUpdatedAt": "2024-07-14T16:12:57.000Z",
           "timezone_assumption_note": null,
           "timezone_resolution": null
         },
@@ -31939,7 +31939,7 @@
             "discussion",
             "open"
           ],
-          "sourceUpdatedAt": "2022-11-11T06:00:43.000Z",
+          "sourceUpdatedAt": "2022-11-11T13:00:43.000Z",
           "timezone_assumption_note": null,
           "timezone_resolution": null
         },
@@ -32178,6 +32178,32 @@
           "timezone_resolution": null
         },
         {
+          "sourceMeetingId": "405593:4",
+          "fellowship": "AA",
+          "name": "AA Women's Meeting - Sobriety Sisters - Path Less Traveled Group",
+          "dayOfWeek": 4,
+          "startTime": "18:00",
+          "endTime": "19:00",
+          "timezone": "America/Phoenix",
+          "format": "in_person",
+          "venueName": "American Legion Community Center",
+          "address": "5764 E Hunt Hwy",
+          "city": "Florence",
+          "state": "AZ",
+          "postalCode": "85132",
+          "latitude": 33.0972734,
+          "longitude": -111.5042054,
+          "onlineUrl": null,
+          "onlineNotes": null,
+          "characteristics": [
+            "open",
+            "women"
+          ],
+          "sourceUpdatedAt": "2024-11-06T17:20:10.000Z",
+          "timezone_assumption_note": null,
+          "timezone_resolution": null
+        },
+        {
           "sourceMeetingId": "403734:4",
           "fellowship": "AA",
           "name": "Down Under 12 & 12",
@@ -32224,6 +32250,33 @@
             "open"
           ],
           "sourceUpdatedAt": "2026-07-22T04:52:05.000Z",
+          "timezone_assumption_note": null,
+          "timezone_resolution": null
+        },
+        {
+          "sourceMeetingId": "405584:4",
+          "fellowship": "AA",
+          "name": "No Filter No Whining",
+          "dayOfWeek": 4,
+          "startTime": "18:00",
+          "endTime": "19:00",
+          "timezone": "America/Phoenix",
+          "format": "in_person",
+          "venueName": "Community of Hope Church",
+          "address": "45295 W Honeycutt Ave",
+          "city": "Maricopa",
+          "state": "AZ",
+          "postalCode": "85139",
+          "latitude": 33.0525764,
+          "longitude": -112.0544721,
+          "onlineUrl": null,
+          "onlineNotes": null,
+          "characteristics": [
+            "discussion",
+            "men",
+            "wheelchair_accessible"
+          ],
+          "sourceUpdatedAt": "2026-12-31T06:25:47.000Z",
           "timezone_assumption_note": null,
           "timezone_resolution": null
         },
@@ -32406,34 +32459,7 @@
           "characteristics": [
             "open"
           ],
-          "sourceUpdatedAt": "2023-01-11T05:45:41.000Z",
-          "timezone_assumption_note": null,
-          "timezone_resolution": null
-        },
-        {
-          "sourceMeetingId": "405584:4",
-          "fellowship": "AA",
-          "name": "No Filter No Whining",
-          "dayOfWeek": 4,
-          "startTime": "18:00",
-          "endTime": "19:00",
-          "timezone": "America/Phoenix",
-          "format": "in_person",
-          "venueName": "Maricopa Library and Cultural Center",
-          "address": "18160 N Maya Angelou Dr",
-          "city": "Maricopa",
-          "state": "AZ",
-          "postalCode": "85138",
-          "latitude": 33.0448307,
-          "longitude": -111.9947277,
-          "onlineUrl": null,
-          "onlineNotes": null,
-          "characteristics": [
-            "discussion",
-            "men",
-            "wheelchair_accessible"
-          ],
-          "sourceUpdatedAt": "2026-12-15T02:52:28.000Z",
+          "sourceUpdatedAt": "2023-01-11T12:45:41.000Z",
           "timezone_assumption_note": null,
           "timezone_resolution": null
         },
@@ -32541,32 +32567,6 @@
             "discussion"
           ],
           "sourceUpdatedAt": "2024-11-28T08:35:14.000Z",
-          "timezone_assumption_note": null,
-          "timezone_resolution": null
-        },
-        {
-          "sourceMeetingId": "405593:4",
-          "fellowship": "AA",
-          "name": "Sobriety Sisters - Path Less Traveled Group",
-          "dayOfWeek": 4,
-          "startTime": "18:00",
-          "endTime": "19:00",
-          "timezone": "America/Phoenix",
-          "format": "in_person",
-          "venueName": "San Tan Valley Vet Center",
-          "address": "5764 E Hunt Hwy",
-          "city": "Florence",
-          "state": "AZ",
-          "postalCode": "85132",
-          "latitude": 33.0972734,
-          "longitude": -111.5042054,
-          "onlineUrl": null,
-          "onlineNotes": null,
-          "characteristics": [
-            "open",
-            "women"
-          ],
-          "sourceUpdatedAt": "2026-12-14T23:17:38.000Z",
           "timezone_assumption_note": null,
           "timezone_resolution": null
         },
@@ -33401,7 +33401,7 @@
             "discussion",
             "open"
           ],
-          "sourceUpdatedAt": "2022-11-11T06:50:18.000Z",
+          "sourceUpdatedAt": "2022-11-11T13:50:18.000Z",
           "timezone_assumption_note": null,
           "timezone_resolution": null
         },
@@ -36029,7 +36029,7 @@
             "discussion",
             "open"
           ],
-          "sourceUpdatedAt": "2022-11-11T06:03:18.000Z",
+          "sourceUpdatedAt": "2022-11-11T13:03:18.000Z",
           "timezone_assumption_note": null,
           "timezone_resolution": null
         },
@@ -36625,7 +36625,7 @@
             "discussion",
             "open"
           ],
-          "sourceUpdatedAt": "2022-12-01T06:11:24.000Z",
+          "sourceUpdatedAt": "2022-12-01T13:11:24.000Z",
           "timezone_assumption_note": null,
           "timezone_resolution": null
         },
@@ -37171,7 +37171,7 @@
             "open",
             "step"
           ],
-          "sourceUpdatedAt": "2022-11-11T06:05:29.000Z",
+          "sourceUpdatedAt": "2022-11-11T13:05:29.000Z",
           "timezone_assumption_note": null,
           "timezone_resolution": null
         },
@@ -37763,7 +37763,7 @@
             "discussion",
             "open"
           ],
-          "sourceUpdatedAt": "2022-11-11T06:07:25.000Z",
+          "sourceUpdatedAt": "2022-11-11T13:07:25.000Z",
           "timezone_assumption_note": null,
           "timezone_resolution": null
         },
@@ -38360,7 +38360,7 @@
             "discussion",
             "open"
           ],
-          "sourceUpdatedAt": "2025-08-30T06:37:04.000Z",
+          "sourceUpdatedAt": "2025-08-30T13:37:04.000Z",
           "timezone_assumption_note": null,
           "timezone_resolution": null
         },
@@ -39218,7 +39218,7 @@
             "discussion",
             "open"
           ],
-          "sourceUpdatedAt": "2022-11-11T06:08:52.000Z",
+          "sourceUpdatedAt": "2022-11-11T13:08:52.000Z",
           "timezone_assumption_note": null,
           "timezone_resolution": null
         },
@@ -39871,7 +39871,7 @@
           "characteristics": [
             "closed"
           ],
-          "sourceUpdatedAt": "2026-06-13T19:13:23.000Z",
+          "sourceUpdatedAt": "2026-06-14T02:13:23.000Z",
           "timezone_assumption_note": null,
           "timezone_resolution": null
         },
@@ -41021,7 +41021,7 @@
             "discussion",
             "open"
           ],
-          "sourceUpdatedAt": "2022-11-11T11:05:33.000Z",
+          "sourceUpdatedAt": "2022-11-11T18:05:33.000Z",
           "timezone_assumption_note": null,
           "timezone_resolution": null
         },
@@ -41203,7 +41203,7 @@
             "discussion",
             "open"
           ],
-          "sourceUpdatedAt": "2022-11-11T06:35:08.000Z",
+          "sourceUpdatedAt": "2022-11-11T13:35:08.000Z",
           "timezone_assumption_note": null,
           "timezone_resolution": null
         },
@@ -41796,7 +41796,7 @@
             "discussion",
             "open"
           ],
-          "sourceUpdatedAt": "2023-07-04T23:25:59.000Z",
+          "sourceUpdatedAt": "2023-07-05T06:25:59.000Z",
           "timezone_assumption_note": null,
           "timezone_resolution": null
         },
@@ -42685,33 +42685,6 @@
           "timezone_resolution": null
         },
         {
-          "sourceMeetingId": "413271:6",
-          "fellowship": "AA",
-          "name": "City Point Sunrise",
-          "dayOfWeek": 6,
-          "startTime": "06:00",
-          "endTime": "07:00",
-          "timezone": "America/Phoenix",
-          "format": "in_person",
-          "venueName": "Any Lengths Meeting Hall",
-          "address": "1075 S Arizona Ave",
-          "city": "Chandler",
-          "state": "AZ",
-          "postalCode": "85286",
-          "latitude": 33.2911495,
-          "longitude": -111.8381808,
-          "onlineUrl": null,
-          "onlineNotes": null,
-          "characteristics": [
-            "closed",
-            "meditation",
-            "women"
-          ],
-          "sourceUpdatedAt": "2026-12-14T23:31:19.000Z",
-          "timezone_assumption_note": null,
-          "timezone_resolution": null
-        },
-        {
           "sourceMeetingId": "405756:6",
           "fellowship": "AA",
           "name": "G-I-T Group",
@@ -43069,7 +43042,7 @@
             "discussion",
             "open"
           ],
-          "sourceUpdatedAt": "2022-11-11T06:13:22.000Z",
+          "sourceUpdatedAt": "2022-11-11T13:13:22.000Z",
           "timezone_assumption_note": null,
           "timezone_resolution": null
         },
@@ -43725,6 +43698,33 @@
           "timezone_resolution": null
         },
         {
+          "sourceMeetingId": "405772:6",
+          "fellowship": "AA",
+          "name": "Behind the Sober Curtain",
+          "dayOfWeek": 6,
+          "startTime": "08:00",
+          "endTime": "09:00",
+          "timezone": "America/Phoenix",
+          "format": "in_person",
+          "venueName": "American Legion Community Center",
+          "address": "5764 E Hunt Hwy",
+          "city": "Florence",
+          "state": "AZ",
+          "postalCode": "85132",
+          "latitude": 33.0972734,
+          "longitude": -111.5042054,
+          "onlineUrl": null,
+          "onlineNotes": null,
+          "characteristics": [
+            "discussion",
+            "open",
+            "wheelchair_accessible"
+          ],
+          "sourceUpdatedAt": "2024-08-08T14:27:38.000Z",
+          "timezone_assumption_note": null,
+          "timezone_resolution": null
+        },
+        {
           "sourceMeetingId": "403905:6",
           "fellowship": "AA",
           "name": "Sat. Morning Brotherhood",
@@ -43901,7 +43901,7 @@
             "discussion",
             "open"
           ],
-          "sourceUpdatedAt": "2022-12-01T06:12:47.000Z",
+          "sourceUpdatedAt": "2022-12-01T13:12:47.000Z",
           "timezone_assumption_note": null,
           "timezone_resolution": null
         },
@@ -44061,33 +44061,6 @@
           "timezone_resolution": null
         },
         {
-          "sourceMeetingId": "405772:6",
-          "fellowship": "AA",
-          "name": "Behind the Sober Curtain",
-          "dayOfWeek": 6,
-          "startTime": "08:00",
-          "endTime": "09:00",
-          "timezone": "America/Phoenix",
-          "format": "in_person",
-          "venueName": "San Tan Valley Vet Center",
-          "address": "5764 E Hunt Hwy",
-          "city": "Florence",
-          "state": "AZ",
-          "postalCode": "85132",
-          "latitude": 33.0972734,
-          "longitude": -111.5042054,
-          "onlineUrl": null,
-          "onlineNotes": null,
-          "characteristics": [
-            "discussion",
-            "open",
-            "wheelchair_accessible"
-          ],
-          "sourceUpdatedAt": "2024-08-08T14:27:38.000Z",
-          "timezone_assumption_note": null,
-          "timezone_resolution": null
-        },
-        {
           "sourceMeetingId": "404530:6",
           "fellowship": "AA",
           "name": "Steps We Take",
@@ -44217,6 +44190,33 @@
             "women"
           ],
           "sourceUpdatedAt": "2024-11-28T08:35:14.000Z",
+          "timezone_assumption_note": null,
+          "timezone_resolution": null
+        },
+        {
+          "sourceMeetingId": "413271:6",
+          "fellowship": "AA",
+          "name": "City Point Sunrise",
+          "dayOfWeek": 6,
+          "startTime": "08:30",
+          "endTime": "09:30",
+          "timezone": "America/Phoenix",
+          "format": "in_person",
+          "venueName": "Any Lengths Meeting Hall",
+          "address": "1075 S Arizona Ave",
+          "city": "Chandler",
+          "state": "AZ",
+          "postalCode": "85286",
+          "latitude": 33.2911495,
+          "longitude": -111.8381808,
+          "onlineUrl": null,
+          "onlineNotes": null,
+          "characteristics": [
+            "closed",
+            "meditation",
+            "women"
+          ],
+          "sourceUpdatedAt": "2026-12-31T04:54:49.000Z",
           "timezone_assumption_note": null,
           "timezone_resolution": null
         },
@@ -44557,7 +44557,7 @@
           "characteristics": [
             "men"
           ],
-          "sourceUpdatedAt": "2023-03-04T05:14:13.000Z",
+          "sourceUpdatedAt": "2023-03-04T12:14:13.000Z",
           "timezone_assumption_note": null,
           "timezone_resolution": null
         },
@@ -45025,7 +45025,7 @@
             "open",
             "wheelchair_accessible"
           ],
-          "sourceUpdatedAt": "2025-04-26T09:22:48.000Z",
+          "sourceUpdatedAt": "2025-04-26T16:22:48.000Z",
           "timezone_assumption_note": null,
           "timezone_resolution": null
         },
@@ -45162,6 +45162,32 @@
           "timezone_resolution": null
         },
         {
+          "sourceMeetingId": "405806:6",
+          "fellowship": "AA",
+          "name": "Beginners Big Book Group",
+          "dayOfWeek": 6,
+          "startTime": "10:00",
+          "endTime": "11:00",
+          "timezone": "America/Phoenix",
+          "format": "in_person",
+          "venueName": "Maricopa Library and Cultural Center",
+          "address": "18160 N Maya Angelou Dr",
+          "city": "Maricopa",
+          "state": "AZ",
+          "postalCode": "85138",
+          "latitude": 33.0448307,
+          "longitude": -111.9947277,
+          "onlineUrl": null,
+          "onlineNotes": null,
+          "characteristics": [
+            "beginner",
+            "open"
+          ],
+          "sourceUpdatedAt": "2022-11-11T18:08:27.000Z",
+          "timezone_assumption_note": null,
+          "timezone_resolution": null
+        },
+        {
           "sourceMeetingId": "405807:6",
           "fellowship": "AA",
           "name": "Beginners Big Book Group",
@@ -45184,32 +45210,6 @@
             "open"
           ],
           "sourceUpdatedAt": "2026-08-04T01:16:29.000Z",
-          "timezone_assumption_note": null,
-          "timezone_resolution": null
-        },
-        {
-          "sourceMeetingId": "405806:6",
-          "fellowship": "AA",
-          "name": "Beginners Big Book Group",
-          "dayOfWeek": 6,
-          "startTime": "10:00",
-          "endTime": "11:00",
-          "timezone": "America/Phoenix",
-          "format": "in_person",
-          "venueName": "Maricopa Library and Cultural Center",
-          "address": "18160 N Maya Angelou Dr",
-          "city": "Maricopa",
-          "state": "AZ",
-          "postalCode": "85138",
-          "latitude": 33.0448307,
-          "longitude": -111.9947277,
-          "onlineUrl": null,
-          "onlineNotes": null,
-          "characteristics": [
-            "beginner",
-            "open"
-          ],
-          "sourceUpdatedAt": "2022-11-11T11:08:27.000Z",
           "timezone_assumption_note": null,
           "timezone_resolution": null
         },
@@ -45728,7 +45728,7 @@
           "onlineUrl": null,
           "onlineNotes": null,
           "characteristics": [],
-          "sourceUpdatedAt": "2025-06-18T06:00:14.000Z",
+          "sourceUpdatedAt": "2025-06-18T13:00:14.000Z",
           "timezone_assumption_note": null,
           "timezone_resolution": null
         },
@@ -45910,7 +45910,7 @@
             "discussion",
             "open"
           ],
-          "sourceUpdatedAt": "2022-11-11T06:16:47.000Z",
+          "sourceUpdatedAt": "2022-11-11T13:16:47.000Z",
           "timezone_assumption_note": null,
           "timezone_resolution": null
         },
@@ -46822,7 +46822,7 @@
             "discussion",
             "open"
           ],
-          "sourceUpdatedAt": "2022-11-11T06:18:16.000Z",
+          "sourceUpdatedAt": "2022-11-11T13:18:16.000Z",
           "timezone_assumption_note": null,
           "timezone_resolution": null
         },
@@ -47528,7 +47528,7 @@
             "open",
             "spanish"
           ],
-          "sourceUpdatedAt": "2022-11-11T06:20:20.000Z",
+          "sourceUpdatedAt": "2022-11-11T13:20:20.000Z",
           "timezone_assumption_note": null,
           "timezone_resolution": null
         },
@@ -49148,7 +49148,7 @@
       "name": "Arizona Region of Narcotics Anonymous",
       "directory_url": "https://arizona-na.org/meetings/metro-phoenix-area-meetings/",
       "attribution": "Arizona Region of Narcotics Anonymous — https://arizona-na.org/meetings/full-arizona-regional-meeting-finder/",
-      "fetched_at": "2026-12-30T10:28:20.623Z",
+      "fetched_at": "2026-12-31T10:27:47.179Z",
       "luna_enabled": false,
       "status": "success",
       "normalized_count": 467,
